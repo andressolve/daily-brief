@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daily News Brief — December 1, 2026 Morning</title>
+<style>
+  :root {
+    --bg: #0b0e14;
+    --surface: #121820;
+    --surface2: #1a2230;
+    --border: #243044;
+    --text: #c8d3e0;
+    --text-dim: #6b7d93;
+    --heading: #e8edf3;
+    --accent: #4fc3f7;
+    --accent2: #81c784;
+    --warn: #ffb74d;
+    --danger: #ef5350;
+    --gold: #ffd54f;
+    --purple: #b39ddb;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'SF Pro Text', -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    font-size: 15px;
+  }
+  .header {
+    background: linear-gradient(135deg, #1a0a0a 0%, #2a0a1a 50%, #0a1a2e 100%);
+    border-bottom: 1px solid var(--danger);
+    padding: 50px 40px 40px;
+    text-align: center;
+  }
+  .header .day-tag {
+    display: inline-block;
+    background: rgba(239,83,80,0.2);
+    border: 1px solid rgba(239,83,80,0.4);
+    color: var(--danger);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 4px 14px;
+    border-radius: 4px;
+    margin-bottom: 16px;
+  }
+  .header h1 {
+    font-size: 34px;
+    font-weight: 700;
+    color: var(--heading);
+    letter-spacing: -0.5px;
+    margin-bottom: 6px;
+  }
+  .header .subtitle {
+    font-size: 18px;
+    color: var(--warn);
+    font-weight: 400;
+  }
+  .header .subtitle-sub {
+    font-size: 13px;
+    color: var(--text-dim);
+    margin-top: 10px;
+    max-width: 720px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .container {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 40px;
+  }
+  h2 {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--heading);
+    margin: 48px 0 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+  }
+  h2:first-child { margin-top: 0; }
+  h3 {
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--accent);
+    margin: 28px 0 12px;
+  }
+  p { margin-bottom: 14px; }
+  strong { color: var(--heading); }
+  em { color: var(--accent); font-style: italic; }
+  ul, ol { margin: 0 0 14px 22px; }
+  li { margin-bottom: 6px; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+    margin: 16px 0;
+  }
+  table th {
+    text-align: left;
+    padding: 10px 14px;
+    background: var(--surface2);
+    color: var(--text-dim);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 600;
+    border-bottom: 1px solid var(--border);
+  }
+  table td {
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  table tr:last-child td { border-bottom: none; }
+  table td:first-child {
+    font-weight: 700;
+    color: var(--heading);
+  }
+  .badge {
+    display: inline-block;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    padding: 2px 7px;
+    border-radius: 3px;
+    margin-left: 6px;
+    vertical-align: middle;
+    text-transform: uppercase;
+  }
+  .badge-red { background: var(--danger); color: #fff; }
+  .badge-green { background: var(--accent2); color: var(--bg); }
+  .badge-blue { background: var(--accent); color: var(--bg); }
+  .badge-yellow { background: var(--warn); color: var(--bg); }
+  .badge-purple { background: var(--purple); color: var(--bg); }
+  .tldr-box {
+    background: linear-gradient(135deg, rgba(239,83,80,0.1), rgba(255,183,77,0.05));
+    border: 2px solid var(--danger);
+    border-radius: 10px;
+    padding: 24px 28px;
+    margin: 24px 0 32px;
+  }
+  .tldr-box h3 {
+    color: var(--danger);
+    margin-top: 0;
+    font-size: 15px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+  .delta-callout {
+    background: var(--surface2);
+    border-left: 3px solid var(--accent);
+    border-radius: 0 6px 6px 0;
+    padding: 12px 18px;
+    margin: 0 0 20px;
+    font-size: 13.5px;
+    color: var(--text-dim);
+  }
+  .delta-callout strong { color: var(--accent); }
+  .moved-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--gold);
+    border-radius: 8px;
+    padding: 20px 24px;
+    margin: 20px 0;
+  }
+  .moved-box h3 { color: var(--gold); margin-top: 0; }
+  .faction-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+    margin: 20px 0;
+  }
+  .faction-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 22px 26px;
+    border-left: 4px solid var(--border);
+  }
+  .faction-card.f-irgc { border-left-color: var(--danger); }
+  .faction-card.f-hawk { border-left-color: var(--warn); }
+  .faction-card.f-civ { border-left-color: var(--accent); }
+  .faction-card.f-ref { border-left-color: var(--accent2); }
+  .faction-card.f-cler { border-left-color: var(--purple); }
+  .faction-card h4 {
+    font-size: 16px;
+    color: var(--heading);
+    margin-bottom: 4px;
+  }
+  .faction-card .lead {
+    font-size: 12px;
+    color: var(--text-dim);
+    margin-bottom: 14px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .scenario-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 14px;
+    margin: 20px 0;
+  }
+  .scenario-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 18px 20px;
+  }
+  .scenario-card .pct {
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--accent);
+    font-variant-numeric: tabular-nums;
+  }
+  .scenario-card h4 {
+    font-size: 14px;
+    color: var(--heading);
+    margin: 4px 0 10px;
+  }
+  .scenario-card p {
+    font-size: 13px;
+    color: var(--text);
+    margin: 0;
+  }
+  .scenario-card.red .pct { color: var(--danger); }
+  .scenario-card.yellow .pct { color: var(--warn); }
+  .scenario-card.green .pct { color: var(--accent2); }
+  .scenario-card.purple .pct { color: var(--purple); }
+  .quote-box {
+    background: var(--surface);
+    border-left: 3px solid var(--accent);
+    padding: 16px 22px;
+    margin: 16px 0;
+    font-style: italic;
+    color: var(--text);
+    border-radius: 0 6px 6px 0;
+  }
+  .quote-box .src {
+    display: block;
+    margin-top: 8px;
+    font-style: normal;
+    font-size: 12px;
+    color: var(--text-dim);
+  }
+  .honest-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--purple);
+    border-radius: 8px;
+    padding: 22px 26px;
+    margin: 24px 0;
+  }
+  .honest-box h3 {
+    color: var(--purple);
+    margin-top: 0;
+    margin-bottom: 14px;
+  }
+  .honest-box ol { margin-left: 20px; }
+  .honest-box ol li { margin-bottom: 12px; }
+  .timeline {
+    border-left: 2px solid var(--border);
+    margin: 16px 0 24px 10px;
+    padding-left: 22px;
+  }
+  .timeline .item {
+    position: relative;
+    margin-bottom: 18px;
+  }
+  .timeline .item::before {
+    content: '';
+    position: absolute;
+    left: -30px;
+    top: 6px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--accent);
+    border: 2px solid var(--bg);
+  }
+  .timeline .item.red::before { background: var(--danger); }
+  .timeline .item.green::before { background: var(--accent2); }
+  .timeline .item.yellow::before { background: var(--warn); }
+  .timeline .date {
+    font-size: 11px;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 700;
+  }
+  .timeline .text {
+    font-size: 14px;
+    color: var(--text);
+    margin-top: 4px;
+  }
+  .punchline-box {
+    background: linear-gradient(135deg, rgba(239,83,80,0.08), rgba(79,195,247,0.05));
+    border: 2px solid rgba(239,83,80,0.3);
+    border-radius: 10px;
+    padding: 28px;
+    margin: 32px 0;
+    text-align: center;
+  }
+  .punchline-box h3 {
+    color: var(--danger);
+    font-size: 18px;
+    margin-top: 0;
+    margin-bottom: 14px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+  .punchline-box p {
+    font-size: 15.5px;
+    line-height: 1.8;
+    max-width: 760px;
+    margin: 0 auto 10px;
+    color: var(--text);
+  }
+  .watchlist {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 18px 24px;
+    margin: 20px 0;
+  }
+  .watchlist ul { margin-left: 20px; }
+  .watchlist ul li { margin-bottom: 8px; font-size: 14px; }
+  .sources { font-size: 12.5px; color: var(--text-dim); }
+  .sources a { color: var(--accent); text-decoration: none; }
+  .sources a:hover { text-decoration: underline; }
+  .footer {
+    border-top: 1px solid var(--border);
+    margin-top: 50px;
+    padding-top: 20px;
+    color: var(--text-dim);
+    font-size: 12px;
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="day-tag">Tuesday &middot; Morning Brief</div>
+  <h1>Daily News Brief — December 1, 2026</h1>
+  <div class="subtitle">Morning Brief</div>
+  <div class="subtitle-sub">Run: ~08:00 PT &middot; Day 277, Tuesday &middot; Huang's closed-door House testimony is live right now &middot; NVDA has flipped from sector laggard to sector leader &middot; 226th consecutive zero-position day</div>
+</div>
+
+<div class="container">
+
+  <div class="tldr-box">
+    <h3>TL;DR — What Changed and Why It Matters</h3>
+    <ul>
+      <li><strong>Jensen Huang is testifying behind closed doors right now, and its scope narrowed overnight.</strong> The House Intelligence Committee was dropped from the panel this morning over Chairman Jim Himes's public objection — he had said Sunday the panel would specifically ask Huang what he told Alice Huang. Lawmakers also publicly disagree on whether Huang is under oath.</li>
+      <li><strong>The market is shrugging the hearing off completely.</strong> NVDA (+3.85%) has flipped from two straight sessions as its sector's laggard to trading in line with or ahead of MU, AVGO, TSM, and SMH, with CRWV and NBIS (+9.67%) leading a broad rally.</li>
+      <li><strong>Oil and Bitcoin jumped alongside equities, with no shared catalyst identified.</strong> This is a broad risk-on morning, not an NVIDIA-specific relief move — worth treating with some skepticism until the catalyst is clearer.</li>
+      <li><strong>Polymarket's AI-bubble contracts fell sharply overnight</strong> — the Dec 31, 2026 bucket from 18.4-18.8% to 11.3% Yes, and June 30, 2027 from 40-41% to 31% — consistent with, not contradicting, this morning's risk-on tape.</li>
+      <li><strong>CoreWeave's $4.3B loan launch is now Bloomberg-confirmed</strong>, not just secondary-sourced, with investor orders still due Thursday. Iran logged a nineteenth-plus consecutive quiet run.</li>
+    </ul>
+  </div>
+
+  <h2>Iran / Middle East Geopolitics</h2>
+  <div class="delta-callout"><strong>Delta since last night:</strong> none. Nineteenth-plus consecutive quiet run.</div>
+  <p>A dedicated search this morning for any Gulf incident, Houthi/Red Sea activity, Oman-Qatar talks update, or Eisenkot coalition movement dated today found nothing new. Eisenkot's mandate deadline remains <strong>December 6</strong> (possible 14-day extension to December 20), now <strong>5 days out</strong> with no visible coalition movement. The one story dominating today's news cycle — Huang's House testimony — is unrelated to this beat.</p>
+  <p><strong>Calibration vs. invest/CLAUDE.md (Apr 8):</strong> unchanged from prior runs — that file's framing predates this file's entire Gulf/Houthi and Israeli-coalition tracking and should not be read as current.</p>
+
+  <h2>Markets / Macro</h2>
+  <div class="delta-callout"><strong>Delta since last night:</strong> a broad risk-on morning. NVDA's two-session sector-laggard pattern has reversed; oil and Bitcoin are both up sharply with no identified shared catalyst.</div>
+  <table>
+    <tr><th>Instrument</th><th>Live (~10am ET)</th><th>Move</th><th>Note</th></tr>
+    <tr><td>SPY</td><td>$736.68</td><td style="color:var(--accent2)">+0.51%</td><td>Broad risk-on.</td></tr>
+    <tr><td>QQQ</td><td>$663.64</td><td style="color:var(--accent2)">+0.83%</td><td></td></tr>
+    <tr><td>VIX</td><td>20.45</td><td style="color:var(--accent2)">-6.88%</td><td>Extends Monday's sharp vol-unwind into a second session.</td></tr>
+    <tr><td>NVDA</td><td>$158.42</td><td style="color:var(--accent2)">+3.85%</td><td><strong>Flipped from two straight sessions as sector laggard to trading in line with or ahead of its own sector — even as Huang's testimony is live.</strong></td></tr>
+    <tr><td>NBIS</td><td>$104.55</td><td style="color:var(--accent2)">+9.67%</td><td>Leading the whole complex.</td></tr>
+    <tr><td>CRWV</td><td>$50.48</td><td style="color:var(--accent2)">+5.25%</td><td></td></tr>
+    <tr><td>AVGO</td><td>$335.04</td><td style="color:var(--accent2)">+3.31%</td><td></td></tr>
+    <tr><td>AMD</td><td>$445.21</td><td style="color:var(--accent2)">+4.07%</td><td>Broad participation.</td></tr>
+    <tr><td>TSM (ADR)</td><td>$371.55</td><td style="color:var(--accent2)">+1.69%</td><td></td></tr>
+    <tr><td>MU</td><td>$700.05</td><td style="color:var(--accent2)">+1.39%</td><td></td></tr>
+    <tr><td>SMH (semiconductor proxy)</td><td>$459.01</td><td style="color:var(--accent2)">+2.18%</td><td></td></tr>
+    <tr><td>AMZN</td><td>$256.72</td><td style="color:var(--danger)">-0.78%</td><td>The one named ticker trading against the grain; no company-specific news found.</td></tr>
+    <tr><td>WTI crude (USO proxy)</td><td>$144.09</td><td style="color:var(--accent2)">+4.82%</td><td>A large move with no identified Gulf catalyst (iran.md: no material change) — treat with some skepticism pending confirmation.</td></tr>
+    <tr><td>Bitcoin</td><td>$60,750</td><td style="color:var(--accent2)">+4.30%</td><td>A sharp bounce off the multi-week low logged Friday-Monday.</td></tr>
+  </table>
+  <p>Today's move is broader and harder to pin on a single catalyst than Monday's reinstatement-adjacent rally — equities, oil, and crypto are all up together, while Huang's closed-door testimony is ongoing and unresolved. Worth treating this as a genuine risk-on day rather than NVDA-specific relief: the NVDA/sector gap that dominated Friday through Monday has closed, at least for this session.</p>
+
+  <h2>AI Ecosystem</h2>
+  <div class="delta-callout"><strong>Delta since last night:</strong> Huang's testimony is live, its scope narrowed overnight, and new Reuters reporting on Megaspeed records surfaced — none of which moved NVDA lower.</div>
+  <p><strong>AI analyst source reviewed:</strong> <code>research/2026/2026-12-01-update.md</code> (report date 2026-12-01, published late as a catch-up after the cash open, ~09:52 ET) — the first new daily report since Monday's <code>2026-11-30-update.md</code>, plus the source's supplemental running tracker on the hearing itself.</p>
+  <p>Huang arrived on Capitol Hill just before 8:30am ET for a closed-door House interview expected to run most of the day. His prepared remarks (reported in advance, not testimony) say he will apologize for the personal conduct that caused turmoil at NVIDIA, deny receiving any US government warning about Alice Huang, deny sharing sensitive NVIDIA information with her, and deny knowingly selling chips to customers he believed were diverting them to China. <strong>Two genuine, dated developments since Monday night:</strong> the House Intelligence Committee — which Chair Jim Himes said Sunday would specifically question Huang about Alice Huang — was dropped from today's panel this morning, and Himes objected on the record; the session now covers only Foreign Affairs and the China Select Committee, and lawmakers publicly disagree on whether Huang is under oath. Separately, Reuters reported it reviewed 110 internal Megaspeed approval records from 2024-25 covering ~$13.3B in equipment orders, deposits, data-center agreements, and loans, including arrangements with Alibaba's Singapore subsidiary — hardware destinations and end-users remain unresolved; NVIDIA says it is cooperating. No transcript exists yet.</p>
+  <p>Separately, <strong>NVIDIA and Cerebras announced a multiyear "disaggregated inference" collaboration</strong> (NVIDIA GB300 for prefill, Cerebras CS-3 for token generation, coordinated by NVIDIA Dynamo) — the second time in roughly a year NVIDIA has formally integrated a non-CUDA inference architecture into its own stack, after the Groq acquisition, rather than purely competing against it. A Reuters/FT report that OpenAI is struggling to close its targeted $20B raise is incremental confirmation of an already-known story, flagged per the standing instruction to surface disconfirming evidence on the computational-abundance thesis.</p>
+  <p><strong>Read:</strong> today sharpens, rather than resolves, the tension this file has carried since Friday. The market is no longer pricing a NVIDIA-specific governance discount — today's price action argues the opposite — even as the legal/political exposure itself is, if anything, murkier than Monday night (narrowed hearing scope, new Reuters reporting, disputed oath status). <strong>Bear case:</strong> a market this willing to shrug off a live, scope-narrowing, oath-disputed closed-door hearing may simply be underpricing a genuine tail risk that resurfaces hard once a transcript or leak lands. <strong>Bull case:</strong> two straight sessions of NVDA-specific discount closing the moment hard news actually arrives, rather than widening, is itself evidence the market had already priced the known unknowns and is now trading the broader risk-on backdrop instead.</p>
+
+  <h2>Portfolio Tickers</h2>
+  <div class="delta-callout"><strong>Delta since last night:</strong> 226th consecutive zero-position day. The NVDA/sector gap that defined Friday-Monday has closed; CoreWeave's Nasdaq-100 removal risk sharpened to a CRWV-specific story.</div>
+  <table>
+    <tr><th>Ticker</th><th>Live</th><th>Note</th></tr>
+    <tr><td>NVDA</td><td>+3.85%</td><td>No longer the sector laggard — trading at or ahead of its own complex even as its testimony is live.</td></tr>
+    <tr><td>NBIS</td><td>+9.67%</td><td>Leading the complex; trade press now reports Nebius retains its Nasdaq-100 spot (unconfirmed by Nasdaq).</td></tr>
+    <tr><td>CRWV</td><td>+5.25%</td><td>$4.3B loan launch now Bloomberg-confirmed (private-credit.md); trade press reports CRWV specifically, not NBIS, carries the Nasdaq-100 removal risk.</td></tr>
+    <tr><td>MU, TSM, AVGO, AMD</td><td>+1.4% to +4.1%</td><td>Broad participation in today's rally.</td></tr>
+    <tr><td>AMZN</td><td>-0.78%</td><td>The lone laggard; no company-specific news found.</td></tr>
+    <tr><td>OWL, APO, ARCC</td><td>roughly flat</td><td>Did not participate in today's rally — a continuing decoupling from the broader AI trade (private-credit.md).</td></tr>
+    <tr><td>XLE</td><td>+1.40%</td><td>Unremarkable despite oil's larger move today.</td></tr>
+  </table>
+  <p>226 consecutive sessions at zero positions. The real test this file has carried since Friday — does NVDA catch up to its sector — resolved "yes" this morning, but it coincides with, not clearly because of, a market-wide risk-on move rather than a resolution of NVDA's own legal exposure.</p>
+
+  <h2>Private Credit</h2>
+  <div class="delta-callout"><strong>Delta since last night:</strong> the CoreWeave loan launch is now primary-source confirmed (Bloomberg), not secondary-sourced.</div>
+  <p>Bloomberg reported Nov 30 that CoreWeave "kicked off sale" of the $4.3B loan — upgrading what this file logged last night from a secondary (AI Affairs) report to a Bloomberg-sourced fact. The loan remains distinct from CoreWeave's already-closed $8.5B Meta-backed DDTL from March. Investor orders remain due <strong>Thursday, December 3</strong>. A sharper, still-unconfirmed version of the Nasdaq-100 removal story surfaced: trade press now reports CoreWeave specifically — not Nebius — is the one at risk of removal at the December reconstitution, with Nebius reported to retain its spot; no Nasdaq announcement confirms either outcome. OWL, APO, and ARCC are trading roughly flat this morning even as the broader AI/chip complex rallies hard — a continuing decoupling between private-credit-adjacent names and the rest of the AI trade. No other Blue Owl, Apollo, Ares Capital, or KKR news found.</p>
+
+  <h2>Polymarket Calibration</h2>
+  <div class="delta-callout"><strong>Delta since last night:</strong> a genuinely large move. Both AI-bubble buckets fell by roughly a third overnight.</div>
+  <table>
+    <tr><th>Contract</th><th>Last night</th><th>This morning (live)</th><th>Note</th></tr>
+    <tr><td>AI bubble burst by Dec 31, 2026</td><td>18.4-18.8% Yes</td><td><strong>11.3% Yes</strong></td><td>Live direct fetch, timestamped "Updated Dec 1, 2026, 1:00 PM UTC."</td></tr>
+    <tr><td>AI bubble burst by June 30, 2027</td><td>40-41% Yes</td><td><strong>31% Yes</strong></td><td></td></tr>
+    <tr><td>Huang out as NVIDIA CEO again (various dates)</td><td>not re-confirmed</td><td>not re-confirmed</td><td>Standing client-side-rendering gap on this specific event page. Last clean read Nov 26 AM: 5.3%/17%/29% across windows.</td></tr>
+    <tr><td>Hormuz traffic normal by Dec 31</td><td>not re-confirmed</td><td>not attempted</td><td>Lower priority given Iran's continued quiet.</td></tr>
+  </table>
+  <p><strong>Per Andres's standing rule, Polymarket wins over pundit takes when they disagree.</strong> Today there's no disagreement to adjudicate — the sharp drop in AI-bubble odds lines up with, rather than contradicts, this morning's broad risk-on tape (equities, oil, and Bitcoin all up together), even with Huang's hearing live and unresolved.</p>
+
+  <div class="punchline-box">
+    <h3>Bottom Line / Portfolio Implication</h3>
+    <p>The single most newsworthy event on the calendar today — Huang's closed-door House testimony, its scope narrowed overnight amid real inter-committee friction, with fresh Reuters reporting on unresolved Megaspeed hardware-destination questions — is being completely ignored by the market. NVDA has gone from two sessions as its sector's laggard to trading at or ahead of it, inside a broader risk-on move that also lifted oil and Bitcoin for reasons this file cannot yet explain. That's worth treating as informative, not just convenient: either the market genuinely believes the known legal/political risks are already priced in, or today's breadth is masking a NVDA-specific risk that reasserts itself the moment a transcript or leak lands. Polymarket's sharp AI-bubble pullback argues for the former reading, not the latter. None of this changes the portfolio's zero-position stance (226 consecutive days) — the standing re-entry bar stays high, and a single risk-on morning against live, unresolved governance exposure is not the kind of resolved, multi-session-confirmed setup that bar requires. CoreWeave's loan launch, now Bloomberg-confirmed, remains the cleanest live test of AI-infrastructure credit conditions, with Thursday's order deadline the next checkpoint. Iran remains the one unambiguously quiet beat on file.</p>
+  </div>
+
+  <h2>Sources</h2>
+  <div class="sources">
+    <p>
+      <a href="https://www.cbsnews.com/live-updates/jensen-huang-nvidia-testimony-congress-senate-leadership-elections/">CBS News — live updates, Huang's House testimony</a> &middot;
+      <a href="https://apnews.com/article/2bce623a6511e031b82aa4da7e511f7e">Associated Press — Huang's prepared remarks</a> &middot;
+      <a href="https://www.investing.com/news/economy-news/exclusivemegaspeed-records-reveal-13-billion-in-nvidia-deals-with-alibaba-unit-inspurlinked-supplier-5057640">Reuters via Investing.com — Megaspeed approval records</a> &middot;
+      <a href="https://nvidianews.nvidia.com/news/cerebras-and-nvidia-collaborate-to-accelerate-agentic-inference">NVIDIA Newsroom — Cerebras disaggregated-inference collaboration</a> &middot;
+      <a href="https://foreignaffairs.house.gov/news/press-releases/media-advisory-jensen-huang-to-appear-before-house-foreign-affairs-and-select-committee-on-ccp">House Foreign Affairs Committee — hearing advisory</a> &middot;
+      <a href="https://polymarket.com/event/ai-bubble-burst-by">Polymarket — AI bubble burst contracts</a>
+    </p>
+    <p>Full beat-by-beat sourcing and prior-run detail: see <code>state/*.md</code> and <code>daily/2026-12-01-morning.md</code> in the working repository. Market data: live IBKR snapshot, ~07:00 PT / ~10:00 ET.</p>
+  </div>
+
+  <div class="footer">
+    Andres's daily news analyst &middot; Structural reads, not headline regurgitation &middot; All timestamps Pacific time &middot; Generated 2026-12-01 ~08:00 PT
+  </div>
+
+</div>
+
+</body>
+</html>
