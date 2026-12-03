@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daily News Brief — December 2, 2026 Evening</title>
+<style>
+  :root {
+    --bg: #0b0e14;
+    --surface: #121820;
+    --surface2: #1a2230;
+    --border: #243044;
+    --text: #c8d3e0;
+    --text-dim: #6b7d93;
+    --heading: #e8edf3;
+    --accent: #4fc3f7;
+    --accent2: #81c784;
+    --warn: #ffb74d;
+    --danger: #ef5350;
+    --gold: #ffd54f;
+    --purple: #b39ddb;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'SF Pro Text', -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    font-size: 15px;
+  }
+  .header {
+    background: linear-gradient(135deg, #1a0a0a 0%, #2a0a1a 50%, #0a1a2e 100%);
+    border-bottom: 1px solid var(--danger);
+    padding: 50px 40px 40px;
+    text-align: center;
+  }
+  .header .day-tag {
+    display: inline-block;
+    background: rgba(239,83,80,0.2);
+    border: 1px solid rgba(239,83,80,0.4);
+    color: var(--danger);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 4px 14px;
+    border-radius: 4px;
+    margin-bottom: 16px;
+  }
+  .header h1 {
+    font-size: 34px;
+    font-weight: 700;
+    color: var(--heading);
+    letter-spacing: -0.5px;
+    margin-bottom: 6px;
+  }
+  .header .subtitle {
+    font-size: 18px;
+    color: var(--warn);
+    font-weight: 400;
+  }
+  .header .subtitle-sub {
+    font-size: 13px;
+    color: var(--text-dim);
+    margin-top: 10px;
+    max-width: 720px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .container {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 40px;
+  }
+  h2 {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--heading);
+    margin: 48px 0 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+  }
+  h2:first-child { margin-top: 0; }
+  h3 {
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--accent);
+    margin: 28px 0 12px;
+  }
+  p { margin-bottom: 14px; }
+  strong { color: var(--heading); }
+  em { color: var(--accent); font-style: italic; }
+  ul, ol { margin: 0 0 14px 22px; }
+  li { margin-bottom: 6px; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+    margin: 16px 0;
+  }
+  table th {
+    text-align: left;
+    padding: 10px 14px;
+    background: var(--surface2);
+    color: var(--text-dim);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 600;
+    border-bottom: 1px solid var(--border);
+  }
+  table td {
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  table tr:last-child td { border-bottom: none; }
+  table td:first-child {
+    font-weight: 700;
+    color: var(--heading);
+  }
+  .badge {
+    display: inline-block;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    padding: 2px 7px;
+    border-radius: 3px;
+    margin-left: 6px;
+    vertical-align: middle;
+    text-transform: uppercase;
+  }
+  .badge-red { background: var(--danger); color: #fff; }
+  .badge-green { background: var(--accent2); color: var(--bg); }
+  .badge-blue { background: var(--accent); color: var(--bg); }
+  .badge-yellow { background: var(--warn); color: var(--bg); }
+  .badge-purple { background: var(--purple); color: var(--bg); }
+  .tldr-box {
+    background: linear-gradient(135deg, rgba(239,83,80,0.1), rgba(255,183,77,0.05));
+    border: 2px solid var(--danger);
+    border-radius: 10px;
+    padding: 24px 28px;
+    margin: 24px 0 32px;
+  }
+  .tldr-box h3 {
+    color: var(--danger);
+    margin-top: 0;
+    font-size: 15px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+  .delta-callout {
+    background: var(--surface2);
+    border-left: 3px solid var(--accent);
+    border-radius: 0 6px 6px 0;
+    padding: 12px 18px;
+    margin: 0 0 20px;
+    font-size: 13.5px;
+    color: var(--text-dim);
+  }
+  .delta-callout strong { color: var(--accent); }
+  .moved-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--gold);
+    border-radius: 8px;
+    padding: 20px 24px;
+    margin: 20px 0;
+  }
+  .moved-box h3 { color: var(--gold); margin-top: 0; }
+  .moved-box table { margin: 8px 0 0; }
+  .punchline-box {
+    background: linear-gradient(135deg, rgba(239,83,80,0.08), rgba(79,195,247,0.05));
+    border: 2px solid rgba(239,83,80,0.3);
+    border-radius: 10px;
+    padding: 28px;
+    margin: 32px 0;
+    text-align: center;
+  }
+  .punchline-box h3 {
+    color: var(--danger);
+    font-size: 18px;
+    margin-top: 0;
+    margin-bottom: 14px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+  .punchline-box p {
+    font-size: 15.5px;
+    line-height: 1.8;
+    max-width: 760px;
+    margin: 0 auto 10px;
+    color: var(--text);
+  }
+  .watchlist {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 18px 24px;
+    margin: 20px 0;
+  }
+  .watchlist ul { margin-left: 20px; }
+  .watchlist ul li { margin-bottom: 8px; font-size: 14px; }
+  .sources { font-size: 12.5px; color: var(--text-dim); }
+  .sources a { color: var(--accent); text-decoration: none; }
+  .sources a:hover { text-decoration: underline; }
+  .footer {
+    border-top: 1px solid var(--border);
+    margin-top: 50px;
+    padding-top: 20px;
+    color: var(--text-dim);
+    font-size: 12px;
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="day-tag">Wednesday &middot; Evening Wrap</div>
+  <h1>Daily News Brief — December 2, 2026</h1>
+  <div class="subtitle">Evening Wrap</div>
+  <div class="subtitle-sub">Close: ~16:30 PT &middot; Day 278, Wednesday &middot; This morning's "NVDA-specific risk, decoupled from its financed ecosystem" read did not survive the close &mdash; the session ended as broad risk-off across the whole AI/chip/neocloud/private-credit complex &middot; 229th consecutive zero-position day</div>
+</div>
+
+<div class="container">
+
+  <div class="tldr-box">
+    <h3>TL;DR — What Changed Since This Morning</h3>
+    <ul>
+      <li><strong>This morning's divergence story did not hold.</strong> At mid-morning, NVDA was down hard on its own (-4.14%) while CoreWeave, Nebius, and private-credit names (OWL, APO, ARCC) rallied. By the close, CRWV, NBIS, OWL, and APO had all given back those gains to finish flat-to-red — only ARCC stayed green, and smaller.</li>
+      <li><strong>NVDA's own weakness held exactly where it was at mid-morning</strong> — closed -4.14% ($150.19), not better, not worse. What changed is that the rest of the complex caught down to it instead of pulling away.</li>
+      <li><strong>The broader chip/memory complex joined the selloff by the close</strong> — AVGO -1.73%, TSM -2.97%, MU -2.52%, AMD -2.45% — none of which were meaningfully red this morning. SPY (-0.50%) and QQQ (-1.20%) also turned red, though VIX kept falling (-4.57% to 18.38), an odd divergence worth flagging as unresolved.</li>
+      <li><strong>NVIDIA GC Tim Teter's closed-door House session happened today — no leak or transcript yet.</strong> Nothing concrete from it explains tonight's broad reversal. Thursday brings a double catalyst: Huang's first public Senate Banking hearing (10am ET) and CoreWeave's $4.3B loan-order deadline, same day.</li>
+      <li><strong>Polymarket's AI-bubble contracts barely moved on this reversal</strong> — Dec 31, 2026 bucket held at 13% (from 13.3% this morning), June 30, 2027 ticked up only slightly to 33% (from 32%). Per the standing rule that Polymarket wins when it disagrees with the tape: smart money is not (yet) treating tonight's broad-based red close as a material repricing of bubble-burst odds.</li>
+    </ul>
+  </div>
+
+  <div class="moved-box">
+    <h3>Morning &rarr; Evening: What Moved</h3>
+    <table>
+      <tr><th>Instrument</th><th>Morning (~10am ET)</th><th>Close (~4pm ET)</th><th>Note</th></tr>
+      <tr><td>NVDA</td><td style="color:var(--danger)">-4.14%</td><td style="color:var(--danger)">-4.14%</td><td><strong>Held exactly where it was — standalone weakness didn't narrow or widen.</strong></td></tr>
+      <tr><td>CRWV</td><td style="color:var(--accent2)">+3.57%</td><td>-0.06%</td><td>Gave back almost the entire morning rally.</td></tr>
+      <tr><td>NBIS</td><td style="color:var(--danger)">-1.23%</td><td style="color:var(--danger)">-3.78%</td><td>Got worse, not better.</td></tr>
+      <tr><td>OWL</td><td style="color:var(--accent2)">+3.33%</td><td>-0.10%</td><td>Gave back the morning rally.</td></tr>
+      <tr><td>APO</td><td style="color:var(--accent2)">+2.43%</td><td style="color:var(--danger)">-0.60%</td><td>Reversed to red.</td></tr>
+      <tr><td>ARCC</td><td style="color:var(--accent2)">+1.06%</td><td style="color:var(--accent2)">+0.69%</td><td>Only name to hold a gain, and smaller.</td></tr>
+      <tr><td>AVGO</td><td style="color:var(--warn)">-1.34%</td><td style="color:var(--danger)">-1.73%</td><td>Joined the selloff.</td></tr>
+      <tr><td>TSM (ADR)</td><td style="color:var(--warn)">-1.91%</td><td style="color:var(--danger)">-2.97%</td><td>Joined the selloff.</td></tr>
+      <tr><td>MU</td><td style="color:var(--accent2)">+1.24%</td><td style="color:var(--danger)">-2.52%</td><td>Full reversal.</td></tr>
+      <tr><td>AMD</td><td>+0.09%</td><td style="color:var(--danger)">-2.45%</td><td>Full reversal.</td></tr>
+      <tr><td>AMZN</td><td style="color:var(--accent2)">+0.43%</td><td style="color:var(--danger)">-0.64%</td><td>Reversed to red.</td></tr>
+      <tr><td>SPY</td><td>+0.08%</td><td style="color:var(--danger)">-0.50%</td><td>First red close in several sessions.</td></tr>
+      <tr><td>QQQ</td><td style="color:var(--warn)">-0.57%</td><td style="color:var(--danger)">-1.20%</td><td></td></tr>
+      <tr><td>VIX</td><td>19.32 (+0.31%)</td><td>18.38 (-4.57%)</td><td>Kept falling even as equities sold off — unresolved divergence.</td></tr>
+      <tr><td>USO (oil proxy)</td><td style="color:var(--accent2)">+1.80%</td><td style="color:var(--accent2)">+1.04%</td><td>Gave back about half the gain; still no Gulf catalyst.</td></tr>
+      <tr><td>Bitcoin</td><td>-1.59% ($59,468)</td><td>-0.95% ($59,020)</td><td>Modest additional give-back.</td></tr>
+    </table>
+    <p style="margin-top:12px; font-size:12.5px; color:var(--text-dim);">Morning figures per this morning's brief (live IBKR snapshot, ~10:01 ET). Closing figures per live IBKR snapshot at the close, ~16:15 PT / 4:15pm ET.</p>
+  </div>
+
+  <h2>Markets / Macro</h2>
+  <div class="delta-callout"><strong>Delta since this morning:</strong> the NVDA/sector divergence collapsed into broad risk-off by the close.</div>
+  <p>NVDA closed at exactly its mid-morning read, -4.14% ($150.19) — its standalone weakness held all session without narrowing or deepening. But the rest of the complex that had been rallying against it gave that up: CRWV closed flat (-0.06%, versus +3.57% at mid-morning), NBIS worsened to -3.78%, OWL and APO both reversed to red (-0.10% and -0.60%), and only ARCC held a smaller gain (+0.69%). The broader chip/memory names that were mixed-to-flat this morning — AVGO, TSM, MU, AMD — all closed down 1.7-3.0%. SPY and QQQ, flat all morning, closed red (-0.50% and -1.20%). VIX kept falling (-4.57% to 18.38) even as the tape turned red — a genuine divergence between a falling VIX and a broadly red close that doesn't fit a clean narrative and isn't resolved tonight.</p>
+  <p><strong>Read:</strong> this morning's clean story — NVDA-specific risk, decoupled from the neoclouds and private-credit names it finances — did not survive the session. Tonight is better described as broad-based risk-off hitting the whole AI-financing complex together, with NVDA simply the hardest-hit name inside it. No confirmed catalyst (NVIDIA GC Tim Teter's closed-door session today, or any other headline) explains the shift.</p>
+
+  <h2>AI Ecosystem / NVIDIA</h2>
+  <div class="delta-callout"><strong>Delta since this morning:</strong> Teter's closed-door House session happened; no leak or transcript yet.</div>
+  <p>NVIDIA GC Tim Teter appeared today before the same House Foreign Affairs and China Select Committee panels Huang faced Monday. A dedicated search this evening found no leak, lawmaker readout, or transcript — consistent with the closed-door format; Huang's own session took until that evening for lawmakers' public characterizations to emerge, so a readout from today's session may still land overnight. Nothing here explains tonight's broad market reversal.</p>
+  <p>Confirmed still on the calendar: Huang's first <strong>public</strong> testimony is tomorrow, Thursday Dec 3, 10:00am ET, before the Senate Banking Committee (open/hybrid session, Dirksen 106), per the committee's own hearing page — Huang is the sole listed witness. This lands the same day as CoreWeave's loan-order deadline, making tomorrow a genuine double catalyst.</p>
+  <p><strong>Read:</strong> the AI analyst's own latest report remains this morning's (Dec 2 premarket) — no newer upstream report exists; the next is due tomorrow morning, Thursday, per the analyst's weekday schedule.</p>
+
+  <h2>Portfolio Tickers</h2>
+  <div class="delta-callout"><strong>Delta since this morning:</strong> 229th consecutive zero-position day. The morning's split reversed into broad red by the close.</div>
+  <p>NVDA closed exactly where its mid-morning read had it (-4.14%), the worst performer, unchanged in severity. CRWV, NBIS, OWL, and APO all gave back their morning rallies to close flat-to-red; only ARCC stayed green. AVGO, TSM, MU, AMD, and AMZN all turned red by the close too. CoreWeave's loan-order deadline and Huang's public Senate hearing both land tomorrow, Thursday Dec 3.</p>
+
+  <h2>Private Credit</h2>
+  <div class="delta-callout"><strong>Delta since this morning:</strong> OWL and APO gave back their rallies to close red; only ARCC held a (smaller) gain.</div>
+  <p>OWL closed -0.10% (reversing the morning's +3.33%); APO closed -0.60% (reversing +2.43%); ARCC closed +0.69%, still positive but smaller than the morning's +1.06%. CoreWeave's own equity also gave back its rally (CRWV closed -0.06% vs. +3.57% this morning). No new dedicated Blue Owl, Apollo, Ares Capital, or KKR news found tonight — this reads as sympathy with the broader complex-wide risk-off close, not a private-credit-specific catalyst. CoreWeave's $4.3B loan remains in syndication; investor orders are due <strong>tomorrow, Thursday, December 3</strong>.</p>
+  <p><strong>Read:</strong> this morning's "decoupling broke, private-credit names rallying while NVDA fell" framing was a half-day phenomenon, not a session-long one. Tomorrow's loan-order deadline remains the real test of whether this financing channel actually clears — now arriving the same day as Huang's public Senate hearing.</p>
+
+  <h2>Iran / Middle East Geopolitics</h2>
+  <div class="delta-callout"><strong>Delta since this morning:</strong> no material change — a twenty-second-plus consecutive quiet run.</div>
+  <p>No new Gulf incident, Houthi/Red Sea activity, Oman-Qatar talks update, or Eisenkot coalition movement found tonight. Eisenkot's mandate deadline remains December 6, now 4 days out. A live Polymarket re-pull shows will-the-US-invade-Iran-before-2027 at 3% Yes, down from this morning's 4% — continuing to tick down. The Hormuz contract remains unreadable tonight, the same standing client-side-rendering gap logged before.</p>
+
+  <h2>Polymarket Calibration</h2>
+  <div class="delta-callout"><strong>Delta since this morning:</strong> the AI-bubble buckets barely moved despite the market's broad reversal — a genuine non-confirmation worth sitting with.</div>
+  <table>
+    <tr><th>Contract</th><th>This morning</th><th>Tonight</th><th>Note</th></tr>
+    <tr><td>AI bubble burst by Dec 31, 2026</td><td>13.3% Yes</td><td><strong>13% Yes</strong></td><td>Essentially flat despite a broadly red close.</td></tr>
+    <tr><td>AI bubble burst by June 30, 2027</td><td>32% Yes</td><td><strong>33% Yes</strong></td><td>Only a slight uptick.</td></tr>
+    <tr><td>Invade Iran before 2027</td><td>4% Yes</td><td><strong>3% Yes</strong></td><td>Continuing to tick down.</td></tr>
+    <tr><td>Hormuz traffic normal by Dec 31</td><td>2% Yes</td><td>unreadable</td><td>Page loaded but returned only boilerplate — standing tooling gap, not a confirmed reading.</td></tr>
+  </table>
+  <p><strong>Per Andres's standing rule, Polymarket wins over the tape when they disagree.</strong> Tonight is exactly that case: sophisticated money is not (yet) treating today's broad-based equity reversal as a material update to AI-bubble-burst odds, even though the close was materially worse than the morning's divergence-only framing suggested. Worth checking again on tomorrow's open with more volume behind it, rather than concluding either way tonight.</p>
+
+  <div class="punchline-box">
+    <h3>Bottom Line / Portfolio Implication</h3>
+    <p>This morning's read — that NVIDIA's own legal and governance overhang could move NVDA separately from the broader AI-financing ecosystem it underwrites — did not survive the trading day. By the close, CoreWeave, Nebius, and the private-credit names that had rallied away from NVDA at mid-morning had all rejoined it to the downside, and the broader chip/memory complex (AVGO, TSM, MU, AMD) turned red too. The honest read is that today ended as broad-based risk-off across the whole complex, with NVDA simply the hardest-hit name inside it — not the clean, differentiated "company-specific risk" story this file published seven hours ago. Polymarket's unmoved AI-bubble contracts argue against reading too much into a single session's reversal; the real test is whether tomorrow's open confirms tonight's broad weakness or snaps back toward a divergence pattern. Tomorrow brings a genuine double catalyst — Huang's first public Senate Banking testimony and CoreWeave's $4.3B loan-order deadline, landing the same day — which should do more to resolve the question than anything in today's unexplained close. Nothing here clears the bar for re-entry — 229 consecutive zero-position days. Iran remains the one unambiguously quiet beat on file.</p>
+  </div>
+
+  <h2>Sources</h2>
+  <div class="sources">
+    <p>
+      <a href="https://www.banking.senate.gov/hearings/protecting-americas-ai-advantage-oversight-of-us-export-controls">Senate Banking Committee — hearing page, Dec 3 public testimony confirmed</a> &middot;
+      <a href="https://www.newsquawk.com/headlines/nvidia-nvda-evp-and-general-counsel-tim-teter-agreed-to-closeddoor-testimony-before-the-house-china-and-intelligence-committees-according-to-punchbowl">Newsquawk/Punchbowl — Teter's Dec 2 closed-door session</a> &middot;
+      <a href="https://polymarket.com/event/ai-bubble-burst-by">Polymarket — AI bubble burst contracts</a> &middot;
+      <a href="https://polymarket.com/event/will-the-us-invade-iran-before-2027">Polymarket — US-invades-Iran contract</a>
+    </p>
+    <p>Full beat-by-beat sourcing and prior-run detail: see <code>state/*.md</code> and <code>daily/2026-12-02-evening.md</code> in the working repository. Market data: live IBKR snapshot at the close, ~16:15 PT / 4:15pm ET.</p>
+  </div>
+
+  <div class="footer">
+    Andres's daily news analyst &middot; Structural reads, not headline regurgitation &middot; All timestamps Pacific time &middot; Generated 2026-12-02 ~16:30 PT
+  </div>
+
+</div>
+
+</body>
+</html>
