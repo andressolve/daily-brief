@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Daily News Brief — December 2, 2026 Evening</title>
+<title>Daily News Brief — December 3, 2026</title>
 <style>
   :root {
     --bg: #0b0e14;
@@ -29,16 +29,16 @@
     font-size: 15px;
   }
   .header {
-    background: linear-gradient(135deg, #1a0a0a 0%, #2a0a1a 50%, #0a1a2e 100%);
-    border-bottom: 1px solid var(--danger);
+    background: linear-gradient(135deg, #0a1a2e 0%, #1a0a1a 50%, #0a1a1a 100%);
+    border-bottom: 1px solid var(--accent);
     padding: 50px 40px 40px;
     text-align: center;
   }
   .header .day-tag {
     display: inline-block;
-    background: rgba(239,83,80,0.2);
-    border: 1px solid rgba(239,83,80,0.4);
-    color: var(--danger);
+    background: rgba(79,195,247,0.15);
+    border: 1px solid rgba(79,195,247,0.4);
+    color: var(--accent);
     font-size: 11px;
     font-weight: 700;
     letter-spacing: 2px;
@@ -136,14 +136,14 @@
   .badge-yellow { background: var(--warn); color: var(--bg); }
   .badge-purple { background: var(--purple); color: var(--bg); }
   .tldr-box {
-    background: linear-gradient(135deg, rgba(239,83,80,0.1), rgba(255,183,77,0.05));
-    border: 2px solid var(--danger);
+    background: linear-gradient(135deg, rgba(79,195,247,0.1), rgba(255,183,77,0.05));
+    border: 2px solid var(--accent);
     border-radius: 10px;
     padding: 24px 28px;
     margin: 24px 0 32px;
   }
   .tldr-box h3 {
-    color: var(--danger);
+    color: var(--accent);
     margin-top: 0;
     font-size: 15px;
     letter-spacing: 1.5px;
@@ -151,34 +151,76 @@
   }
   .delta-callout {
     background: var(--surface2);
-    border-left: 3px solid var(--accent);
+    border-left: 3px solid var(--warn);
     border-radius: 0 6px 6px 0;
     padding: 12px 18px;
-    margin: 0 0 20px;
+    margin: 0 0 18px;
     font-size: 13.5px;
-    color: var(--text-dim);
   }
-  .delta-callout strong { color: var(--accent); }
-  .moved-box {
+  .delta-callout strong { color: var(--warn); }
+  .faction-card {
     background: var(--surface);
     border: 1px solid var(--border);
-    border-left: 3px solid var(--gold);
-    border-radius: 8px;
-    padding: 20px 24px;
-    margin: 20px 0;
+    border-radius: 10px;
+    padding: 22px 26px;
+    border-left: 4px solid var(--border);
+    margin: 16px 0;
   }
-  .moved-box h3 { color: var(--gold); margin-top: 0; }
-  .moved-box table { margin: 8px 0 0; }
+  .faction-card.f-green { border-left-color: var(--accent2); }
+  .faction-card.f-warn { border-left-color: var(--warn); }
+  .faction-card.f-danger { border-left-color: var(--danger); }
+  .faction-card.f-accent { border-left-color: var(--accent); }
+  .faction-card h4 {
+    font-size: 16px;
+    color: var(--heading);
+    margin-bottom: 4px;
+  }
+  .faction-card .lead {
+    font-size: 12px;
+    color: var(--text-dim);
+    margin-bottom: 14px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .quote-box {
+    background: var(--surface);
+    border-left: 3px solid var(--accent);
+    padding: 16px 22px;
+    margin: 16px 0;
+    font-style: italic;
+    color: var(--text);
+    border-radius: 0 6px 6px 0;
+  }
+  .quote-box .src {
+    display: block;
+    margin-top: 8px;
+    font-style: normal;
+    font-size: 12px;
+    color: var(--text-dim);
+  }
+  .honest-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--purple);
+    border-radius: 8px;
+    padding: 22px 26px;
+    margin: 24px 0;
+  }
+  .honest-box h3 {
+    color: var(--purple);
+    margin-top: 0;
+    margin-bottom: 14px;
+  }
   .punchline-box {
-    background: linear-gradient(135deg, rgba(239,83,80,0.08), rgba(79,195,247,0.05));
-    border: 2px solid rgba(239,83,80,0.3);
+    background: linear-gradient(135deg, rgba(79,195,247,0.08), rgba(239,83,80,0.05));
+    border: 2px solid rgba(79,195,247,0.3);
     border-radius: 10px;
     padding: 28px;
     margin: 32px 0;
     text-align: center;
   }
   .punchline-box h3 {
-    color: var(--danger);
+    color: var(--accent);
     font-size: 18px;
     margin-top: 0;
     margin-bottom: 14px;
@@ -204,6 +246,9 @@
   .sources { font-size: 12.5px; color: var(--text-dim); }
   .sources a { color: var(--accent); text-decoration: none; }
   .sources a:hover { text-decoration: underline; }
+  .up { color: var(--accent2); font-weight: 700; }
+  .down { color: var(--danger); font-weight: 700; }
+  .flat { color: var(--warn); font-weight: 700; }
   .footer {
     border-top: 1px solid var(--border);
     margin-top: 50px;
@@ -217,103 +262,134 @@
 <body>
 
 <div class="header">
-  <div class="day-tag">Wednesday &middot; Evening Wrap</div>
-  <h1>Daily News Brief — December 2, 2026</h1>
-  <div class="subtitle">Evening Wrap</div>
-  <div class="subtitle-sub">Close: ~16:30 PT &middot; Day 278, Wednesday &middot; This morning's "NVDA-specific risk, decoupled from its financed ecosystem" read did not survive the close &mdash; the session ended as broad risk-off across the whole AI/chip/neocloud/private-credit complex &middot; 229th consecutive zero-position day</div>
+  <div class="day-tag">Daily News Brief · Morning</div>
+  <h1>December 3, 2026 — Morning Brief</h1>
+  <div class="subtitle">Huang's public Senate hearing is live; CoreWeave's loan deadline lands the same day</div>
+  <div class="subtitle-sub">Run: ~07:15 PT / 10:15 ET · Day 279 · Eisenkot's mandate deadline T-3 days (Dec 6) · Hearing began 10:00 ET, not yet concluded as of this run</div>
 </div>
 
 <div class="container">
 
-  <div class="tldr-box">
-    <h3>TL;DR — What Changed Since This Morning</h3>
-    <ul>
-      <li><strong>This morning's divergence story did not hold.</strong> At mid-morning, NVDA was down hard on its own (-4.14%) while CoreWeave, Nebius, and private-credit names (OWL, APO, ARCC) rallied. By the close, CRWV, NBIS, OWL, and APO had all given back those gains to finish flat-to-red — only ARCC stayed green, and smaller.</li>
-      <li><strong>NVDA's own weakness held exactly where it was at mid-morning</strong> — closed -4.14% ($150.19), not better, not worse. What changed is that the rest of the complex caught down to it instead of pulling away.</li>
-      <li><strong>The broader chip/memory complex joined the selloff by the close</strong> — AVGO -1.73%, TSM -2.97%, MU -2.52%, AMD -2.45% — none of which were meaningfully red this morning. SPY (-0.50%) and QQQ (-1.20%) also turned red, though VIX kept falling (-4.57% to 18.38), an odd divergence worth flagging as unresolved.</li>
-      <li><strong>NVIDIA GC Tim Teter's closed-door House session happened today — no leak or transcript yet.</strong> Nothing concrete from it explains tonight's broad reversal. Thursday brings a double catalyst: Huang's first public Senate Banking hearing (10am ET) and CoreWeave's $4.3B loan-order deadline, same day.</li>
-      <li><strong>Polymarket's AI-bubble contracts barely moved on this reversal</strong> — Dec 31, 2026 bucket held at 13% (from 13.3% this morning), June 30, 2027 ticked up only slightly to 33% (from 32%). Per the standing rule that Polymarket wins when it disagrees with the tape: smart money is not (yet) treating tonight's broad-based red close as a material repricing of bubble-burst odds.</li>
-    </ul>
-  </div>
+<!-- ====================== TL;DR ====================== -->
+<div class="tldr-box">
+  <h3>TL;DR — What changed and why it matters</h3>
+  <ul>
+    <li><strong>Huang's first public testimony since his Nov 23 reinstatement began 10am ET today</strong> before the Senate Banking Committee. His written testimony softened in tone — NPR reports he will tell senators he "did not see clearly" China's geopolitical risks, a step beyond Tuesday's flat denial but not an admission of diversion. Sen. Cotton called it a "central contradiction"; Sen. Warren floated breaking up NVIDIA. <strong>This run caught only the hearing's opening minutes — no conclusion exists yet.</strong></li>
+    <li><strong>NVDA is down a real but moderate -2.12% ($148.50)</strong> while MU (+3.82%), AMD (+4.24%), and especially NBIS (+6.55%) are rallying hard — a sharp repeat of Wednesday morning's NVDA-vs-complex split, which fully reversed into broad risk-off by Wednesday's close. Treat today's divergence with the same skepticism.</li>
+    <li><strong>CoreWeave's $4.3B Meta-backed GPU loan is reported oversubscribed</strong>, with investor orders due today — but no independent confirmation of final pricing exists yet, and OWL/APO/ARCC are all modestly red, not rallying on the news.</li>
+    <li><strong>VIX spiked +8.32% to 19.91</strong> — a real hearing-day volatility premium that SPY (-0.47%) and QQQ (+0.10%) don't otherwise show.</li>
+    <li><strong>Iran: 23rd-plus consecutive quiet run, no material change.</strong> Eisenkot's mandate deadline is now 3 days out. Polymarket's longer-dated AI-bubble contract (June 2027) climbed to 36% from 33% overnight — a real, if modest, continuation of its multi-session drift higher.</li>
+  </ul>
+</div>
 
-  <div class="moved-box">
-    <h3>Morning &rarr; Evening: What Moved</h3>
-    <table>
-      <tr><th>Instrument</th><th>Morning (~10am ET)</th><th>Close (~4pm ET)</th><th>Note</th></tr>
-      <tr><td>NVDA</td><td style="color:var(--danger)">-4.14%</td><td style="color:var(--danger)">-4.14%</td><td><strong>Held exactly where it was — standalone weakness didn't narrow or widen.</strong></td></tr>
-      <tr><td>CRWV</td><td style="color:var(--accent2)">+3.57%</td><td>-0.06%</td><td>Gave back almost the entire morning rally.</td></tr>
-      <tr><td>NBIS</td><td style="color:var(--danger)">-1.23%</td><td style="color:var(--danger)">-3.78%</td><td>Got worse, not better.</td></tr>
-      <tr><td>OWL</td><td style="color:var(--accent2)">+3.33%</td><td>-0.10%</td><td>Gave back the morning rally.</td></tr>
-      <tr><td>APO</td><td style="color:var(--accent2)">+2.43%</td><td style="color:var(--danger)">-0.60%</td><td>Reversed to red.</td></tr>
-      <tr><td>ARCC</td><td style="color:var(--accent2)">+1.06%</td><td style="color:var(--accent2)">+0.69%</td><td>Only name to hold a gain, and smaller.</td></tr>
-      <tr><td>AVGO</td><td style="color:var(--warn)">-1.34%</td><td style="color:var(--danger)">-1.73%</td><td>Joined the selloff.</td></tr>
-      <tr><td>TSM (ADR)</td><td style="color:var(--warn)">-1.91%</td><td style="color:var(--danger)">-2.97%</td><td>Joined the selloff.</td></tr>
-      <tr><td>MU</td><td style="color:var(--accent2)">+1.24%</td><td style="color:var(--danger)">-2.52%</td><td>Full reversal.</td></tr>
-      <tr><td>AMD</td><td>+0.09%</td><td style="color:var(--danger)">-2.45%</td><td>Full reversal.</td></tr>
-      <tr><td>AMZN</td><td style="color:var(--accent2)">+0.43%</td><td style="color:var(--danger)">-0.64%</td><td>Reversed to red.</td></tr>
-      <tr><td>SPY</td><td>+0.08%</td><td style="color:var(--danger)">-0.50%</td><td>First red close in several sessions.</td></tr>
-      <tr><td>QQQ</td><td style="color:var(--warn)">-0.57%</td><td style="color:var(--danger)">-1.20%</td><td></td></tr>
-      <tr><td>VIX</td><td>19.32 (+0.31%)</td><td>18.38 (-4.57%)</td><td>Kept falling even as equities sold off — unresolved divergence.</td></tr>
-      <tr><td>USO (oil proxy)</td><td style="color:var(--accent2)">+1.80%</td><td style="color:var(--accent2)">+1.04%</td><td>Gave back about half the gain; still no Gulf catalyst.</td></tr>
-      <tr><td>Bitcoin</td><td>-1.59% ($59,468)</td><td>-0.95% ($59,020)</td><td>Modest additional give-back.</td></tr>
-    </table>
-    <p style="margin-top:12px; font-size:12.5px; color:var(--text-dim);">Morning figures per this morning's brief (live IBKR snapshot, ~10:01 ET). Closing figures per live IBKR snapshot at the close, ~16:15 PT / 4:15pm ET.</p>
-  </div>
+<!-- ====================== IRAN ====================== -->
+<h2>Iran / Middle East Geopolitics</h2>
+<div class="delta-callout"><strong>Delta since last run:</strong> None. Twenty-third-plus consecutive quiet run.</div>
+<p>A dedicated search this morning for any Gulf incident, Houthi/Red Sea activity, Oman-Qatar talks update, or Eisenkot coalition movement found nothing new. Eisenkot's mandate deadline remains <strong>December 6</strong> — now <strong>3 days out</strong>, with a possible 14-day extension to December 20 still on the table and no visible coalition movement reported either way. Polymarket's will-the-US-invade-Iran-before-2027 contract is at <strong>3.3% Yes</strong>, essentially flat versus last night's 3% — continuing its months-long drift near all-time lows.</p>
+<p><strong>The bear case, stated plainly:</strong> twenty-plus consecutive quiet runs is exactly the kind of long calm that precedes a surprise this file would be poorly positioned to catch early — a genuinely quiet beat is not the same as a resolved one, and Eisenkot's deadline in 3 days is the nearest point where that could change. <strong>The bull case:</strong> the quiet has now outlasted several deadlines and news cycles that might have been expected to disturb it, and Polymarket's own odds keep drifting down, not up, which is real information from people with money on the outcome, not just an absence of headlines.</p>
 
-  <h2>Markets / Macro</h2>
-  <div class="delta-callout"><strong>Delta since this morning:</strong> the NVDA/sector divergence collapsed into broad risk-off by the close.</div>
-  <p>NVDA closed at exactly its mid-morning read, -4.14% ($150.19) — its standalone weakness held all session without narrowing or deepening. But the rest of the complex that had been rallying against it gave that up: CRWV closed flat (-0.06%, versus +3.57% at mid-morning), NBIS worsened to -3.78%, OWL and APO both reversed to red (-0.10% and -0.60%), and only ARCC held a smaller gain (+0.69%). The broader chip/memory names that were mixed-to-flat this morning — AVGO, TSM, MU, AMD — all closed down 1.7-3.0%. SPY and QQQ, flat all morning, closed red (-0.50% and -1.20%). VIX kept falling (-4.57% to 18.38) even as the tape turned red — a genuine divergence between a falling VIX and a broadly red close that doesn't fit a clean narrative and isn't resolved tonight.</p>
-  <p><strong>Read:</strong> this morning's clean story — NVDA-specific risk, decoupled from the neoclouds and private-credit names it finances — did not survive the session. Tonight is better described as broad-based risk-off hitting the whole AI-financing complex together, with NVDA simply the hardest-hit name inside it. No confirmed catalyst (NVIDIA GC Tim Teter's closed-door session today, or any other headline) explains the shift.</p>
+<!-- ====================== MARKETS ====================== -->
+<h2>Markets / Macro</h2>
+<div class="delta-callout"><strong>Delta since last run:</strong> A hearing-day split — NVDA down, the memory/AI complex it finances rallying hard, and VIX spiking without a matching index move. This is a sharper version of Wednesday morning's divergence, which fully reversed by the close.</div>
+<p>Live IBKR snapshot, ~10:03 ET (roughly 3 minutes after the Senate Banking hearing's scheduled start):</p>
+<table>
+  <tr><th>Instrument</th><th>Level</th><th>Move</th><th>Note</th></tr>
+  <tr><td>NVDA</td><td>$148.50</td><td class="down">-2.12%</td><td>Senate hearing risk; smaller drop than Tuesday/Wednesday's range</td></tr>
+  <tr><td>MU</td><td>$746.97</td><td class="up">+3.82%</td><td>Reported Goldman upgrade — unconfirmed independently this run</td></tr>
+  <tr><td>AMD</td><td>$477.18</td><td class="up">+4.24%</td><td>No ticker-specific news found</td></tr>
+  <tr><td>NBIS</td><td>$109.02</td><td class="up">+6.55%</td><td>Rallying hard; not clearly tied to the CoreWeave loan story</td></tr>
+  <tr><td>CRWV</td><td>$52.47</td><td class="up">+0.69%</td><td>Only modestly green despite its own loan news</td></tr>
+  <tr><td>TSM</td><td>$374.36</td><td class="up">+1.01%</td><td>Ahead of tomorrow's Trump-led Arizona groundbreaking</td></tr>
+  <tr><td>AVGO</td><td>$340.74</td><td class="flat">+0.11%</td><td>Flat</td></tr>
+  <tr><td>SPY</td><td>$735.38</td><td class="down">-0.47%</td><td>Modest, doesn't reflect VIX's move</td></tr>
+  <tr><td>QQQ</td><td>$666.95</td><td class="flat">+0.10%</td><td>Flat</td></tr>
+  <tr><td>VIX</td><td>19.91</td><td class="up">+8.32%</td><td>Hearing-day volatility premium</td></tr>
+  <tr><td>USO</td><td>$141.05</td><td class="down">-3.03%</td><td>No Gulf catalyst identified</td></tr>
+  <tr><td>AMZN</td><td>$256.44</td><td class="down">-2.3%</td><td>No ticker-specific news found</td></tr>
+  <tr><td>XLE</td><td>$63.29</td><td class="down">-0.55%</td><td>No ticker-specific news found</td></tr>
+</table>
+<p>Bitcoin was not fetched this run — do not infer it is flat. <strong>Read:</strong> this is a real, live split, but this file was burned Wednesday morning treating an identical-looking NVDA-vs-complex divergence as durable; it fully reversed into broad risk-off by the close. The VIX spike without a corresponding move in SPY or QQQ is the odd data point worth watching resolve tonight — either the indexes catch down to VIX's read, or VIX settles back once the hearing's early uncertainty clears.</p>
 
-  <h2>AI Ecosystem / NVIDIA</h2>
-  <div class="delta-callout"><strong>Delta since this morning:</strong> Teter's closed-door House session happened; no leak or transcript yet.</div>
-  <p>NVIDIA GC Tim Teter appeared today before the same House Foreign Affairs and China Select Committee panels Huang faced Monday. A dedicated search this evening found no leak, lawmaker readout, or transcript — consistent with the closed-door format; Huang's own session took until that evening for lawmakers' public characterizations to emerge, so a readout from today's session may still land overnight. Nothing here explains tonight's broad market reversal.</p>
-  <p>Confirmed still on the calendar: Huang's first <strong>public</strong> testimony is tomorrow, Thursday Dec 3, 10:00am ET, before the Senate Banking Committee (open/hybrid session, Dirksen 106), per the committee's own hearing page — Huang is the sole listed witness. This lands the same day as CoreWeave's loan-order deadline, making tomorrow a genuine double catalyst.</p>
-  <p><strong>Read:</strong> the AI analyst's own latest report remains this morning's (Dec 2 premarket) — no newer upstream report exists; the next is due tomorrow morning, Thursday, per the analyst's weekday schedule.</p>
+<!-- ====================== AI ECOSYSTEM ====================== -->
+<h2>AI Ecosystem</h2>
+<div class="delta-callout"><strong>Delta since last run:</strong> Huang's public Senate hearing is underway — this is a genuine gap, not a finished story. Written testimony softened in tone; early senator remarks were pointed; no conclusion or transcript exists yet.</div>
+<p><strong>AI analyst source reviewed:</strong> <code>research/2026/2026-12-03-update.md</code> (report date 2026-12-03, premarket, as of 06:06 PT / 09:06 ET) — on schedule, no gap.</p>
+<p>Jensen Huang's first public congressional testimony since his November 23 reinstatement began at 10:00am ET today before the Senate Banking Committee, titled "Protecting America's AI Advantage: Oversight of US Export Controls." His written testimony, released ahead of the hearing, moved rhetorically from Tuesday's closed-door House denial — NPR's preview frames him as telling the Senate he "<em>did not see clearly</em>" China's geopolitical risks, a step toward acknowledging a blind spot, short of admitting chips were actually diverted. Opening exchanges, per early CNBC and CBS coverage:</p>
+<div class="quote-box">
+  Sen. Tom Cotton (R-AR): Huang's reputation as a "singular genius" is in direct conflict with his claim that he didn't know where his own chips ended up — a "central contradiction." Cotton separately said NVIDIA has spent more on lobbying against China export controls than on compliance (no supporting figures found yet).
+  <span class="src">— CNBC live coverage, Dec 3</span>
+</div>
+<div class="quote-box">
+  Sen. Elizabeth Warren: floated breaking up NVIDIA — "maybe the right answer here is we get more competition" — and called the affair "two giant intertwined scandals," covering national security and corruption. Huang can't escape responsibility by pointing to what the administration knew: "no get-out-of-jail-free cards."
+  <span class="src">— CNBC live coverage, Dec 3</span>
+</div>
+<p><strong>This brief does not have the hearing's outcome.</strong> The live IBKR snapshot above was taken roughly 3 minutes after the hearing's scheduled start; no transcript, closing readout, or post-hearing lawmaker statement had surfaced in this run's searches. Tonight's evening run needs to establish how the hearing actually concluded — whether it produced a damaging admission, a clean denial that held, or (as with Tuesday's closed-door session) an ambiguous, disputed characterization.</p>
+<p><strong>CoreWeave's $4.3B Meta-backed GPU loan is reported oversubscribed</strong>, per the AI analyst's premarket report (citing Bloomberg via Newsquawk) — six-year tenor, priced at SOFR+3.25%, offered at 98.50-99 cents on the dollar, expected investment-grade ratings despite CoreWeave's own junk credit rating. Investor orders are due today. A dedicated web search this morning found no independent confirmation that the loan has actually priced or closed — treat "oversubscribed" as a one-source claim pending a closing release.</p>
+<p><strong>Bear case:</strong> a market that drops NVDA only 2% on rhetoric this pointed (a sitting senator calling the CEO's own account "not credible," another floating a breakup) may simply be underpricing tail risk that resurfaces hard once the hearing's actual substance — not just its opening lines — becomes clear. <strong>Bull case:</strong> MU, AMD, and NBIS all rallying hard in parallel argues the broader AI-infrastructure demand story remains intact regardless of NVIDIA's own legal/political overhang, and the muted VIX-adjusted move in NVDA itself suggests the market has already substantially priced this week's hearing calendar.</p>
 
-  <h2>Portfolio Tickers</h2>
-  <div class="delta-callout"><strong>Delta since this morning:</strong> 229th consecutive zero-position day. The morning's split reversed into broad red by the close.</div>
-  <p>NVDA closed exactly where its mid-morning read had it (-4.14%), the worst performer, unchanged in severity. CRWV, NBIS, OWL, and APO all gave back their morning rallies to close flat-to-red; only ARCC stayed green. AVGO, TSM, MU, AMD, and AMZN all turned red by the close too. CoreWeave's loan-order deadline and Huang's public Senate hearing both land tomorrow, Thursday Dec 3.</p>
+<!-- ====================== PORTFOLIO ====================== -->
+<h2>Portfolio Tickers</h2>
+<div class="delta-callout"><strong>Delta since last run:</strong> 230th consecutive zero-position day. Today's split (NVDA down, MU/AMD/NBIS up) is the live story; TSMC's Arizona groundbreaking is tomorrow.</div>
+<table>
+  <tr><th>Ticker</th><th>Move</th><th>News</th></tr>
+  <tr><td>NVDA</td><td class="down">-2.12%</td><td>Senate Banking hearing live, not concluded</td></tr>
+  <tr><td>MU</td><td class="up">+3.82%</td><td>Reported Goldman Sachs upgrade — unconfirmed independently this run</td></tr>
+  <tr><td>AMD</td><td class="up">+4.24%</td><td>No ticker-specific news found; moving with the memory/chip complex</td></tr>
+  <tr><td>CRWV</td><td class="up">+0.69%</td><td>$4.3B Meta loan reported oversubscribed, orders due today</td></tr>
+  <tr><td>NBIS</td><td class="up">+6.55%</td><td>Rallying hard; cause not clearly tied to CoreWeave's loan</td></tr>
+  <tr><td>TSM</td><td class="up">+1.01%</td><td>Trump-led TSMC Phoenix groundbreaking (5th Arizona phase) is tomorrow, Dec 4; Huang's attendance unconfirmed</td></tr>
+  <tr><td>AMZN</td><td class="down">-2.3%</td><td>No ticker-specific news found</td></tr>
+  <tr><td>XLE</td><td class="down">-0.55%</td><td>No ticker-specific news found</td></tr>
+</table>
+<p>TSMC's Phoenix campus expansion — the fifth phase of a site that makes logic chips for NVIDIA, Apple, AMD, Broadcom, and Qualcomm — breaks ground tomorrow with Trump attending; TSMC's CEO C.C. Wei and both co-COOs are expected. Whether Huang joins the trip is still unconfirmed in any source checked this morning.</p>
 
-  <h2>Private Credit</h2>
-  <div class="delta-callout"><strong>Delta since this morning:</strong> OWL and APO gave back their rallies to close red; only ARCC held a (smaller) gain.</div>
-  <p>OWL closed -0.10% (reversing the morning's +3.33%); APO closed -0.60% (reversing +2.43%); ARCC closed +0.69%, still positive but smaller than the morning's +1.06%. CoreWeave's own equity also gave back its rally (CRWV closed -0.06% vs. +3.57% this morning). No new dedicated Blue Owl, Apollo, Ares Capital, or KKR news found tonight — this reads as sympathy with the broader complex-wide risk-off close, not a private-credit-specific catalyst. CoreWeave's $4.3B loan remains in syndication; investor orders are due <strong>tomorrow, Thursday, December 3</strong>.</p>
-  <p><strong>Read:</strong> this morning's "decoupling broke, private-credit names rallying while NVDA fell" framing was a half-day phenomenon, not a session-long one. Tomorrow's loan-order deadline remains the real test of whether this financing channel actually clears — now arriving the same day as Huang's public Senate hearing.</p>
+<!-- ====================== PRIVATE CREDIT ====================== -->
+<h2>Private Credit</h2>
+<div class="delta-callout"><strong>Delta since last run:</strong> Today is the CoreWeave loan's order deadline. Reported oversubscribed, not yet confirmed priced.</div>
+<p>CoreWeave's $4.3B Meta-backed GPU loan had orders already exceeding the offering's size as of Tuesday, per Bloomberg via Newsquawk, with investor commitments due today. If it prices today at or inside guidance (SOFR+3.25%, 98.50-99 cents on the dollar), that would be this file's cleanest positive data point yet on whether contract-backed AI financing clears on reasonable terms. It is not yet confirmed as priced — this morning's dedicated search found no closing release.</p>
+<p>The named equity tickers are not celebrating the oversubscription report: OWL $9.47 (-1.76%), APO $122.13 (-0.54%), ARCC $18.91 (-0.73%) are all modestly red this morning — a muted-to-negative reaction worth noting as a caution, not yet a contradiction of the loan story.</p>
 
-  <h2>Iran / Middle East Geopolitics</h2>
-  <div class="delta-callout"><strong>Delta since this morning:</strong> no material change — a twenty-second-plus consecutive quiet run.</div>
-  <p>No new Gulf incident, Houthi/Red Sea activity, Oman-Qatar talks update, or Eisenkot coalition movement found tonight. Eisenkot's mandate deadline remains December 6, now 4 days out. A live Polymarket re-pull shows will-the-US-invade-Iran-before-2027 at 3% Yes, down from this morning's 4% — continuing to tick down. The Hormuz contract remains unreadable tonight, the same standing client-side-rendering gap logged before.</p>
+<!-- ====================== POLYMARKET ====================== -->
+<h2>Polymarket Calibration</h2>
+<div class="delta-callout"><strong>Delta since last run:</strong> The June 2027 AI-bubble-burst contract ticked up to 36% from 33% overnight — a real, if modest, continuation of its drift higher. The near-dated bucket and Iran contract both held flat.</div>
+<table>
+  <tr><th>Market</th><th>Current</th><th>Prior (last night)</th><th>Delta</th></tr>
+  <tr><td>AI bubble burst by Dec 31, 2026</td><td>12.9% Yes</td><td>13% Yes</td><td class="flat">Flat</td></tr>
+  <tr><td>AI bubble burst by June 30, 2027</td><td>36% Yes</td><td>33% Yes</td><td class="up">+3pp</td></tr>
+  <tr><td>US invades Iran before 2027</td><td>3.3% Yes</td><td>3% Yes</td><td class="flat">Flat</td></tr>
+  <tr><td>Hormuz traffic normal by Dec 31</td><td>Unconfirmed</td><td>Unconfirmed</td><td>—</td></tr>
+</table>
+<p>Both AI-bubble readings and the Iran contract are live Gamma API pulls timestamped roughly 2026-12-03T15:03 UTC (~7:03am PT), right around the hearing's start — so the June-2027 bucket's rise likely reflects positioning into today's hearing and this week's broader AI-financing news rather than a reaction to anything that has happened in the hearing room itself. The Hormuz contract could not be located again this run — a standing tooling gap this file has logged repeatedly, not a confirmed flat reading. Per Andres's standing rule that Polymarket wins when it disagrees with the tape: there's no clear disagreement to adjudicate yet this morning, since the hearing hasn't produced a result for either side to react to.</p>
 
-  <h2>Polymarket Calibration</h2>
-  <div class="delta-callout"><strong>Delta since this morning:</strong> the AI-bubble buckets barely moved despite the market's broad reversal — a genuine non-confirmation worth sitting with.</div>
-  <table>
-    <tr><th>Contract</th><th>This morning</th><th>Tonight</th><th>Note</th></tr>
-    <tr><td>AI bubble burst by Dec 31, 2026</td><td>13.3% Yes</td><td><strong>13% Yes</strong></td><td>Essentially flat despite a broadly red close.</td></tr>
-    <tr><td>AI bubble burst by June 30, 2027</td><td>32% Yes</td><td><strong>33% Yes</strong></td><td>Only a slight uptick.</td></tr>
-    <tr><td>Invade Iran before 2027</td><td>4% Yes</td><td><strong>3% Yes</strong></td><td>Continuing to tick down.</td></tr>
-    <tr><td>Hormuz traffic normal by Dec 31</td><td>2% Yes</td><td>unreadable</td><td>Page loaded but returned only boilerplate — standing tooling gap, not a confirmed reading.</td></tr>
-  </table>
-  <p><strong>Per Andres's standing rule, Polymarket wins over the tape when they disagree.</strong> Tonight is exactly that case: sophisticated money is not (yet) treating today's broad-based equity reversal as a material update to AI-bubble-burst odds, even though the close was materially worse than the morning's divergence-only framing suggested. Worth checking again on tomorrow's open with more volume behind it, rather than concluding either way tonight.</p>
+<!-- ====================== PUNCHLINE ====================== -->
+<div class="punchline-box">
+  <h3>Bottom Line</h3>
+  <p>Today is genuinely a two-catalyst day — Huang's first public Senate testimony since his reinstatement, and CoreWeave's loan-order deadline — and this brief caught neither at its resolution. The live read is a now-familiar shape: NVDA pricing idiosyncratic political risk while the memory and neocloud names it finances rally, which is exactly the pattern that looked clean Wednesday morning and fully reversed by Wednesday's close. The honest position into the evening run is "watch, don't conclude."</p>
+  <p><strong>Portfolio implication:</strong> 230 consecutive zero-position days continues to look like the right call given how unsettled both of today's catalysts remain — nothing here argues for urgency in either direction. <code>invest/CLAUDE.md</code> (last updated May 25, 2026) still frames Iran under a "ceasefire collapsed, war is back on" heading, with a Barakah nuclear-plant strike and a naval blockade as its most recent facts. That framing is now more than six months stale: Iran has logged twenty-three-plus consecutive quiet runs in this file, and nothing in that older document should inform tonight's reading of this beat. Flagging explicitly, per the standing calibration rule, that reality has moved well past that note.</p>
+</div>
 
-  <div class="punchline-box">
-    <h3>Bottom Line / Portfolio Implication</h3>
-    <p>This morning's read — that NVIDIA's own legal and governance overhang could move NVDA separately from the broader AI-financing ecosystem it underwrites — did not survive the trading day. By the close, CoreWeave, Nebius, and the private-credit names that had rallied away from NVDA at mid-morning had all rejoined it to the downside, and the broader chip/memory complex (AVGO, TSM, MU, AMD) turned red too. The honest read is that today ended as broad-based risk-off across the whole complex, with NVDA simply the hardest-hit name inside it — not the clean, differentiated "company-specific risk" story this file published seven hours ago. Polymarket's unmoved AI-bubble contracts argue against reading too much into a single session's reversal; the real test is whether tomorrow's open confirms tonight's broad weakness or snaps back toward a divergence pattern. Tomorrow brings a genuine double catalyst — Huang's first public Senate Banking testimony and CoreWeave's $4.3B loan-order deadline, landing the same day — which should do more to resolve the question than anything in today's unexplained close. Nothing here clears the bar for re-entry — 229 consecutive zero-position days. Iran remains the one unambiguously quiet beat on file.</p>
-  </div>
+<!-- ====================== SOURCES ====================== -->
+<h2>Sources</h2>
+<div class="sources">
+  <ul>
+    <li><a href="https://www.realclearpolitics.com/technology/video/watch-live-nvidia-ceo-jensen-huang-testifies-before-senate-banking-committee-on-us-export-controls-2026-12-03">RealClearPolitics — Watch Live: Huang Testifies Before Senate Banking Committee</a></li>
+    <li><a href="https://www.cnbc.com/2026/12/03/nvidia-ceo-jensen-huang-testimony-live-updates.html">CNBC — Jensen Huang testimony live updates</a></li>
+    <li><a href="https://www.cnbc.com/video/2026/12/03/sen-tom-cotton-nvidia-has-spent-more-on-lobbying-against-china-export-controls-than-on-compliance.html">CNBC — Sen. Tom Cotton on NVIDIA lobbying vs. compliance spend</a></li>
+    <li><a href="https://www.cbsnews.com/live-updates/jensen-huang-nvidia-testimony-senate-banking-china-ai-chips/">CBS News — Huang testifies at public Senate hearing, live updates</a></li>
+    <li><a href="https://www.npr.org/2026/12/03/nx-s1-6058837/nvidia-jensen-huang-senate-hearing">NPR — Nvidia's Huang to tell Senate he "did not see clearly" China's geopolitical risks</a></li>
+    <li><a href="https://www.newsquawk.com/headlines/coreweave-crwv-starts-sale-of-usd-43bln-chip-loan-tied-to-meta-meta-according-to-bloomberg-tv">Newsquawk (via Bloomberg) — CoreWeave starts sale of $4.3bn chip loan tied to Meta</a></li>
+    <li><a href="https://www.foxbusiness.com/politics/trump-break-ground-massive-arizona-chip-plant-expansion-expected-support-21000-jobs">Fox Business — Trump to break ground on Arizona TSMC chip plant expansion</a></li>
+    <li><a href="https://www.azfamily.com/2026/11/25/president-trump-attend-latest-tsmc-groundbreaking-phoenix-next-week/">AZFamily — President Trump to attend latest TSMC groundbreaking in Phoenix</a></li>
+    <li><a href="https://polymarket.com/event/ai-bubble-burst-by">Polymarket — AI bubble burst by [date] markets</a></li>
+    <li>Interactive Brokers — live price snapshots, ~10:03 ET, Dec 3 2026</li>
+    <li>AI Ecosystem Analyst — <code>research/2026/2026-12-03-update.md</code> (premarket report, Dec 3 2026)</li>
+  </ul>
+</div>
 
-  <h2>Sources</h2>
-  <div class="sources">
-    <p>
-      <a href="https://www.banking.senate.gov/hearings/protecting-americas-ai-advantage-oversight-of-us-export-controls">Senate Banking Committee — hearing page, Dec 3 public testimony confirmed</a> &middot;
-      <a href="https://www.newsquawk.com/headlines/nvidia-nvda-evp-and-general-counsel-tim-teter-agreed-to-closeddoor-testimony-before-the-house-china-and-intelligence-committees-according-to-punchbowl">Newsquawk/Punchbowl — Teter's Dec 2 closed-door session</a> &middot;
-      <a href="https://polymarket.com/event/ai-bubble-burst-by">Polymarket — AI bubble burst contracts</a> &middot;
-      <a href="https://polymarket.com/event/will-the-us-invade-iran-before-2027">Polymarket — US-invades-Iran contract</a>
-    </p>
-    <p>Full beat-by-beat sourcing and prior-run detail: see <code>state/*.md</code> and <code>daily/2026-12-02-evening.md</code> in the working repository. Market data: live IBKR snapshot at the close, ~16:15 PT / 4:15pm ET.</p>
-  </div>
-
-  <div class="footer">
-    Andres's daily news analyst &middot; Structural reads, not headline regurgitation &middot; All timestamps Pacific time &middot; Generated 2026-12-02 ~16:30 PT
-  </div>
+<div class="footer">
+  Daily brief compiled December 3, 2026, ~07:15 PT · Day 279 · Eisenkot deadline T-3 days · Huang Senate hearing live, not concluded as of this run<br>
+  <em>Evening run will check the hearing's actual outcome, the CoreWeave loan's final pricing, and whether today's NVDA/complex split held or reversed.</em>
+</div>
 
 </div>
 
