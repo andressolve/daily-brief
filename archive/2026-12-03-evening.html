@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daily News Brief — December 3, 2026 — Evening</title>
+<style>
+  :root {
+    --bg: #0b0e14;
+    --surface: #121820;
+    --surface2: #1a2230;
+    --border: #243044;
+    --text: #c8d3e0;
+    --text-dim: #6b7d93;
+    --heading: #e8edf3;
+    --accent: #4fc3f7;
+    --accent2: #81c784;
+    --warn: #ffb74d;
+    --danger: #ef5350;
+    --gold: #ffd54f;
+    --purple: #b39ddb;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'SF Pro Text', -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    font-size: 15px;
+  }
+  .header {
+    background: linear-gradient(135deg, #0a1a2e 0%, #1a0a1a 50%, #0a1a1a 100%);
+    border-bottom: 1px solid var(--accent);
+    padding: 50px 40px 40px;
+    text-align: center;
+  }
+  .header .day-tag {
+    display: inline-block;
+    background: rgba(79,195,247,0.15);
+    border: 1px solid rgba(79,195,247,0.4);
+    color: var(--accent);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 4px 14px;
+    border-radius: 4px;
+    margin-bottom: 16px;
+  }
+  .header h1 {
+    font-size: 34px;
+    font-weight: 700;
+    color: var(--heading);
+    letter-spacing: -0.5px;
+    margin-bottom: 6px;
+  }
+  .header .subtitle {
+    font-size: 18px;
+    color: var(--warn);
+    font-weight: 400;
+  }
+  .header .subtitle-sub {
+    font-size: 13px;
+    color: var(--text-dim);
+    margin-top: 10px;
+    max-width: 720px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .container {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 40px;
+  }
+  h2 {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--heading);
+    margin: 48px 0 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+  }
+  h2:first-child { margin-top: 0; }
+  h3 {
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--accent);
+    margin: 28px 0 12px;
+  }
+  p { margin-bottom: 14px; }
+  strong { color: var(--heading); }
+  em { color: var(--accent); font-style: italic; }
+  ul, ol { margin: 0 0 14px 22px; }
+  li { margin-bottom: 6px; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+    margin: 16px 0;
+  }
+  table th {
+    text-align: left;
+    padding: 10px 14px;
+    background: var(--surface2);
+    color: var(--text-dim);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 600;
+    border-bottom: 1px solid var(--border);
+  }
+  table td {
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  table tr:last-child td { border-bottom: none; }
+  table td:first-child {
+    font-weight: 700;
+    color: var(--heading);
+  }
+  .badge {
+    display: inline-block;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    padding: 2px 7px;
+    border-radius: 3px;
+    margin-left: 6px;
+    vertical-align: middle;
+    text-transform: uppercase;
+  }
+  .badge-red { background: var(--danger); color: #fff; }
+  .badge-green { background: var(--accent2); color: var(--bg); }
+  .badge-blue { background: var(--accent); color: var(--bg); }
+  .badge-yellow { background: var(--warn); color: var(--bg); }
+  .badge-purple { background: var(--purple); color: var(--bg); }
+  .tldr-box {
+    background: linear-gradient(135deg, rgba(79,195,247,0.1), rgba(255,183,77,0.05));
+    border: 2px solid var(--accent);
+    border-radius: 10px;
+    padding: 24px 28px;
+    margin: 24px 0 32px;
+  }
+  .tldr-box h3 {
+    color: var(--accent);
+    margin-top: 0;
+    font-size: 15px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+  .delta-callout {
+    background: var(--surface2);
+    border-left: 3px solid var(--warn);
+    border-radius: 0 6px 6px 0;
+    padding: 12px 18px;
+    margin: 0 0 18px;
+    font-size: 13.5px;
+  }
+  .delta-callout strong { color: var(--warn); }
+  .faction-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 22px 26px;
+    border-left: 4px solid var(--border);
+    margin: 16px 0;
+  }
+  .faction-card.f-green { border-left-color: var(--accent2); }
+  .faction-card.f-warn { border-left-color: var(--warn); }
+  .faction-card.f-danger { border-left-color: var(--danger); }
+  .faction-card.f-accent { border-left-color: var(--accent); }
+  .faction-card h4 {
+    font-size: 16px;
+    color: var(--heading);
+    margin-bottom: 4px;
+  }
+  .faction-card .lead {
+    font-size: 12px;
+    color: var(--text-dim);
+    margin-bottom: 14px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .quote-box {
+    background: var(--surface);
+    border-left: 3px solid var(--accent);
+    padding: 16px 22px;
+    margin: 16px 0;
+    font-style: italic;
+    color: var(--text);
+    border-radius: 0 6px 6px 0;
+  }
+  .quote-box .src {
+    display: block;
+    margin-top: 8px;
+    font-style: normal;
+    font-size: 12px;
+    color: var(--text-dim);
+  }
+  .honest-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--purple);
+    border-radius: 8px;
+    padding: 22px 26px;
+    margin: 24px 0;
+  }
+  .honest-box h3 {
+    color: var(--purple);
+    margin-top: 0;
+    margin-bottom: 14px;
+  }
+  .punchline-box {
+    background: linear-gradient(135deg, rgba(79,195,247,0.08), rgba(239,83,80,0.05));
+    border: 2px solid rgba(79,195,247,0.3);
+    border-radius: 10px;
+    padding: 28px;
+    margin: 32px 0;
+    text-align: center;
+  }
+  .punchline-box h3 {
+    color: var(--accent);
+    font-size: 18px;
+    margin-top: 0;
+    margin-bottom: 14px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+  .punchline-box p {
+    font-size: 15.5px;
+    line-height: 1.8;
+    max-width: 760px;
+    margin: 0 auto 10px;
+    color: var(--text);
+  }
+  .watchlist {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 18px 24px;
+    margin: 20px 0;
+  }
+  .watchlist ul { margin-left: 20px; }
+  .watchlist ul li { margin-bottom: 8px; font-size: 14px; }
+  .sources { font-size: 12.5px; color: var(--text-dim); }
+  .sources a { color: var(--accent); text-decoration: none; }
+  .sources a:hover { text-decoration: underline; }
+  .up { color: var(--accent2); font-weight: 700; }
+  .down { color: var(--danger); font-weight: 700; }
+  .flat { color: var(--warn); font-weight: 700; }
+  .footer {
+    border-top: 1px solid var(--border);
+    margin-top: 50px;
+    padding-top: 20px;
+    color: var(--text-dim);
+    font-size: 12px;
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="day-tag">Daily News Brief · Evening Wrap</div>
+  <h1>December 3, 2026 — Evening Wrap</h1>
+  <div class="subtitle">Huang admitted an affair and "difficult to track" diversion on the Senate record — and NVDA barely moved</div>
+  <div class="subtitle-sub">Run: ~16:30 PT · Day 279 · Eisenkot's mandate deadline T-3 days (Dec 6) · Close-of-day IBKR snapshot ~16:17 PT</div>
+</div>
+
+<div class="container">
+
+<!-- ====================== TL;DR ====================== -->
+<div class="tldr-box">
+  <h3>TL;DR — What changed and why it matters</h3>
+  <ul>
+    <li><strong>Huang's Senate hearing resolved — and it was worse for him personally than anything this week.</strong> On the record, in open testimony: "I made serious mistakes in my personal life. I was unfaithful to my wife," "regretfully, I do believe that computers are being smuggled with our chips in it," he never reported Alice Huang to the government ("I did not"), and he isn't sure he still holds a security clearance. Warren says she'll pursue a criminal referral; the committee voted to authorize a Lutnick subpoena.</li>
+    <li><strong>NVDA closed -1.34% ($149.69) — less negative than this morning's -2.12%.</strong> The stock actually pared its loss through a session that produced the most damaging testimony yet. This is the clearest evidence so far that the market has decoupled Huang's personal/legal exposure from NVIDIA's chip-business fundamentals.</li>
+    <li><strong>The rest of the AI-financing complex didn't just hold — it surged:</strong> NBIS +11.92%, AMD +7.09%, MU +6.55%, CRWV +4.78%, among the largest single-session moves logged this week. Unlike Wednesday, when an identical-looking morning divergence fully reversed by the close, today's divergence held and widened.</li>
+    <li><strong>CoreWeave's $4.3B loan still hasn't been confirmed as priced.</strong> Orders were due today; no primary source confirms a close. OWL and APO rallied anyway (+4.67%, +1.18%).</li>
+    <li><strong>Polymarket didn't buy the drama either:</strong> both AI-bubble buckets ticked <em>down</em> today (Dec-31-2026 to ~11.8%, June-2027 to ~34%) — sophisticated money isn't pricing today's testimony as bubble-relevant, consistent with the equity tape's own muted reaction.</li>
+  </ul>
+</div>
+
+<!-- ====================== MORNING TO EVENING ====================== -->
+<h2>Morning → Evening: What Moved</h2>
+<div class="delta-callout"><strong>The morning's single flagged question — how did the hearing conclude — is answered, and the answer is bigger than the market's reaction to it.</strong></div>
+<p>This morning's brief caught only the opening minutes of Huang's hearing and flagged five things to check tonight. Here's what resolved:</p>
+<table>
+  <tr><th>Flagged this morning</th><th>Resolution tonight</th></tr>
+  <tr><td>How did the hearing conclude?</td><td>Resolved — affair admission, diversion-related statements, Lutnick subpoena vote, Warren weighing a criminal referral. See below.</td></tr>
+  <tr><td>Did CoreWeave's loan price?</td><td>Still unconfirmed. Orders were due today; no 8-K or press release found confirming a close.</td></tr>
+  <tr><td>Did the NVDA-down/complex-up split hold or reverse?</td><td><strong>Held, and widened</strong> — the opposite of Wednesday's reversal.</td></tr>
+  <tr><td>Goldman Sachs Micron upgrade?</td><td>Still unconfirmed independently. MU closed +6.55% regardless.</td></tr>
+  <tr><td>Did the VIX spike (+8.32% this morning) hold?</td><td>No — VIX closed at 18.46, down from the morning's intraday spike to 19.91.</td></tr>
+</table>
+
+<!-- ====================== AI ECOSYSTEM ====================== -->
+<h2>AI Ecosystem</h2>
+<div class="delta-callout"><strong>Delta since this morning:</strong> The hearing happened, and it was the most damaging session yet for Huang personally — yet NVDA closed better than it opened.</div>
+<p><strong>AI analyst source reviewed:</strong> same as this morning — <code>research/2026/2026-12-03-update.md</code> (report date 2026-12-03, premarket). No newer scheduled report exists; the next is expected tomorrow morning. Tonight's delta comes from this run's own search and a live IBKR close snapshot.</p>
+<p>Per CBS News and CNBC live-updates coverage of today's Senate Banking Committee hearing (corroborated independently via web search for the affair admission and the identity of Huang's affair partner):</p>
+<div class="quote-box">
+  Opening statement: "I made serious mistakes in my personal life. I was unfaithful to my wife."
+  <span class="src">— Jensen Huang, Senate Banking Committee, Dec 3</span>
+</div>
+<div class="quote-box">
+  On chip diversion: "Regretfully, I do believe that computers are being smuggled with our chips in it." Asked whether NVIDIA can track where chips ultimately end up: "difficult for us."
+  <span class="src">— Jensen Huang, Senate Banking Committee, Dec 3</span>
+</div>
+<div class="quote-box">
+  Asked whether he reported Alice Huang to the government: "I did not." Asked if he still holds a security clearance: "I'm not sure, sir."
+  <span class="src">— Jensen Huang, Senate Banking Committee, Dec 3</span>
+</div>
+<p>He confirmed Alice Huang sought a job at NVIDIA in spring 2026, that he told General Counsel Tim Teter, and "we decided not to" hire her. He said he did not volunteer the affairs to the board before resigning — "the board meeting had not even initiated before I resigned" — and that "I should have been more careful." On Megaspeed specifically, he held his existing line: "I do not believe MegaSpeed diverted chips to China."</p>
+<p><strong>The affair itself is not brand-new</strong> — it was first surfaced publicly around Tuesday's closed-door House session and in reporting tied to his November resignation. What's new today is that it was said on the record, in open, televised testimony, for the first time.</p>
+<div class="quote-box">
+  "Your credibility is on the line here." ... "You seem to have lied about it to the public, to the federal government, and to your investors."
+  <span class="src">— Sen. Elizabeth Warren, Senate Banking Committee, Dec 3</span>
+</div>
+<p>Warren told MS NOW afterward she intends to pursue a criminal referral with the committee, calling the alleged lie a felony — a stated intention, not yet a filing. Sen. Gallego told Huang "you sold out your country" and warned of prosecution if his testimony proves untruthful; Sens. Reed and Britt were similarly hostile. The committee passed, by voice vote, a motion to authorize a subpoena for Commerce Secretary Lutnick if he doesn't appear at a later hearing — <strong>sourcing conflicts on the date</strong> (CBS/CNBC's live coverage says "Dec. 17"; earlier reporting this week had Lutnick's own hearing invitation for Dec. 10 — unresolved here, not adjudicated). A board subpoena was discussed but not authorized; Sen. Scott said the committee would decide "in the next few weeks." Huang's lawyer said he "answered every question truthfully" — his own lawyer's characterization. Trump, via Truth Social and to the New York Times, said he wants "the total truth to come out" and did not rule out a pardon. No DOJ action, no NVIDIA board action, no 8-K as of this snapshot.</p>
+<p><strong>Bear case:</strong> a criminal referral, if actually filed, or a board subpoena, if actually authorized, would be a different order of magnitude than testimony alone — today's calm market assumes neither materializes in a way that implicates NVIDIA the company. <strong>Bull case:</strong> the market has now shrugged off two consecutive hearings (Tuesday's closed-door House session, today's public Senate session) without a sustained NVDA selloff, which is itself evidence the personal-scandal risk was priced in weeks ago and traders are pricing NVIDIA on chip-business fundamentals alone.</p>
+
+<!-- ====================== MARKETS ====================== -->
+<h2>Markets / Macro</h2>
+<div class="delta-callout"><strong>Delta since this morning:</strong> The split held and widened into the close — the opposite of Wednesday, when an identical-looking morning divergence fully reversed.</div>
+<p>Live IBKR snapshot, ~16:17 PT (close/late-day):</p>
+<table>
+  <tr><th>Instrument</th><th>Close</th><th>Move</th><th>vs. this morning</th></tr>
+  <tr><td>NVDA</td><td>$149.69</td><td class="down">-1.34%</td><td>Pared the morning's -2.12% loss despite the hearing</td></tr>
+  <tr><td>MU</td><td>$766.65</td><td class="up">+6.55%</td><td>Up from +3.82%</td></tr>
+  <tr><td>AMD</td><td>$490.20</td><td class="up">+7.09%</td><td>Up from +4.24%</td></tr>
+  <tr><td>NBIS</td><td>$114.52</td><td class="up">+11.92%</td><td>Up from +6.55% — largest move on this list</td></tr>
+  <tr><td>CRWV</td><td>$54.60</td><td class="up">+4.78%</td><td>Up from +0.69%</td></tr>
+  <tr><td>TSM</td><td>$376.70</td><td class="up">+1.64%</td><td>Up from +1.01%</td></tr>
+  <tr><td>AVGO</td><td>$343.04</td><td class="up">+0.79%</td><td>Up from +0.11%</td></tr>
+  <tr><td>OWL</td><td>$10.09</td><td class="up">+4.67%</td><td>Reversed from -1.76%</td></tr>
+  <tr><td>APO</td><td>$124.24</td><td class="up">+1.18%</td><td>Reversed from -0.54%</td></tr>
+  <tr><td>ARCC</td><td>$19.03</td><td class="flat">-0.10%</td><td>Improved from -0.73%</td></tr>
+  <tr><td>SPY</td><td>$737.81</td><td class="flat">-0.14%</td><td>Roughly flat all day</td></tr>
+  <tr><td>QQQ</td><td>$670.60</td><td class="up">+0.65%</td><td>Up from +0.10%</td></tr>
+  <tr><td>VIX</td><td>18.46</td><td class="flat">+0.44% (close)</td><td>Down from the morning's intraday spike to 19.91</td></tr>
+  <tr><td>USO</td><td>$140.55</td><td class="down">-3.38%</td><td>Extended -3.03%, still no Gulf catalyst</td></tr>
+  <tr><td>AMZN</td><td>$258.24</td><td class="down">-1.61%</td><td>Improved from -2.3%</td></tr>
+  <tr><td>XLE</td><td>$62.89</td><td class="down">-1.18%</td><td>Worse than -0.55%</td></tr>
+</table>
+<p><strong>Read:</strong> this is the exact opposite of Wednesday's pattern. That morning's NVDA-vs-complex divergence fully reversed into broad risk-off by the close; today's divergence instead held and widened, despite a hearing far more damaging to Huang personally than anything earlier this week. The market is pricing NVDA's chip-business fundamentals separately from Huang's legal/personal exposure, and the rest of the AI-financing complex is trading on its own momentum, decoupled from both. One session isn't a confirmed pattern — tomorrow's open is the real test of whether this is durable.</p>
+
+<!-- ====================== PORTFOLIO ====================== -->
+<h2>Portfolio Tickers</h2>
+<div class="delta-callout"><strong>Delta since this morning:</strong> 230th consecutive zero-position day, now including the first session this run where the NVDA-vs-complex split held into the close instead of reversing.</div>
+<table>
+  <tr><th>Ticker</th><th>Close</th><th>News</th></tr>
+  <tr><td>NVDA</td><td class="down">-1.34%</td><td>Pared the morning's loss despite the hearing's affair admission and subpoena vote</td></tr>
+  <tr><td>MU</td><td class="up">+6.55%</td><td>Among the largest moves logged on this watchlist this run</td></tr>
+  <tr><td>AMD</td><td class="up">+7.09%</td><td>Same</td></tr>
+  <tr><td>CRWV</td><td class="up">+4.78%</td><td>Strongest read of the week; loan still unconfirmed as priced</td></tr>
+  <tr><td>NBIS</td><td class="up">+11.92%</td><td>Largest single-session move logged this run</td></tr>
+  <tr><td>TSM</td><td class="up">+1.64%</td><td>Ahead of tomorrow's reported Trump-led Arizona groundbreaking</td></tr>
+  <tr><td>AMZN</td><td class="down">-1.61%</td><td>Paired its morning loss; no ticker-specific news</td></tr>
+  <tr><td>XLE</td><td class="down">-1.18%</td><td>No ticker-specific news</td></tr>
+</table>
+<p>TSMC's Phoenix Phase 5 groundbreaking is still reported for tomorrow, Dec 4, with Trump attending; Huang's attendance remains unconfirmed.</p>
+
+<!-- ====================== PRIVATE CREDIT ====================== -->
+<h2>Private Credit</h2>
+<div class="delta-callout"><strong>Delta since this morning:</strong> Orders were due today on CoreWeave's loan — still no confirmed pricing — but OWL and APO rallied hard anyway.</div>
+<p>OWL ($10.09, +4.67%) and APO ($124.24, +1.18%) both swung decisively positive from this morning's modest red; ARCC ($19.03, -0.10%) stayed roughly flat. CRWV itself closed +4.78%, its strongest session this week. A dedicated search this evening found the loan's order deadline widely reported but no primary confirmation — no 8-K, press release, or named final spread/size — that it actually priced. The "oversubscribed" claim remains a single wire report from earlier this week.</p>
+<p><strong>Read:</strong> OWL and APO rallying without confirmed pricing news suggests the market is either treating the earlier oversubscription report as sufficient on its own, or simply riding the broader AI-financing complex's strength (NBIS, AMD, MU) rather than reacting to the CoreWeave loan specifically — the causal link isn't established yet.</p>
+
+<!-- ====================== IRAN ====================== -->
+<h2>Iran / Middle East Geopolitics</h2>
+<div class="delta-callout"><strong>Delta since this morning:</strong> None. Twenty-fourth-plus consecutive quiet run.</div>
+<p>This evening's lighter run did not re-search Gulf/Houthi/Eisenkot developments beyond this morning's check — today's dominant story (Huang's hearing) has no Iran/Gulf dimension. Eisenkot's mandate deadline is now 3 days out (Dec 6).</p>
+
+<!-- ====================== POLYMARKET ====================== -->
+<h2>Polymarket Calibration</h2>
+<div class="delta-callout"><strong>Delta since this morning:</strong> Both AI-bubble buckets ticked down today — a real non-reaction to the hearing's bombshells.</div>
+<table>
+  <tr><th>Market</th><th>This evening</th><th>This morning</th><th>Delta</th></tr>
+  <tr><td>AI bubble burst by Dec 31, 2026</td><td>~11.8% Yes</td><td>12.9% Yes</td><td class="down">-1.1pp</td></tr>
+  <tr><td>AI bubble burst by June 30, 2027</td><td>~34% Yes</td><td>36% Yes</td><td class="down">-2pp</td></tr>
+  <tr><td>US invades Iran before 2027</td><td>Not re-pulled tonight</td><td>3.3% Yes</td><td>—</td></tr>
+  <tr><td>Jensen Huang removed/sanctioned</td><td>No working contract found</td><td>No working contract found</td><td>—</td></tr>
+</table>
+<p><strong>Read:</strong> Polymarket's near-dated AI-bubble bucket falling on a day when Huang's own testimony produced an affair admission, diversion-related acknowledgments, and a subpoena vote is a real data point — sophisticated money does not appear to be treating Huang's personal/legal scandal as bubble-relevant, which lines up with the equity tape's own muted NVDA reaction. The page's own update timestamp (~8am PT) is earlier than this evening's run, so tomorrow's morning re-pull should be treated as the cleaner post-hearing-close read.</p>
+
+<!-- ====================== PUNCHLINE ====================== -->
+<div class="punchline-box">
+  <h3>Bottom Line</h3>
+  <p>Today was the week's clearest test of whether NVDA trades on Huang's personal and legal exposure or on NVIDIA's chip-business fundamentals — and fundamentals won. The worst day yet for Huang personally (an on-the-record affair admission, an unanswered security-clearance question, a senator openly weighing a criminal referral) produced one of the smaller NVDA moves of the week, while NBIS, AMD, MU, and CRWV posted some of their largest gains logged in this file's run. Either the scandal was already priced in weeks ago, or the market genuinely doesn't see today's content as touching NVIDIA's revenue or export exposure — either way, betting that a Huang escalation drags NVDA down has now failed twice this week.</p>
+  <p><strong>Portfolio implication:</strong> 230 consecutive zero-position days continues to look defensible — nothing tonight argues for urgency in either direction, and the open questions (whether Warren's referral is actually filed, whether a board subpoena gets authorized "in the next few weeks," whether CoreWeave's loan actually prices) are all still pending, not resolved. Tomorrow's open is the real test of whether today's divergence is a one-day anomaly or the start of a durable regime change in how the market prices this story.</p>
+</div>
+
+<!-- ====================== SOURCES ====================== -->
+<h2>Sources</h2>
+<div class="sources">
+  <ul>
+    <li><a href="https://www.cbsnews.com/live-updates/jensen-huang-nvidia-testimony-senate-banking-china-ai-chips/">CBS News — Huang testifies at public Senate hearing, live updates</a></li>
+    <li><a href="https://www.cnbc.com/2026/12/03/nvidia-ceo-jensen-huang-testimony-live-updates.html">CNBC — Jensen Huang testimony live updates</a></li>
+    <li><a href="https://www.aljazeera.com/economy/2026/12/1/nvidia-ceo-faces-congressional-grilling-after-affair-with-alleged-spy">Al Jazeera — Nvidia CEO faces Congress over affair with alleged Chinese spy</a></li>
+    <li><a href="https://www.newsquawk.com/headlines/coreweave-crwv-starts-sale-of-usd-43bln-chip-loan-tied-to-meta-meta-according-to-bloomberg-tv">Newsquawk (via Bloomberg) — CoreWeave starts sale of $4.3bn chip loan tied to Meta</a></li>
+    <li><a href="https://polymarket.com/event/ai-bubble-burst-by">Polymarket — AI bubble burst by [date] markets</a></li>
+    <li>Interactive Brokers — live close/late-day price snapshots, ~16:17 PT, Dec 3 2026</li>
+    <li>AI Ecosystem Analyst — <code>research/2026/2026-12-03-update.md</code> (premarket report, Dec 3 2026)</li>
+  </ul>
+</div>
+
+<div class="footer">
+  Evening wrap compiled December 3, 2026, ~16:30 PT · Day 279 · Eisenkot deadline T-3 days<br>
+  <em>Tomorrow's morning run will check whether today's NVDA-vs-complex divergence holds a second session, Warren's referral, and the TSMC Arizona groundbreaking.</em>
+</div>
+
+</div>
+
+</body>
+</html>
