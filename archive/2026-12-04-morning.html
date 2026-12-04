@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daily News Brief — December 4, 2026</title>
+<style>
+  :root {
+    --bg: #0b0e14;
+    --surface: #121820;
+    --surface2: #1a2230;
+    --border: #243044;
+    --text: #c8d3e0;
+    --text-dim: #6b7d93;
+    --heading: #e8edf3;
+    --accent: #4fc3f7;
+    --accent2: #81c784;
+    --warn: #ffb74d;
+    --danger: #ef5350;
+    --gold: #ffd54f;
+    --purple: #b39ddb;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'SF Pro Text', -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    font-size: 15px;
+  }
+  .header {
+    background: linear-gradient(135deg, #1a0a0a 0%, #2a0a1a 50%, #0a1a2e 100%);
+    border-bottom: 1px solid var(--danger);
+    padding: 50px 40px 40px;
+    text-align: center;
+  }
+  .header .day-tag {
+    display: inline-block;
+    background: rgba(239,83,80,0.2);
+    border: 1px solid rgba(239,83,80,0.4);
+    color: var(--danger);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 4px 14px;
+    border-radius: 4px;
+    margin-bottom: 16px;
+  }
+  .header h1 {
+    font-size: 34px;
+    font-weight: 700;
+    color: var(--heading);
+    letter-spacing: -0.5px;
+    margin-bottom: 6px;
+  }
+  .header .subtitle {
+    font-size: 18px;
+    color: var(--warn);
+    font-weight: 400;
+  }
+  .header .subtitle-sub {
+    font-size: 13px;
+    color: var(--text-dim);
+    margin-top: 10px;
+    max-width: 720px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .container {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 40px;
+  }
+  h2 {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--heading);
+    margin: 48px 0 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+  }
+  h2:first-child { margin-top: 0; }
+  h3 {
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--accent);
+    margin: 28px 0 12px;
+  }
+  p { margin-bottom: 14px; }
+  strong { color: var(--heading); }
+  em { color: var(--accent); font-style: italic; }
+  ul, ol { margin: 0 0 14px 22px; }
+  li { margin-bottom: 6px; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+    margin: 16px 0;
+  }
+  table th {
+    text-align: left;
+    padding: 10px 14px;
+    background: var(--surface2);
+    color: var(--text-dim);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 600;
+    border-bottom: 1px solid var(--border);
+  }
+  table td {
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  table tr:last-child td { border-bottom: none; }
+  table td:first-child {
+    font-weight: 700;
+    color: var(--heading);
+  }
+  .badge {
+    display: inline-block;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    padding: 2px 7px;
+    border-radius: 3px;
+    margin-left: 6px;
+    vertical-align: middle;
+    text-transform: uppercase;
+  }
+  .badge-red { background: var(--danger); color: #fff; }
+  .badge-green { background: var(--accent2); color: var(--bg); }
+  .badge-blue { background: var(--accent); color: var(--bg); }
+  .badge-yellow { background: var(--warn); color: var(--bg); }
+  .badge-purple { background: var(--purple); color: var(--bg); }
+  .tldr-box {
+    background: linear-gradient(135deg, rgba(239,83,80,0.1), rgba(255,183,77,0.05));
+    border: 2px solid var(--danger);
+    border-radius: 10px;
+    padding: 24px 28px;
+    margin: 24px 0 32px;
+  }
+  .tldr-box h3 {
+    color: var(--danger);
+    margin-top: 0;
+    font-size: 15px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+  .faction-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+    margin: 20px 0;
+  }
+  .faction-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 22px 26px;
+    border-left: 4px solid var(--border);
+  }
+  .faction-card.f-irgc { border-left-color: var(--danger); }
+  .faction-card.f-hawk { border-left-color: var(--warn); }
+  .faction-card.f-civ { border-left-color: var(--accent); }
+  .faction-card.f-ref { border-left-color: var(--accent2); }
+  .faction-card.f-cler { border-left-color: var(--purple); }
+  .faction-card h4 {
+    font-size: 16px;
+    color: var(--heading);
+    margin-bottom: 4px;
+  }
+  .faction-card .lead {
+    font-size: 12px;
+    color: var(--text-dim);
+    margin-bottom: 14px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .faction-card .row {
+    display: grid;
+    grid-template-columns: 110px 1fr;
+    gap: 10px;
+    font-size: 13.5px;
+    margin-bottom: 8px;
+  }
+  .faction-card .row .k {
+    color: var(--text-dim);
+    text-transform: uppercase;
+    font-size: 10px;
+    letter-spacing: 1px;
+    padding-top: 2px;
+  }
+  .scenario-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 14px;
+    margin: 20px 0;
+  }
+  .scenario-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 18px 20px;
+  }
+  .scenario-card .pct {
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--accent);
+    font-variant-numeric: tabular-nums;
+  }
+  .scenario-card h4 {
+    font-size: 14px;
+    color: var(--heading);
+    margin: 4px 0 10px;
+  }
+  .scenario-card p {
+    font-size: 13px;
+    color: var(--text);
+    margin: 0;
+  }
+  .scenario-card.red .pct { color: var(--danger); }
+  .scenario-card.yellow .pct { color: var(--warn); }
+  .scenario-card.green .pct { color: var(--accent2); }
+  .scenario-card.purple .pct { color: var(--purple); }
+  .quote-box {
+    background: var(--surface);
+    border-left: 3px solid var(--accent);
+    padding: 16px 22px;
+    margin: 16px 0;
+    font-style: italic;
+    color: var(--text);
+    border-radius: 0 6px 6px 0;
+  }
+  .quote-box .src {
+    display: block;
+    margin-top: 8px;
+    font-style: normal;
+    font-size: 12px;
+    color: var(--text-dim);
+  }
+  .honest-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--purple);
+    border-radius: 8px;
+    padding: 22px 26px;
+    margin: 24px 0;
+  }
+  .honest-box h3 {
+    color: var(--purple);
+    margin-top: 0;
+    margin-bottom: 14px;
+  }
+  .honest-box ol { margin-left: 20px; }
+  .honest-box ol li { margin-bottom: 12px; }
+  .timeline {
+    border-left: 2px solid var(--border);
+    margin: 16px 0 24px 10px;
+    padding-left: 22px;
+  }
+  .timeline .item {
+    position: relative;
+    margin-bottom: 18px;
+  }
+  .timeline .item::before {
+    content: '';
+    position: absolute;
+    left: -30px;
+    top: 6px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--accent);
+    border: 2px solid var(--bg);
+  }
+  .timeline .item.red::before { background: var(--danger); }
+  .timeline .item.green::before { background: var(--accent2); }
+  .timeline .item.yellow::before { background: var(--warn); }
+  .timeline .date {
+    font-size: 11px;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 700;
+  }
+  .timeline .text {
+    font-size: 14px;
+    color: var(--text);
+    margin-top: 4px;
+  }
+  .punchline-box {
+    background: linear-gradient(135deg, rgba(239,83,80,0.08), rgba(79,195,247,0.05));
+    border: 2px solid rgba(239,83,80,0.3);
+    border-radius: 10px;
+    padding: 28px;
+    margin: 32px 0;
+    text-align: center;
+  }
+  .punchline-box h3 {
+    color: var(--danger);
+    font-size: 18px;
+    margin-top: 0;
+    margin-bottom: 14px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+  .punchline-box p {
+    font-size: 15.5px;
+    line-height: 1.8;
+    max-width: 760px;
+    margin: 0 auto 10px;
+    color: var(--text);
+  }
+  .watchlist {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 18px 24px;
+    margin: 20px 0;
+  }
+  .watchlist ul { margin-left: 20px; }
+  .watchlist ul li { margin-bottom: 8px; font-size: 14px; }
+  .sources { font-size: 12.5px; color: var(--text-dim); }
+  .sources a { color: var(--accent); text-decoration: none; }
+  .sources a:hover { text-decoration: underline; }
+  .footer {
+    border-top: 1px solid var(--border);
+    margin-top: 50px;
+    padding-top: 20px;
+    color: var(--text-dim);
+    font-size: 12px;
+    text-align: center;
+  }
+  .delta-callout {
+    background: var(--surface2);
+    border-left: 3px solid var(--accent);
+    border-radius: 0 8px 8px 0;
+    padding: 14px 20px;
+    margin: 16px 0 20px;
+    font-size: 13.5px;
+    color: var(--text);
+  }
+  .delta-callout .label {
+    display: block;
+    font-size: 10.5px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .pos { color: var(--accent2); font-weight: 700; }
+  .neg { color: var(--danger); font-weight: 700; }
+  .flat { color: var(--text-dim); font-weight: 700; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="day-tag">AI-Stack Selloff — Morning Brief</div>
+  <h1>Daily News Brief — December 4, 2026</h1>
+  <div class="subtitle">Morning Brief · Day 280</div>
+  <div class="subtitle-sub">Run: ~07:00 PT (9:50 ET premarket/early session) · Eisenkot's Israeli coalition deadline T-2 days (Dec 6) · NVIDIA 10-Q filing due today · TSMC Phoenix Phase 5 groundbreaking today</div>
+</div>
+
+<div class="container">
+
+<div class="tldr-box">
+<h3>TL;DR — What changed and why it matters</h3>
+<ul>
+<li><strong>A broad AI-infrastructure selloff is running this morning</strong> — NVDA ~-7%, CoreWeave ~-9%, Nebius ~-6.7%, Micron ~-5%, AMD ~-7%, Broadcom ~-5% — triggered by a Wall Street Journal report that OpenAI's revenue run rate stalled at roughly $50 billion through late November, stacked on a fresh NVIDIA-specific problem: NVIDIA has delayed filing its routine quarterly SEC report, due today, which one analyst ties to the company's internal Huang-related investigation.</li>
+<li><strong>This is a different, more fundamental shock than this week's Senate hearing.</strong> Three days of testimony against Huang personally — including an on-the-record affair admission and an admission that NVIDIA chips are being smuggled — barely moved NVDA or Polymarket's bubble-risk contracts. Today's demand-side and disclosure-side shock is moving everything together.</li>
+<li><strong>Polymarket's AI-bubble-burst odds nearly doubled overnight</strong> — the year-end contract jumped from 11.8% to 21.1%, and the mid-2027 contract rose from 34% to 42%. This is the clearest sign yet that sophisticated money treats today's news as materially more bubble-relevant than this week's personal-scandal testimony.</li>
+<li><strong>A genuine miss on the Iran beat, corrected this morning:</strong> Gadi Eisenkot's party signed coalition agreements with Naftali Bennett, Yair Lapid, the Democrats, and Avigdor Liberman around December 1 — real progress toward a roughly 48-seat minority government ahead of his December 6 deadline — that this file's "quiet streak" narrative had missed. The Gulf/Houthi side remains genuinely quiet.</li>
+<li><strong>Zero portfolio exposure to NVDA, CRWV, NBIS, MU, AMD, or TSM continues to look like the right call</strong> — not a reason to reconsider it. Today is the sharpest single-session move logged outside the week of Huang's original resignation and reinstatement.</li>
+</ul>
+</div>
+
+<h2>Iran / Middle East Geopolitics</h2>
+<div class="delta-callout">
+<span class="label">Delta since last run</span>
+A real, previously unlogged development on the Eisenkot coalition track — not escalation. The Gulf/Houthi/CENTCOM side remains quiet.
+</div>
+<p>This file has logged roughly twenty-four consecutive "no material change" runs on the Gulf/Houthi side, and that read holds again this morning — no new tanker incident, CENTCOM statement, or Qatar-track update. But a dedicated search this morning turned up something this file should have caught days ago: around December 1, Eisenkot's Yashar party signed coalition agreements with former Prime Minister Naftali Bennett and Yair Lapid, and separately with the left-wing Democrats party and with Avigdor Liberman's Yisrael Beiteinu. He is reportedly heading toward a roughly 48-seat minority government, with a plan to expand it after taking office rather than reach a full 61-seat majority before his December 6 deadline, which is now two days away. He is not expected to bring in the Arab-led parties as formal members. If he falls short on December 6, a 14-day extension to December 20 remains available.</p>
+<p>This is genuine progress toward Israeli government formation, not a crisis on either the war track or the peace track — but it is a correction to this file's own account, which has been repeating a "quiet, no update since mid-November" framing for longer than it should have. The lesson from mid-November, that a search strategy built around "any CENTCOM statement, any Qatar update" can miss a real domestic-politics story, applies again here.</p>
+<p>On Polymarket, the will-the-US-invade-Iran-before-2027 contract reads <strong>4% Yes</strong> this morning (live fetch, updated 2026-12-04 13:00 UTC) — essentially flat against Wednesday's and Thursday's 3-3.3% readings, within noise. No Hormuz-contract re-pull this morning.</p>
+<p><strong>Bottom line for this beat:</strong> watch whether a minority government is actually sworn in by or shortly after December 6, and whether today's dominant AI-stack selloff carries any Gulf dimension — none has been identified.</p>
+
+<h2>Markets / Macro</h2>
+<div class="delta-callout">
+<span class="label">Delta since last run</span>
+A broad AI-infrastructure selloff, triggered by the OpenAI revenue-stall report plus NVIDIA's own delayed 10-Q filing. The move is concentrated in AI-exposed names, not a broad market rout.
+</div>
+<p>Early reads (CNBC's live markets blog, ~9:46 ET): NVDA down roughly 7%, CoreWeave down roughly 9%, Nebius down roughly 6.7%, Micron down roughly 5%, AMD down roughly 7%, Broadcom down roughly 5%, and TSMC's Taiwan session closed -2.4%. The S&P 500 is down about 0.8% and the Nasdaq Composite about 1.6%, while the Dow is roughly flat — a genuine divergence that argues this is an AI-infrastructure-specific selloff, not a systemic one. Nasdaq-100 futures fell more than 2% overnight in Asian trading; the Kospi closed down 5%, with SK Hynix and Samsung both down more than 6% in a completed Seoul session.</p>
+<p>Oil shows essentially no reaction — Brent $92.69 (-0.3%), WTI $84.19 (-0.2%) — consistent with iran.md's read that this story has no Gulf dimension. One source (CNBC's live blog) reported Bitcoin down to roughly $51,500 this morning, following a reported ~12% drop Thursday — this file could not independently cross-verify that figure this run, and it would represent a sharp two-session decline from the $58-59,000 range logged earlier this week if accurate; treat it as reported, not confirmed. A confirmed VIX level is a gap to close tonight.</p>
+<table>
+<tr><th>Ticker / Index</th><th>Move</th><th>Note</th></tr>
+<tr><td>NVDA</td><td class="neg">~-7%</td><td>10-Q delay + OpenAI stall</td></tr>
+<tr><td>CRWV</td><td class="neg">~-9%</td><td></td></tr>
+<tr><td>NBIS</td><td class="neg">~-6.7%</td><td></td></tr>
+<tr><td>MU</td><td class="neg">~-5%</td><td></td></tr>
+<tr><td>AMD</td><td class="neg">~-7%</td><td></td></tr>
+<tr><td>AVGO</td><td class="neg">~-5%</td><td></td></tr>
+<tr><td>TSM</td><td class="neg">-2.4%</td><td>completed Taiwan session</td></tr>
+<tr><td>S&amp;P 500</td><td class="neg">-0.8%</td><td></td></tr>
+<tr><td>Nasdaq Composite</td><td class="neg">-1.6%</td><td></td></tr>
+<tr><td>Dow</td><td class="pos">+0.1%</td><td>divergence — AI-specific, not broad</td></tr>
+<tr><td>Brent</td><td class="flat">$92.69 (-0.3%)</td><td>no Gulf reaction</td></tr>
+<tr><td>WTI</td><td class="flat">$84.19 (-0.2%)</td><td></td></tr>
+<tr><td>Bitcoin</td><td class="neg">~$51,500 (unverified, single-source)</td><td>reported ~12% drop Thursday</td></tr>
+<tr><td>VIX</td><td class="flat">not reported this morning</td><td>gap to close tonight</td></tr>
+</table>
+<p><strong>Causal chain:</strong> OpenAI's reported revenue stall is a demand-side disconfirmation for the computational-abundance thesis specifically at the lab-monetization layer, not yet a verdict on aggregate compute demand. NVIDIA's delayed 10-Q is a separate, disclosure-side problem — UBS analyst Timothy Arcuri ties it to the company's internal Huang-related investigation and the possibility that new risk factors will need to be added to the filing. The two catalysts landing on the same morning, on top of a week already carrying Huang's smuggling admission, is why the whole named complex is falling together today rather than diverging the way it did on the Senate-hearing days this week.</p>
+
+<h2>AI Ecosystem</h2>
+<div class="delta-callout">
+<span class="label">Delta since last run</span>
+AI analyst source reviewed: <code>research/2026/2026-12-04-update.md</code> (report as of 2026-12-04, 06:05 PT). P056 (S&amp;P downgrade risk) 55% → 60%. P057 (further board action) held at 15%. New since the source's compile time: NVIDIA's delayed 10-Q filing.
+</div>
+<p>Today's upstream report's own lead is Wednesday's Senate Banking hearing, in which Jensen Huang reversed eighteen months of public denial and told Chairman Tim Scott, "Regretfully, I do believe that computers are being smuggled with our chips in it" — his first on-the-record admission that NVIDIA chips are reaching unauthorized destinations. The upstream analyst upgraded its subjective estimate of S&amp;P downgrade risk (P056) from 55% to 60% on the strength of that reversal, reasoning that a disclosure-credibility fact like this is exactly what a governance-driven CreditWatch review would weigh. It held its further-board-action estimate (P057) at 15%, reasoning that the smuggling concession is an export-control credibility problem, not the personal-conduct trigger P057 specifically tracks — and that Trump's live Truth Social defense of Huang during the hearing reinforces the political backing that keeps board-action risk contained.</p>
+<p>The upstream report's own top-line story, independent of today's selloff, is the Wall Street Journal's report that OpenAI's annualized revenue run rate held at roughly $50 billion through late November — level with the figure CFO Sarah Friar disclosed on November 10, and about 20% below OpenAI's internal fourth-quarter target. Two consecutive months with no reported growth is the more significant finding than the miss-versus-target framing: it is disconfirming evidence for lab-level monetization, not yet a verdict on aggregate compute demand. Reuters has said it could not independently verify the Journal's figures, and no OpenAI statement addressing this specific report was found in any coverage reviewed as of this morning. Coverage attributes the stall to a lukewarm reception for GPT-6.2 (rolled out November 17) and intensifying competition from Anthropic — neither causal claim is independently confirmed.</p>
+<p><strong>New since the upstream source's 06:05 PT compile time:</strong> per Semafor, corroborated independently this morning, NVIDIA has delayed filing its Form 10-Q quarterly report with the SEC — the filing deadline is today, 40 days after the October 25 quarter-end, and NVIDIA has historically filed it the same day as earnings. UBS analyst Timothy Arcuri ties the delay to NVIDIA's internal investigation connected to Huang and to whether additional risk factors need to be added to the filing. This compounds, rather than repeats, the already-logged Wall Street Journal report that the SEC is separately examining whether NVIDIA's disclosures to investors were misleading. No confirmation yet that the 10-Q has actually been filed, late or otherwise.</p>
+<p>Today's TSMC Phoenix Phase 5 groundbreaking — a 902-acre South Campus addition, part of TSMC's roughly $265 billion total U.S. investment pledge, with Trump attending and the administration citing more than 21,000 supported jobs — is scheduled for today and is a demand-side data point unrelated to the financing-driven selloff; its outcome is not yet known as of this brief.</p>
+<p><strong>Polymarket's reaction is the sharpest signal of the morning.</strong> The AI-bubble-burst-by-Dec-31-2026 contract jumped from 11.8% Thursday evening to 21.1% this morning — nearly doubling. The mid-2027 contract rose from 34% to 42%. For contrast: three-plus days of Senate and House testimony against Huang personally, including Wednesday's smuggling admission, moved these same contracts only modestly, in some cases downward. Per Andres's standing calibration rule — Polymarket wins over pundit takes when they disagree — this morning's jump should be weighted as the more credible signal that something has genuinely changed in how sophisticated money prices AI-bubble risk, compared to this week's muted reaction to the personal-scandal storyline.</p>
+
+<h2>Portfolio Tickers</h2>
+<div class="delta-callout">
+<span class="label">Delta since last run</span>
+231st consecutive zero-position day. The whole named AI/chip/neocloud complex is falling together this morning, not diverging the way it has for most of this week.
+</div>
+<table>
+<tr><th>Ticker</th><th>Move / status</th><th>Note</th></tr>
+<tr><td>NVDA</td><td class="neg">~-7%</td><td>OpenAI stall + delayed 10-Q filing</td></tr>
+<tr><td>CRWV</td><td class="neg">~-9%</td><td>no company-specific news beyond the broad move</td></tr>
+<tr><td>NBIS</td><td class="neg">~-6.7%</td><td>no company-specific news beyond the broad move</td></tr>
+<tr><td>MU</td><td class="neg">~-5%</td><td>no company-specific news beyond the broad move</td></tr>
+<tr><td>AMD</td><td class="neg">~-7%</td><td>no company-specific catalyst found; moving in sympathy</td></tr>
+<tr><td>TSM</td><td class="neg">-2.4% (Taiwan)</td><td>Phoenix Phase 5 groundbreaking today</td></tr>
+<tr><td>AMZN</td><td class="flat">no confirmed print this morning</td><td>no company-specific news found</td></tr>
+<tr><td>XLE</td><td class="flat">no confirmed print this morning</td><td>no company-specific news found; oil itself roughly flat</td></tr>
+<tr><td>OWL</td><td class="flat">no confirmed print this morning</td><td>today is the real test of whether it decouples from the AI complex or gets pulled in</td></tr>
+<tr><td>APO</td><td class="flat">no confirmed print this morning</td><td>same as above</td></tr>
+<tr><td>ARCC</td><td class="flat">no confirmed print this morning</td><td>same as above</td></tr>
+</table>
+<p>231 consecutive sessions at zero positions in this complex now includes the sharpest single-session move logged outside the week of Huang's original resignation and reinstatement. A demand-side disconfirmation (OpenAI) stacked with a fresh NVIDIA-specific disclosure red flag (the 10-Q delay) is a more fundamental risk than this week's personal-scandal testimony, which the market shrugged off repeatedly — this reads as vindication of the standing zero-position call, not a reason to reconsider it.</p>
+
+<h2>Private Credit</h2>
+<div class="delta-callout">
+<span class="label">Delta since last run</span>
+No new Blue Owl, Apollo, Ares Capital, or KKR company news. Today's selloff is the cleanest live test yet of whether these names' recent decoupling from the AI complex holds.
+</div>
+<p>A dedicated search this morning found nothing dated today on Blue Owl, Apollo, Ares Capital, or KKR specifically, and no update on CoreWeave's $4.3 billion Meta-backed loan beyond the already-known launch terms (SOFR plus 3.25 percentage points, six-year tenor, priced 98.5 to 99 cents on the dollar, arranged by Morgan Stanley and MUFG) — there is still no primary confirmation, such as an 8-K, press release, or named final spread, that it has actually priced and closed.</p>
+<p>Earlier this week, OWL, APO, and ARCC repeatedly diverged from or lagged the chip/neocloud complex on days when NVDA's own legal exposure dominated the news. Today's catalyst mix — a demand-side shock plus a disclosure-side NVIDIA problem — is different in kind, and this file does not yet have a confirmed OWL/APO/ARCC print to compare against the complex's roughly 5-9% declines this morning. Whether these three names fall in sympathy, hold flat, or move independently is the real open question for tonight's close.</p>
+
+<h2>Polymarket Calibration</h2>
+<div class="delta-callout">
+<span class="label">Delta since last run</span>
+Both AI-bubble-burst contracts jumped sharply overnight — the largest move logged since the late-November reinstatement whipsaws.
+</div>
+<table>
+<tr><th>Market</th><th>This morning</th><th>Prior read</th><th>Delta</th></tr>
+<tr><td>AI bubble burst by Dec 31, 2026</td><td class="neg">21.1% Yes</td><td>11.8% (Thu evening)</td><td class="neg">+9.3pp, nearly doubled</td></tr>
+<tr><td>AI bubble burst by June 30, 2027</td><td class="neg">42% Yes</td><td>34% (Thu evening)</td><td class="neg">+8pp</td></tr>
+<tr><td>US invades Iran before 2027</td><td class="flat">4% Yes</td><td>3-3.3% (Wed/Thu)</td><td class="flat">flat, within noise</td></tr>
+<tr><td>Hormuz traffic normal by Dec 31</td><td class="flat">not re-pulled</td><td>2-2.75% (last confirmed)</td><td class="flat">standing gap</td></tr>
+</table>
+<p>This is the clearest evidence yet that Polymarket's AI-bubble gauges are not simply tracking the Huang personal-scandal storyline. Three-plus days of Senate and House testimony — including an on-the-record affair admission and Wednesday's smuggling acknowledgment — moved these contracts only modestly, in some readings downward. A demand-side disconfirmation (OpenAI's reported revenue stall) combined with NVIDIA's own delayed 10-Q filing moved them sharply within hours. Per the standing calibration rule, this morning's jump should be weighted more heavily than this week's muted reaction to the testimony itself.</p>
+
+<div class="punchline-box">
+<h3>Bottom Line / Portfolio Implication</h3>
+<p>Today's selloff is a different animal from the Huang personal-scandal story that dominated this week — it combines a demand-side disconfirmation (OpenAI's reported revenue stall) with a disclosure-side red flag that touches NVIDIA's own numbers and controls (the delayed 10-Q), and Polymarket's sharp overnight repricing confirms sophisticated money is treating it that way too. The causal chain running through today's brief is: OpenAI's stalled monetization raises doubt about whether the AI complex's largest customer can keep paying for the compute it has contracted for → that doubt, stacked on NVIDIA's own disclosure problem, hits the whole financed ecosystem together (NVDA, CRWV, NBIS, MU, AMD, AVGO) rather than letting NVDA's legal exposure trade separately from chip fundamentals the way it did this week → oil and the broader market are not (yet) drawn in, keeping this contained to AI infrastructure specifically rather than systemic. For the portfolio, 231 consecutive zero-position days in this complex look clearly vindicated this morning, not called into question — a demand-side shock to the sector's biggest customer plus a fresh governance red flag at its biggest supplier is exactly the combination that should keep the standing re-entry bar high, not lower it. Private credit (OWL/APO/ARCC) and CoreWeave's still-unpriced loan remain the cleanest live tests of whether this contagion spreads from equities into actual financing terms — neither has a confirmed answer yet this morning.</p>
+</div>
+
+<div class="watchlist">
+<strong>Flags for tonight's evening run:</strong>
+<ul>
+<li>Whether NVIDIA actually files its 10-Q today, and what new risk factors (if any) it discloses.</li>
+<li>Whether OpenAI or a second outlet responds to or corroborates the WSJ revenue figures.</li>
+<li>Confirmed closing prices for the full named complex, plus OWL/APO/ARCC specifically.</li>
+<li>A confirmed VIX level and independent verification of today's reported Bitcoin price.</li>
+<li>The outcome of today's Trump-led TSMC Phoenix Phase 5 groundbreaking.</li>
+<li>Whether Polymarket's AI-bubble jump holds through the close or partially reverses.</li>
+<li>Whether Eisenkot's coalition agreements produce a sworn-in minority government by or shortly after December 6.</li>
+</ul>
+</div>
+
+<div class="footer sources">
+<strong>Sources:</strong>
+<p>
+AI-ecosystem-analyst daily report, <a href="#">research/2026/2026-12-04-update.md</a> (internal, report as of 2026-12-04 06:05 PT) ·
+<a href="https://www.cnbc.com/2026/12/03/stock-market-today-live-updates.html">CNBC, "Stock market today" live updates, Dec 4, 2026</a> ·
+<a href="https://polymarket.com/event/ai-bubble-burst-by">Polymarket, "AI bubble burst by" markets</a> ·
+<a href="https://polymarket.com/event/will-the-us-invade-iran-before-2027">Polymarket, "Will the US invade Iran before 2027"</a> ·
+<a href="https://www.aljazeera.com/news/2026/12/1/eisenkot-inks-deal-with-bennett-can-he-form-a-government-now">Al Jazeera, "Eisenkot inks deal with Bennett: Can he form a government now?", Dec 1, 2026</a> ·
+<a href="https://www.euronews.com/2026/12/01/israels-gadi-eisenkot-agrees-coalition-deal-with-key-partners-his-yashar-party-says">Euronews, "Israel's Gadi Eisenkot agrees coalition deal with key partners," Dec 1, 2026</a> ·
+<a href="https://letsdatascience.com/news/trump-to-speak-at-tsmc-arizona-fifth-phase-groundbreaking-on-f142dc75">TSMC Arizona fifth-phase groundbreaking coverage, Dec 4, 2026</a> ·
+<a href="https://emergent.sh/news/nvidia-delays-10-q-filing-amid-sec">NVIDIA 10-Q filing delay coverage, Dec 2026</a> ·
+<a href="https://dealroom.co/news/177115-coreweave-launches-4-3b-gpu-backed-loan-for-meta-buildout/">CoreWeave $4.3B Meta-backed loan coverage</a>
+</p>
+<p style="margin-top:16px;">Generated by Andres's unattended daily news analyst. Internal state files cross-referenced: state/iran.md, state/markets.md, state/ai.md, state/portfolio-context.md, state/private-credit.md, state/polymarket.md.</p>
+</div>
+
+</div>
+</body>
+</html>
