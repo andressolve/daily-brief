@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daily News Brief — December 4, 2026 — Evening Wrap</title>
+<style>
+  :root {
+    --bg: #0b0e14;
+    --surface: #121820;
+    --surface2: #1a2230;
+    --border: #243044;
+    --text: #c8d3e0;
+    --text-dim: #6b7d93;
+    --heading: #e8edf3;
+    --accent: #4fc3f7;
+    --accent2: #81c784;
+    --warn: #ffb74d;
+    --danger: #ef5350;
+    --gold: #ffd54f;
+    --purple: #b39ddb;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'SF Pro Text', -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    font-size: 15px;
+  }
+  .header {
+    background: linear-gradient(135deg, #1a0a0a 0%, #2a0a1a 50%, #0a1a2e 100%);
+    border-bottom: 1px solid var(--danger);
+    padding: 50px 40px 40px;
+    text-align: center;
+  }
+  .header .day-tag {
+    display: inline-block;
+    background: rgba(239,83,80,0.2);
+    border: 1px solid rgba(239,83,80,0.4);
+    color: var(--danger);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 4px 14px;
+    border-radius: 4px;
+    margin-bottom: 16px;
+  }
+  .header h1 {
+    font-size: 34px;
+    font-weight: 700;
+    color: var(--heading);
+    letter-spacing: -0.5px;
+    margin-bottom: 6px;
+  }
+  .header .subtitle {
+    font-size: 18px;
+    color: var(--warn);
+    font-weight: 400;
+  }
+  .header .subtitle-sub {
+    font-size: 13px;
+    color: var(--text-dim);
+    margin-top: 10px;
+    max-width: 720px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .container {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 40px;
+  }
+  h2 {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--heading);
+    margin: 48px 0 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+  }
+  h2:first-child { margin-top: 0; }
+  h3 {
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--accent);
+    margin: 28px 0 12px;
+  }
+  p { margin-bottom: 14px; }
+  strong { color: var(--heading); }
+  em { color: var(--accent); font-style: italic; }
+  ul, ol { margin: 0 0 14px 22px; }
+  li { margin-bottom: 6px; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+    margin: 16px 0;
+  }
+  table th {
+    text-align: left;
+    padding: 10px 14px;
+    background: var(--surface2);
+    color: var(--text-dim);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 600;
+    border-bottom: 1px solid var(--border);
+  }
+  table td {
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  table tr:last-child td { border-bottom: none; }
+  table td:first-child {
+    font-weight: 700;
+    color: var(--heading);
+  }
+  .badge {
+    display: inline-block;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    padding: 2px 7px;
+    border-radius: 3px;
+    margin-left: 6px;
+    vertical-align: middle;
+    text-transform: uppercase;
+  }
+  .badge-red { background: var(--danger); color: #fff; }
+  .badge-green { background: var(--accent2); color: var(--bg); }
+  .badge-blue { background: var(--accent); color: var(--bg); }
+  .badge-yellow { background: var(--warn); color: var(--bg); }
+  .badge-purple { background: var(--purple); color: var(--bg); }
+  .tldr-box {
+    background: linear-gradient(135deg, rgba(239,83,80,0.1), rgba(255,183,77,0.05));
+    border: 2px solid var(--danger);
+    border-radius: 10px;
+    padding: 24px 28px;
+    margin: 24px 0 32px;
+  }
+  .tldr-box h3 {
+    color: var(--danger);
+    margin-top: 0;
+    font-size: 15px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+  .faction-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+    margin: 20px 0;
+  }
+  .faction-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 22px 26px;
+    border-left: 4px solid var(--border);
+  }
+  .faction-card.f-irgc { border-left-color: var(--danger); }
+  .faction-card.f-hawk { border-left-color: var(--warn); }
+  .faction-card.f-civ { border-left-color: var(--accent); }
+  .faction-card.f-ref { border-left-color: var(--accent2); }
+  .faction-card.f-cler { border-left-color: var(--purple); }
+  .faction-card h4 {
+    font-size: 16px;
+    color: var(--heading);
+    margin-bottom: 4px;
+  }
+  .faction-card .lead {
+    font-size: 12px;
+    color: var(--text-dim);
+    margin-bottom: 14px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .faction-card .row {
+    display: grid;
+    grid-template-columns: 110px 1fr;
+    gap: 10px;
+    font-size: 13.5px;
+    margin-bottom: 8px;
+  }
+  .faction-card .row .k {
+    color: var(--text-dim);
+    text-transform: uppercase;
+    font-size: 10px;
+    letter-spacing: 1px;
+    padding-top: 2px;
+  }
+  .scenario-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 14px;
+    margin: 20px 0;
+  }
+  .scenario-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 18px 20px;
+  }
+  .scenario-card .pct {
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--accent);
+    font-variant-numeric: tabular-nums;
+  }
+  .scenario-card h4 {
+    font-size: 14px;
+    color: var(--heading);
+    margin: 4px 0 10px;
+  }
+  .scenario-card p {
+    font-size: 13px;
+    color: var(--text);
+    margin: 0;
+  }
+  .scenario-card.red .pct { color: var(--danger); }
+  .scenario-card.yellow .pct { color: var(--warn); }
+  .scenario-card.green .pct { color: var(--accent2); }
+  .scenario-card.purple .pct { color: var(--purple); }
+  .quote-box {
+    background: var(--surface);
+    border-left: 3px solid var(--accent);
+    padding: 16px 22px;
+    margin: 16px 0;
+    font-style: italic;
+    color: var(--text);
+    border-radius: 0 6px 6px 0;
+  }
+  .quote-box .src {
+    display: block;
+    margin-top: 8px;
+    font-style: normal;
+    font-size: 12px;
+    color: var(--text-dim);
+  }
+  .honest-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--purple);
+    border-radius: 8px;
+    padding: 22px 26px;
+    margin: 24px 0;
+  }
+  .honest-box h3 {
+    color: var(--purple);
+    margin-top: 0;
+    margin-bottom: 14px;
+  }
+  .honest-box ol { margin-left: 20px; }
+  .honest-box ol li { margin-bottom: 12px; }
+  .timeline {
+    border-left: 2px solid var(--border);
+    margin: 16px 0 24px 10px;
+    padding-left: 22px;
+  }
+  .timeline .item {
+    position: relative;
+    margin-bottom: 18px;
+  }
+  .timeline .item::before {
+    content: '';
+    position: absolute;
+    left: -30px;
+    top: 6px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--accent);
+    border: 2px solid var(--bg);
+  }
+  .timeline .item.red::before { background: var(--danger); }
+  .timeline .item.green::before { background: var(--accent2); }
+  .timeline .item.yellow::before { background: var(--warn); }
+  .timeline .date {
+    font-size: 11px;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 700;
+  }
+  .timeline .text {
+    font-size: 14px;
+    color: var(--text);
+    margin-top: 4px;
+  }
+  .punchline-box {
+    background: linear-gradient(135deg, rgba(239,83,80,0.08), rgba(79,195,247,0.05));
+    border: 2px solid rgba(239,83,80,0.3);
+    border-radius: 10px;
+    padding: 28px;
+    margin: 32px 0;
+    text-align: center;
+  }
+  .punchline-box h3 {
+    color: var(--danger);
+    font-size: 18px;
+    margin-top: 0;
+    margin-bottom: 14px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+  .punchline-box p {
+    font-size: 15.5px;
+    line-height: 1.8;
+    max-width: 760px;
+    margin: 0 auto 10px;
+    color: var(--text);
+  }
+  .watchlist {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 18px 24px;
+    margin: 20px 0;
+  }
+  .watchlist ul { margin-left: 20px; }
+  .watchlist ul li { margin-bottom: 8px; font-size: 14px; }
+  .sources { font-size: 12.5px; color: var(--text-dim); }
+  .sources a { color: var(--accent); text-decoration: none; }
+  .sources a:hover { text-decoration: underline; }
+  .footer {
+    border-top: 1px solid var(--border);
+    margin-top: 50px;
+    padding-top: 20px;
+    color: var(--text-dim);
+    font-size: 12px;
+    text-align: center;
+  }
+  .delta-callout {
+    background: var(--surface2);
+    border-left: 3px solid var(--accent);
+    border-radius: 0 8px 8px 0;
+    padding: 14px 20px;
+    margin: 16px 0 20px;
+    font-size: 13.5px;
+    color: var(--text);
+  }
+  .delta-callout .label {
+    display: block;
+    font-size: 10.5px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .pos { color: var(--accent2); font-weight: 700; }
+  .neg { color: var(--danger); font-weight: 700; }
+  .flat { color: var(--text-dim); font-weight: 700; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="day-tag">AI-Stack Selloff Deepens — Evening Wrap</div>
+  <h1>Daily News Brief — December 4, 2026</h1>
+  <div class="subtitle">Evening Wrap · Day 280</div>
+  <div class="subtitle-sub">Run: ~17:45 PT (close of day) · NVIDIA 10-Q disclosure escalated through the session · Iran/Gulf beat corrected tonight — see below · Eisenkot's Israeli coalition deadline is Monday, Dec 6</div>
+</div>
+
+<div class="container">
+
+<div class="tldr-box">
+<h3>TL;DR — What changed and why it matters</h3>
+<ul>
+<li><strong>The morning's selloff deepened into the close, not steadied.</strong> S&amp;P 500 -1.47% to 7,297.07, Nasdaq -2.37% to 24,186.78, Dow -0.77% to 50,760.79. NVDA closed down ~7.8-8%, roughly 45% off its October 6 record high.</li>
+<li><strong>NVIDIA's 10-Q delay turned out worse than this morning's framing.</strong> The company filed a formal late-filing notice (five-day extension, reported new deadline Dec 9) and disclosed that "senior management failed to set an appropriate tone at the top" and failed to report relationships that could create conflicts of interest — and named a <em>second</em> former top executive, Ajay Puri, now under investigation alongside Huang for export-control issues tied to Super Micro.</li>
+<li><strong>OpenAI did respond today</strong> — doubled Q3 enterprise revenue, 1.2B weekly users, &gt;$130B balance sheet — but it's a selective rebuttal that doesn't address the WSJ's core two-flat-months claim, and the market didn't treat it as reassuring.</li>
+<li><strong>Polymarket's AI-bubble contracts extended today rather than reversing</strong> — Dec-2026 bucket now ~29-31% (up from this morning's 21.1%), June-2027 now ~46% (up from 42%) — a second consecutive sharp up-move.</li>
+<li><strong>The most important correction tonight has nothing to do with AI stocks:</strong> this file's Iran/Gulf beat has been wrong, not quiet, for weeks. There is a live, ongoing Strait of Hormuz tanker-mine-claim campaign running right through today, inside a US naval blockade reimposed in July — see the dedicated section below.</li>
+</ul>
+</div>
+
+<h2>Morning → Evening: What Moved</h2>
+<div class="delta-callout">
+<span class="label">The single clearest read of the day</span>
+Nothing this morning flagged as uncertain resolved toward calm. Every open question resolved toward "worse" or "unresolved."
+</div>
+<table>
+<tr><th>Item</th><th>This morning</th><th>Tonight</th></tr>
+<tr><td>S&amp;P 500 / Nasdaq / Dow</td><td class="neg">-0.8% / -1.6% / +0.1% (early)</td><td class="neg">-1.47% / -2.37% / -0.77% (close) — deepened, didn't steady</td></tr>
+<tr><td>NVDA</td><td class="neg">~-5.9 to -7% (premarket/early)</td><td class="neg">~-7.8 to -8% (close)</td></tr>
+<tr><td>NVIDIA 10-Q</td><td class="flat">delayed, reason unclear</td><td class="neg">filed late-notice; "tone at the top" failure, 2nd named exec (Ajay Puri)</td></tr>
+<tr><td>OpenAI response</td><td class="flat">none found</td><td class="flat">responded — selective rebuttal, didn't calm the tape</td></tr>
+<tr><td>Polymarket AI-bubble (Dec '26)</td><td class="neg">21.1% (nearly doubled overnight)</td><td class="neg">~29-31% (extended further, didn't revert)</td></tr>
+<tr><td>Bitcoin</td><td class="flat">~$51,500, unverified single-source</td><td class="neg">confirmed below $50,000</td></tr>
+<tr><td>Oil (Brent/WTI)</td><td class="flat">roughly flat</td><td class="neg">fell on oversupply narrative, despite live Hormuz tension</td></tr>
+<tr><td>OWL / APO / ARCC</td><td class="flat">no company news; today = the real decoupling test</td><td class="flat">Friday close not found — gap into Monday</td></tr>
+<tr><td>TSMC Phoenix groundbreaking</td><td class="flat">scheduled today</td><td class="flat">no post-event coverage found — gap</td></tr>
+</table>
+
+<h2>Iran / Middle East Geopolitics — a correction, not an update</h2>
+<div class="delta-callout">
+<span class="label">Correcting this file's own framework</span>
+This file has logged 20+ consecutive "quiet beat" runs on the Gulf/Houthi/CENTCOM dimension. That was the wrong frame. There is a live, ongoing low-intensity conflict with an active tanker-mine-claim campaign running right through today.
+</div>
+<p>This file's search strategy — asking "is there a new Gulf incident today?" — was built for a quiet backdrop punctuated by occasional events. That isn't what's actually there. The Iran war referenced in Andres's own <code>invest/CLAUDE.md</code> (the "39-day Iran war") began February 28, 2026, and didn't end: it went through a ceasefire (April 8) that collapsed, a second agreement (the June 17 Islamabad Memorandum) that also collapsed (July 8), and a <strong>US naval blockade of Iranian ports reimposed July 13-14</strong> that remains in force today.</p>
+<p>Within that blockade, Iran has run a rolling, mostly-unverified campaign of tanker mine claims in the Strait of Hormuz. Reuters reportedly tallied 16 attacks off Musandam in the war's first 224 days, then 21 more in the next 50 — including eight attacks in six days in mid-to-late November, a pace this file's "quiet" framing completely missed. A Singapore-flagged tanker, GFS Pride, reportedly sank off Khasab in October.</p>
+<p><strong>This month specifically:</strong> IRGC claims on December 1 (three tankers near Musandam, then two more that night near Khasab), December 3 (a tanker claimed to have exploded on a mine), and December 4 (three more tankers claimed hit since the night of December 3). None of these specific claims is independently confirmed — a US official told ABC News the December 1 claims were false, and a US official told Reuters today that the strait remains open with millions of barrels a day still flowing. <strong>One incident this week is independently verified:</strong> a projectile struck the LNG tanker <em>Glasgow</em> on December 2, logged by UKMTO (warning 229-26); crew reported safe.</p>
+<p><strong>The calibration-relevant fact:</strong> oil is not pricing this as escalation. Brent and WTI both fell this week on an oversupply narrative (record US output, an expected 2027 surplus) that is dominating any Gulf risk premium — one SEB analyst's line, "business as usual," is the best one-sentence summary of how the oil market is treating a live, ongoing attack campaign. This also corrects a connected error: recent entries in this file's markets tracking attributed oil's December 1 rally to "no identified Gulf catalyst" — that rally landed the same day as Iran's first December mine claims, a plausible (not confirmed-causal) connection that should have been flagged rather than dismissed.</p>
+<p><strong>Bottom line for this beat:</strong> nothing here is new escalation as of tonight — the campaign itself has been running for weeks to months. What's new is this file recognizing it. Eisenkot's Israeli coalition mandate deadline is Monday, December 6; whether a minority government is actually sworn in is still the live question on that separate track.</p>
+
+<h2>Markets / Macro</h2>
+<div class="delta-callout">
+<span class="label">Delta since this morning</span>
+The selloff deepened into the close. Confirmed index levels, NVDA's close, and confirmation that Bitcoin broke below $50,000.
+</div>
+<table>
+<tr><th>Ticker / Index</th><th>Close</th><th>Note</th></tr>
+<tr><td>S&amp;P 500</td><td class="neg">-1.47% to 7,297.07</td><td></td></tr>
+<tr><td>Nasdaq Composite</td><td class="neg">-2.37% to 24,186.78</td><td>more than 1.5x the Dow's decline — stays concentrated in AI names</td></tr>
+<tr><td>Dow</td><td class="neg">-0.77% (-396.08pts) to 50,760.79</td><td></td></tr>
+<tr><td>NVDA</td><td class="neg">~-7.8 to -8%</td><td>~45% off Oct 6 record high</td></tr>
+<tr><td>Bitcoin</td><td class="neg">below $50,000</td><td>confirms + extends this morning's unverified read</td></tr>
+<tr><td>Brent</td><td class="neg">~$90.96 intraday</td><td>~-5% on the week; oversupply narrative dominating</td></tr>
+<tr><td>WTI</td><td class="neg">~$82.33</td><td>record US output, expected 2027 surplus</td></tr>
+<tr><td>VIX</td><td class="flat">Friday close not found</td><td>Thursday's close was 18.46 — gap to Monday</td></tr>
+</table>
+<p>Today's close answers the morning's open question: this was not a one-session overreaction likely to fade by the bell. The Nasdaq's decline running well ahead of the Dow's keeps this concentrated in AI-infrastructure names rather than a broad market rout — consistent with the standing framing — but the fact that it deepened rather than steadied through the day is itself new information, and argues against assuming Monday opens calmer by default.</p>
+
+<h2>AI Ecosystem</h2>
+<div class="delta-callout">
+<span class="label">Delta since this morning</span>
+NVIDIA's 10-Q filing happened today and disclosed more than a delay. OpenAI responded to the WSJ report. Polymarket's bubble contracts extended rather than reversed.
+</div>
+<p>NVIDIA filed a formal late-filing notice today and will use a five-day extension (reported new deadline December 9). In its SEC notification, the company disclosed that "senior management failed to set an appropriate tone at the top" and "failed to report their relationships" that could create conflicts of interest — language well beyond this morning's "possible new risk factors" framing. NVIDIA disclosed, for the first time, that it is investigating a <strong>second</strong> former top executive, <strong>Ajay K. Puri</strong>, over his relationship with a former Super Micro Computer sales leader; both his and Huang's threads are being examined for export-control violations, and NVIDIA is separately re-evaluating certain Taiwan chip shipments for compliance. The company maintains none of this produced any misstatement of its reported financial results. CFO Colette Kress said the extra time was needed to "work through a little bit more of our risks."</p>
+<p>This is a governance and disclosure escalation, not a resolution. The upstream AI-ecosystem source's morning estimate of S&amp;P downgrade risk (P056) moved from 55% to 60% this morning on Huang's Senate testimony alone; tonight's disclosure detail — a second named executive, explicit "tone at the top" failure language — is incrementally worse than what justified that move, though no rating action has actually occurred. Treat P056 as having more reason to move higher once markets have had a full weekend to digest this, not as having already moved here.</p>
+<p><strong>OpenAI responded to the WSJ story today</strong> — this morning's brief had found no response anywhere in its coverage review. A spokesperson told CNBC that enterprise revenue run rate doubled in Q3, advertising is scaling quickly, and the company is expanding into cybersecurity; OpenAI cited 1.2 billion weekly ChatGPT users and said it holds more than $130 billion on its balance sheet, which it says is sufficient for its long-term compute commitments. OpenAI also disputed the comparison basis, saying it told investors its annualized run rate was about $50 billion at the end of September — lower than the $68 billion figure that had been widely reported elsewhere — while declining to detail how it calculates the metric. None of this directly rebuts the WSJ's core claim of two flat months, and OpenAI did not address the GPT-6.2 reception point. The market did not treat the response as reassuring: the selloff deepened into the close after it was already public.</p>
+<p><strong>Polymarket's AI-bubble contracts extended today rather than partially reversing</strong> — see the Polymarket section below for the numbers. This is now a second consecutive sharp up-move, not a one-session spike likely to mean-revert.</p>
+<p><strong>Gaps for tomorrow:</strong> TSMC's Phoenix Phase 5 groundbreaking was scheduled for today with Trump attending; no post-event coverage confirming it happened, or quoting remarks, was found this run — worth checking first thing tomorrow since it's a demand-side story that got no attention today against the selloff.</p>
+
+<h2>Portfolio Tickers</h2>
+<div class="delta-callout">
+<span class="label">Delta since this morning</span>
+231st consecutive zero-position day closes as the clearest vindication yet — the selloff deepened, and a second NVIDIA-specific disclosure escalation landed that the morning didn't have.
+</div>
+<table>
+<tr><th>Ticker</th><th>Close</th><th>Note</th></tr>
+<tr><td>NVDA</td><td class="neg">~-7.8 to -8%</td><td>10-Q disclosure escalation — see AI Ecosystem above</td></tr>
+<tr><td>AMZN</td><td class="flat">Friday close not found</td><td>gap</td></tr>
+<tr><td>XLE</td><td class="flat">Friday close not found</td><td>gap; oil itself fell on the session</td></tr>
+<tr><td>OWL</td><td class="flat">Friday close not found</td><td>today was the real decoupling test — unanswered tonight</td></tr>
+<tr><td>APO</td><td class="flat">Friday close not found</td><td>same as above</td></tr>
+<tr><td>ARCC</td><td class="flat">Friday close not found</td><td>same as above</td></tr>
+</table>
+<p>231 consecutive sessions at zero positions in this complex now includes a session where the morning's "sharpest move since the reinstatement rally" framing held and worsened into the close, plus a second NVIDIA-specific disclosure escalation (Ajay Puri, "tone at the top") the morning didn't have. Nothing here argues for reconsidering the standing zero-position call.</p>
+
+<h2>Private Credit</h2>
+<div class="delta-callout">
+<span class="label">Delta since this morning</span>
+The morning flagged today as the real test of whether OWL/APO/ARCC decouple from a complex-wide selloff — and tonight cannot answer that question. No Friday closing prices were found.
+</div>
+<p>This is a genuine gap, not a "no material change." Today was the sharpest, most complex-wide selloff this file has logged, and whether the private-credit-adjacent names fell in sympathy, held flat, or diverged is exactly the open question the morning entry posed. No new Blue Owl, Apollo, Ares Capital, or KKR company news was found tonight either; CoreWeave's $4.3B loan still has no confirmed final pricing. This is the first time in weeks this file has had a clean, unambiguous test case for the decoupling question and no data to answer it — flagged explicitly for tomorrow morning rather than carried forward as "unchanged."</p>
+
+<h2>Polymarket Calibration</h2>
+<div class="delta-callout">
+<span class="label">Delta since this morning</span>
+The AI-bubble jump did not partially reverse — it extended sharply for a second consecutive read.
+</div>
+<table>
+<tr><th>Market</th><th>This morning</th><th>Tonight</th><th>Delta</th></tr>
+<tr><td>AI bubble burst by Dec 31, 2026</td><td class="neg">21.1%</td><td class="neg">~29.4% (chart) / ~31% (Buy Yes)</td><td class="neg">+8-9pp, extended again</td></tr>
+<tr><td>AI bubble burst by June 30, 2027</td><td class="neg">42%</td><td class="neg">~46%</td><td class="neg">+4pp</td></tr>
+<tr><td>US invades Iran before 2027</td><td class="flat">4%</td><td class="flat">not re-pulled tonight</td><td class="flat">worth a fresh pull given tonight's Gulf-beat correction</td></tr>
+</table>
+<p>This is now the sharpest multi-session move either AI-bubble contract has shown in this file's run — two consecutive large up-moves, not one spike followed by reversion. Per Andres's standing calibration rule that Polymarket wins over pundit takes, sophisticated money is actively and repeatedly re-rating medium-term AI-bubble risk upward. Note this fetch's own page timestamp trails the US cash-session close slightly, so a cleaner post-close re-pull is a gap for tomorrow morning — but the direction of travel across two reads today is unambiguous.</p>
+
+<div class="punchline-box">
+<h3>Bottom Line / Portfolio Implication</h3>
+<p>Nothing the morning brief flagged as uncertain resolved toward calm today. The AI-infrastructure selloff deepened rather than steadied; NVIDIA's 10-Q delay turned into a disclosure of a second named executive under investigation and explicit "tone at the top" failure language; OpenAI's response didn't move the tape; and Polymarket's bubble-risk gauges extended a move that had already roughly doubled overnight. For the portfolio, 231 consecutive zero-position days in this complex look clearly vindicated again tonight — a demand-side shock to the sector's biggest customer, a second governance red flag at its biggest supplier, and a market that chose to sell harder into the close rather than buy the dip is exactly the combination that should keep the standing re-entry bar high. Separately, and arguably more important for the energy-hedge thesis specifically: this file corrected a real, multi-week blind spot tonight on the Iran/Gulf beat. There is a live, ongoing Strait of Hormuz attack campaign that the oil market is currently pricing as "business as usual" rather than escalation risk — that calibration gap, between a real kinetic campaign and a market treating it as background noise, is worth tracking as its own thing going forward, independent of whatever the AI trade does next week.</p>
+</div>
+
+<div class="watchlist">
+<strong>Overnight watchlist for tomorrow's morning brief:</strong>
+<ul>
+<li>Whether NVIDIA's 10-Q actually files by the Dec 9 extension deadline, and what risk factors it adds.</li>
+<li>Any S&amp;P or other rating-agency reaction to today's "tone at the top" / Ajay Puri disclosures.</li>
+<li>Confirmed Friday close for OWL, APO, ARCC, and a VIX close — both gaps tonight.</li>
+<li>Whether today's TSMC Phoenix Phase 5 groundbreaking happened and what, if anything, Trump or TSMC said.</li>
+<li>Whether Polymarket's AI-bubble contracts hold tonight's extended levels through the weekend.</li>
+<li>Any further Iranian mine claims, any UKMTO-confirmed incident, and any CENTCOM statement specifically addressing this week's claims.</li>
+<li>Eisenkot's Israeli coalition mandate deadline is Monday, Dec 6 — whether a minority government is actually sworn in.</li>
+</ul>
+</div>
+
+<div class="footer sources">
+<strong>Sources:</strong>
+<p>
+<a href="https://www.ctpost.com/business/article/how-major-us-stock-indexes-fared-friday-12-4-2026-22565183.php">AP, "How major US stock indexes fared Friday, 12/4/2026"</a> ·
+<a href="https://www.nbcnews.com/business/corporations/nvidia-10q-jensen-huang-ajay-puri-rcna612878">NBC News, "Nvidia says 'senior management failed' to report relationships, internal probe is ongoing," Dec 4, 2026</a> ·
+<a href="https://www.cnbc.com/2026/12/04/openai-revenue-target-wsj.html">CNBC, "Neoclouds, chip stocks plunge as WSJ reports OpenAI fourth-quarter revenue weakness," Dec 4, 2026</a> ·
+<a href="https://polymarket.com/event/ai-bubble-burst-by">Polymarket, "AI bubble burst by" markets</a> ·
+<a href="https://www.insurancejournal.com/news/international/2026/12/01/894064.htm">Insurance Journal/Reuters, Iran tanker mine claims, Dec 1, 2026</a> ·
+<a href="https://www.viewstorys.com/2026/12/strait-of-hormuz-tanker-mines-december.html">Strait of Hormuz tanker-mine timeline, Dec 4, 2026</a> ·
+<a href="https://news.usni.org/2026/07/13/u-s-reinstates-naval-blockade-in-strait-of-hormuz">USNI News, "U.S. Reinstates Naval Blockade in Strait of Hormuz," Jul 13, 2026</a> ·
+<a href="https://letsdatascience.com/news/trump-to-speak-at-tsmc-arizona-fifth-phase-groundbreaking-on-f142dc75">TSMC Arizona fifth-phase groundbreaking coverage</a>
+</p>
+<p style="margin-top:16px;">Generated by Andres's unattended daily news analyst. Internal state files cross-referenced and revised tonight: state/iran.md, state/markets.md, state/ai.md, state/portfolio-context.md, state/private-credit.md, state/polymarket.md.</p>
+</div>
+
+</div>
+</body>
+</html>
