@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daily News Brief — December 6, 2026 — Morning Brief</title>
+<style>
+  :root {
+    --bg: #0b0e14;
+    --surface: #121820;
+    --surface2: #1a2230;
+    --border: #243044;
+    --text: #c8d3e0;
+    --text-dim: #6b7d93;
+    --heading: #e8edf3;
+    --accent: #4fc3f7;
+    --accent2: #81c784;
+    --warn: #ffb74d;
+    --danger: #ef5350;
+    --gold: #ffd54f;
+    --purple: #b39ddb;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'SF Pro Text', -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    font-size: 15px;
+  }
+  .header {
+    background: linear-gradient(135deg, #0a1420 0%, #0a1a2e 50%, #10161f 100%);
+    border-bottom: 1px solid var(--accent);
+    padding: 50px 40px 40px;
+    text-align: center;
+  }
+  .header .day-tag {
+    display: inline-block;
+    background: rgba(79,195,247,0.15);
+    border: 1px solid rgba(79,195,247,0.4);
+    color: var(--accent);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 4px 14px;
+    border-radius: 4px;
+    margin-bottom: 16px;
+  }
+  .header h1 {
+    font-size: 34px;
+    font-weight: 700;
+    color: var(--heading);
+    letter-spacing: -0.5px;
+    margin-bottom: 6px;
+  }
+  .header .subtitle {
+    font-size: 18px;
+    color: var(--warn);
+    font-weight: 400;
+  }
+  .header .subtitle-sub {
+    font-size: 13px;
+    color: var(--text-dim);
+    margin-top: 10px;
+    max-width: 720px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .container {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 40px;
+  }
+  h2 {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--heading);
+    margin: 48px 0 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+  }
+  h2:first-child { margin-top: 0; }
+  h3 {
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--accent);
+    margin: 28px 0 12px;
+  }
+  p { margin-bottom: 14px; }
+  strong { color: var(--heading); }
+  em { color: var(--accent); font-style: italic; }
+  ul, ol { margin: 0 0 14px 22px; }
+  li { margin-bottom: 6px; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+    margin: 16px 0;
+  }
+  table th {
+    text-align: left;
+    padding: 10px 14px;
+    background: var(--surface2);
+    color: var(--text-dim);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 600;
+    border-bottom: 1px solid var(--border);
+  }
+  table td {
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  table tr:last-child td { border-bottom: none; }
+  table td:first-child {
+    font-weight: 700;
+    color: var(--heading);
+  }
+  .badge {
+    display: inline-block;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    padding: 2px 7px;
+    border-radius: 3px;
+    margin-left: 6px;
+    vertical-align: middle;
+    text-transform: uppercase;
+  }
+  .badge-red { background: var(--danger); color: #fff; }
+  .badge-green { background: var(--accent2); color: var(--bg); }
+  .badge-blue { background: var(--accent); color: var(--bg); }
+  .badge-yellow { background: var(--warn); color: var(--bg); }
+  .badge-purple { background: var(--purple); color: var(--bg); }
+  .tldr-box {
+    background: linear-gradient(135deg, rgba(79,195,247,0.1), rgba(255,183,77,0.05));
+    border: 2px solid var(--accent);
+    border-radius: 10px;
+    padding: 24px 28px;
+    margin: 24px 0 32px;
+  }
+  .tldr-box h3 {
+    color: var(--accent);
+    margin-top: 0;
+    font-size: 15px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+  .faction-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+    margin: 20px 0;
+  }
+  .faction-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 22px 26px;
+    border-left: 4px solid var(--border);
+  }
+  .faction-card.f-irgc { border-left-color: var(--danger); }
+  .faction-card.f-hawk { border-left-color: var(--warn); }
+  .faction-card.f-civ { border-left-color: var(--accent); }
+  .faction-card.f-ref { border-left-color: var(--accent2); }
+  .faction-card.f-cler { border-left-color: var(--purple); }
+  .faction-card h4 {
+    font-size: 16px;
+    color: var(--heading);
+    margin-bottom: 4px;
+  }
+  .faction-card .lead {
+    font-size: 12px;
+    color: var(--text-dim);
+    margin-bottom: 14px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .faction-card .row {
+    display: grid;
+    grid-template-columns: 110px 1fr;
+    gap: 10px;
+    font-size: 13.5px;
+    margin-bottom: 8px;
+  }
+  .faction-card .row .k {
+    color: var(--text-dim);
+    text-transform: uppercase;
+    font-size: 10px;
+    letter-spacing: 1px;
+    padding-top: 2px;
+  }
+  .scenario-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 14px;
+    margin: 20px 0;
+  }
+  .scenario-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 18px 20px;
+  }
+  .scenario-card .pct {
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--accent);
+    font-variant-numeric: tabular-nums;
+  }
+  .scenario-card h4 {
+    font-size: 14px;
+    color: var(--heading);
+    margin: 4px 0 10px;
+  }
+  .scenario-card p {
+    font-size: 13px;
+    color: var(--text);
+    margin: 0;
+  }
+  .scenario-card.red .pct { color: var(--danger); }
+  .scenario-card.yellow .pct { color: var(--warn); }
+  .scenario-card.green .pct { color: var(--accent2); }
+  .scenario-card.purple .pct { color: var(--purple); }
+  .quote-box {
+    background: var(--surface);
+    border-left: 3px solid var(--accent);
+    padding: 16px 22px;
+    margin: 16px 0;
+    font-style: italic;
+    color: var(--text);
+    border-radius: 0 6px 6px 0;
+  }
+  .quote-box .src {
+    display: block;
+    margin-top: 8px;
+    font-style: normal;
+    font-size: 12px;
+    color: var(--text-dim);
+  }
+  .honest-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--purple);
+    border-radius: 8px;
+    padding: 22px 26px;
+    margin: 24px 0;
+  }
+  .honest-box h3 {
+    color: var(--purple);
+    margin-top: 0;
+    margin-bottom: 14px;
+  }
+  .honest-box ol { margin-left: 20px; }
+  .honest-box ol li { margin-bottom: 12px; }
+  .timeline {
+    border-left: 2px solid var(--border);
+    margin: 16px 0 24px 10px;
+    padding-left: 22px;
+  }
+  .timeline .item {
+    position: relative;
+    margin-bottom: 18px;
+  }
+  .timeline .item::before {
+    content: '';
+    position: absolute;
+    left: -30px;
+    top: 6px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--accent);
+    border: 2px solid var(--bg);
+  }
+  .timeline .item.red::before { background: var(--danger); }
+  .timeline .item.green::before { background: var(--accent2); }
+  .timeline .item.yellow::before { background: var(--warn); }
+  .timeline .date {
+    font-size: 11px;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 700;
+  }
+  .timeline .text {
+    font-size: 14px;
+    color: var(--text);
+    margin-top: 4px;
+  }
+  .punchline-box {
+    background: linear-gradient(135deg, rgba(79,195,247,0.08), rgba(179,157,219,0.05));
+    border: 2px solid rgba(79,195,247,0.3);
+    border-radius: 10px;
+    padding: 28px;
+    margin: 32px 0;
+    text-align: center;
+  }
+  .punchline-box h3 {
+    color: var(--accent);
+    font-size: 18px;
+    margin-top: 0;
+    margin-bottom: 14px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+  .punchline-box p {
+    font-size: 15.5px;
+    line-height: 1.8;
+    max-width: 760px;
+    margin: 0 auto 10px;
+    color: var(--text);
+  }
+  .watchlist {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 18px 24px;
+    margin: 20px 0;
+  }
+  .watchlist ul { margin-left: 20px; }
+  .watchlist ul li { margin-bottom: 8px; font-size: 14px; }
+  .sources { font-size: 12.5px; color: var(--text-dim); }
+  .sources a { color: var(--accent); text-decoration: none; }
+  .sources a:hover { text-decoration: underline; }
+  .footer {
+    border-top: 1px solid var(--border);
+    margin-top: 50px;
+    padding-top: 20px;
+    color: var(--text-dim);
+    font-size: 12px;
+    text-align: center;
+  }
+  .delta-callout {
+    background: var(--surface2);
+    border-left: 3px solid var(--accent);
+    border-radius: 0 8px 8px 0;
+    padding: 14px 20px;
+    margin: 16px 0 20px;
+    font-size: 13.5px;
+    color: var(--text);
+  }
+  .delta-callout .label {
+    display: block;
+    font-size: 10.5px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .pos { color: var(--accent2); font-weight: 700; }
+  .neg { color: var(--danger); font-weight: 700; }
+  .flat { color: var(--text-dim); font-weight: 700; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="day-tag">Weekend Run — Iran Priority — Eisenkot's Deadline Is Today</div>
+  <h1>Daily News Brief — December 6, 2026</h1>
+  <div class="subtitle">Morning Brief · Day 282, Sunday</div>
+  <div class="subtitle-sub">Run: ~07:30 PT · 233rd zero-position day · Eisenkot's Israeli coalition mandate expires today · No US cash session · Next AI-ecosystem analyst report expected Monday, Dec 7</div>
+</div>
+
+<div class="container">
+
+<div class="tldr-box">
+<h3>TL;DR — What changed and why it matters</h3>
+<ul>
+<li><strong>Today is Eisenkot's actual mandate deadline.</strong> Multiple Israeli outlets report he's ready to tell President Herzog he's formed a government even without UTJ's formal backing — but an overnight UTJ-Yashar conscription framework, still awaiting rabbinic approval, means an announcement today is not the same thing as a government that has won a Knesset floor vote.</li>
+<li><strong>A real, previously-unlogged second catalyst for Friday's selloff surfaced this morning: a sharply weak November jobs report.</strong> Payrolls fell 6,000 against a consensus gain of ~90,000, spiking the VIX intraday to 20.61 — a worse setup for a quick Monday reversal than a single-catalyst (OpenAI/NVIDIA) selloff would have been.</li>
+<li><strong>The Lutnick hearing date confusion this file has carried for days is resolved: December 17, confirmed.</strong> But the Senate Banking Committee is now also signaling openness to subpoenaing NVIDIA's entire board — an escalation beyond the Lutnick-specific threat.</li>
+<li><strong>CoreWeave's $4.3B Meta-backed GPU loan tightened pricing after orders topped $10B</strong> — a real, if modest, positive signal for neocloud financing demand.</li>
+<li><strong>Two standing data gaps — a Friday VIX close, and Friday OWL/APO/ARCC prints — are now three-run-running.</strong> This file is treating them as a tooling limitation going forward, not a nightly coincidence.</li>
+</ul>
+</div>
+
+<h2>Iran / Middle East Geopolitics — priority beat this weekend</h2>
+<div class="delta-callout">
+<span class="label">Delta since yesterday morning</span>
+Today is the actual deadline. Eisenkot is expected to announce a government even without UTJ — but an overnight draft conscription framework means that's a procedural step, not confirmation of a durable majority.
+</div>
+<p><strong>Multiple Israeli outlets (Times of Israel, YNet, JPost, Al Jazeera) report Eisenkot is expected to tell President Herzog today that he has succeeded in forming a government, with or without United Torah Judaism.</strong> Separately, and newly reported overnight: UTJ's coalition negotiating team is reviewing a military-conscription framework reportedly agreed with Eisenkot's Yashar party in overnight talks, before presenting it to the party's rabbis for approval. The framework is reported to end Haredi enlistment quotas and let yeshiva students keep studying without sanction, in exchange for tightened oversight of genuine yeshiva attendance — whether that oversight specifically includes biometric identification in yeshivas is disputed across sources and not reconciled here. It remains unclear whether UTJ's rabbis approve the framework, and separately whether legislation based on it would survive Israel's High Court.</p>
+<p>Eisenkot has reportedly told UTJ directly that he will dissolve the government and call a new election if Haredi enlistment doesn't actually rise after any deal is signed — a notable, self-imposed trigger. On the raw math: Eisenkot's own bloc holds 48 seats, Netanyahu's holds 53, and Arab-led parties hold 19 — meaning even an announced government likely needs outside support from the Arab-led bloc, Liberman's votes, or both to actually survive a Knesset confidence vote, which must be held within a 7-day window after today's announcement.</p>
+<p><strong>This is the "which faction is speaking, and do they have the authority to say it" test in its purest form this week.</strong> An Eisenkot announcement today clears a procedural hurdle; it is not confirmation of a durable, majority-backed government. No new UKMTO-confirmed Gulf incident and no new Iranian mine claim was found dated today — the December 2 strike on the LNG tanker <em>Glasgow</em> remains the most recent independently verified incident, and December 1/3/4 remain the most recent Iranian claims, all already logged. Still no CENTCOM statement specifically addressing this week's IRGC claims.</p>
+<p>This run could not perform a genuinely live Polymarket re-pull — no working direct-fetch tool was available this session, a different and more basic capability gap than the standing client-side-rendering issue on the Hormuz contract specifically. Yesterday's genuinely live read (will-the-US-invade-Iran-before-2027 at 4-5%) is carried forward as one day stale, not as today's number.</p>
+
+<h2>Markets / Macro</h2>
+<div class="delta-callout">
+<span class="label">Delta since yesterday morning</span>
+A weak November jobs report is a real, independent second leg to Friday's selloff this file had not logged. Two data gaps are now three-run-running.
+</div>
+<table>
+<tr><th>Ticker / Index</th><th>Reading</th><th>Note</th></tr>
+<tr><td>November payrolls</td><td class="neg">-6,000 (vs. ~+90,000 consensus)</td><td>Sept/Oct revised down a combined 78,000; unemployment ticked down to 4.0% on falling participation</td></tr>
+<tr><td>VIX (intraday, Fri)</td><td class="neg">20.61 (+11.65%)</td><td>spiked ~12:37pm ET on the jobs miss; official close still unconfirmed — 3rd consecutive miss</td></tr>
+<tr><td>OWL / APO / ARCC (Fri close)</td><td class="flat">unconfirmed — 3rd run</td><td>standing tooling limitation on these specific tickers, not a reporting gap</td></tr>
+<tr><td>CoreWeave $4.3B loan</td><td class="pos">spread tightened to SOFR+300bp</td><td>from 325bp, after orders reportedly topped $10B (up from $8B+); still syndicating, not confirmed closed</td></tr>
+<tr><td>Lutnick Senate Banking hearing</td><td class="flat">confirmed Dec 17</td><td>date inconsistency resolved; Committee may also subpoena NVIDIA's full board</td></tr>
+<tr><td>NVIDIA S&amp;P 'AA' rating</td><td class="flat">no action</td><td>Nov 25 CreditWatch-negative 90-day review remains open</td></tr>
+</table>
+<p><strong>U.S. payrolls fell by 6,000 in November, against a consensus of roughly 86-90,000 jobs added</strong> — a large miss, with September and October revised down a combined 78,000 jobs. Unemployment nonetheless ticked down to 4.0%, read by multiple outlets as a function of workers leaving the labor force rather than a healthy signal. The VIX spiked intraday to 20.61 (+11.65% versus Thursday's 18.46 close) around 12:37pm ET Friday — opening at 21.49 and ranging 18.98-21.60 — directly on the jobs miss compounding the morning's existing OpenAI/NVIDIA-driven selling. A genuine, official Friday VIX close still could not be confirmed this morning, now a third consecutive miss on this specific figure, as is the parallel gap on Friday closes for OWL, APO, and ARCC — this file is treating both as a standing tooling limitation for less-widely-quoted figures going forward, not a nightly coincidence to re-flag tomorrow.</p>
+<p>On financing: CoreWeave's $4.3B Meta-backed GPU loan tightened its spread a quarter point, to SOFR+300bp (from 325bp originally marketed), after orders reportedly topped $10B — up from the $8B+ figure logged December 3. The deal is still described as syndicating, not a confirmed close or CoreWeave filing, but order growth plus tightening pricing is a real, modest positive signal on neocloud-debt demand. Separately, the Lutnick Senate Banking hearing date confusion this file has carried for several days is resolved: after backing out of an initially-set December 10 slot, Lutnick confirmed via his own X post that he will appear on <strong>December 17</strong>. The Committee had already voted December 3 to authorize a subpoena if he doesn't show; Chairman Scott and ranking member Warren separately signaled openness to subpoenaing NVIDIA's entire board of directors — an escalation beyond the Lutnick-specific threat already on file.</p>
+<p><strong>The weak jobs print is the more important addition here than anything AI-specific</strong> — it means Friday's selloff had two independent legs (a demand-side AI disconfirmation and a labor-market growth scare), a worse setup for a quick Monday reversal than a single-catalyst selloff would be, and it reframes the VIX's move as partly macro, not purely AI-sentiment driven.</p>
+
+<h2>AI Ecosystem</h2>
+<div class="delta-callout">
+<span class="label">Delta since yesterday morning</span>
+The Lutnick hearing date is resolved, but the Senate Banking Committee is now signaling it may subpoena NVIDIA's entire board. No newer upstream analyst report — second weekend day in a row without one.
+</div>
+<p><strong>AI analyst source reviewed: research/2026/2026-12-04-update.md (report date 2026-12-04)</strong> — unchanged from yesterday; no newer report exists. The upstream analyst runs weekdays only, and today is the second consecutive weekend day with none scheduled. The next report is expected Monday, December 7, which will need to cover two days of ground.</p>
+<p><strong>Two governance-risk threads sharpened this morning.</strong> First, the Lutnick hearing date inconsistency this file and the Markets section above have both carried as unreconciled for several days is resolved — Lutnick confirmed via X he will testify December 17, not December 10. The Committee had already voted December 3 to authorize a subpoena if he doesn't appear; separately, and newly reported, Scott and Warren both signaled openness to subpoenaing <strong>NVIDIA's entire board of directors</strong> — a real escalation beyond the Lutnick-only threat already logged, and a governance-risk vector distinct from the Huang-smuggling-admission thread from earlier this week.</p>
+<p>Second, on financing: CoreWeave's $4.3B Meta-backed GPU loan tightened its spread a quarter point to SOFR+300bp (from 325bp) after orders reportedly topped $10B, up from the $8B+ figure in the December 3 upstream report — issue price roughly 98.75 cents, the midpoint of the original range. Still syndicating, not a confirmed close or filing, but a real incremental positive on financing demand for the neocloud complex.</p>
+<p>No new S&amp;P rating action on NVIDIA has followed; the November 25 CreditWatch-negative 90-day review remains open and un-escalated. NVIDIA's 10-Q extension deadline is December 9 — three days out, not yet overdue. Polymarket's AI-bubble contracts could not be re-pulled live this run (no working direct-fetch tool available this session) — carrying forward yesterday morning's last confirmed reads (Dec-31-2026 bucket ~29-30%, June-30-2027 bucket ~49-52%) as one day stale, not as a fresh read. Full table in the Polymarket section below.</p>
+<p><strong>Nothing here reverses this week's standing thesis that markets have decoupled Huang's personal/legal exposure from NVIDIA's chip-business fundamentals</strong>, but the board-subpoena threat is a sharper, broader governance-risk vector than the Lutnick-hearing question alone, and belongs in the same bucket that's already pushing P056 (S&amp;P downgrade risk, held at 60%) higher.</p>
+
+<h2>Portfolio Tickers</h2>
+<div class="delta-callout">
+<span class="label">Delta since yesterday morning</span>
+233rd consecutive zero-position day. The AMZN/XLE/OWL/APO/ARCC Friday-close gap is now a third consecutive miss. A weak jobs report is a genuinely new catalyst context for the whole complex.
+</div>
+<table>
+<tr><th>Ticker</th><th>Status</th><th>Note</th></tr>
+<tr><td>NVDA</td><td class="neg">-7.81% to $138.81 (Fri close, confirmed)</td><td>board-subpoena threat and weak jobs report both add context, no new company-specific move found</td></tr>
+<tr><td>CRWV / NBIS</td><td class="pos">loan financing improving</td><td>CoreWeave's $4.3B loan tightened to SOFR+300bp on &gt;$10B of orders</td></tr>
+<tr><td>MU</td><td class="flat">earnings call confirmed Dec 17, 2:30pm ET</td><td>add to forward calendar</td></tr>
+<tr><td>AMZN</td><td class="flat">Friday close unconfirmed — 3rd run</td><td>no company news found</td></tr>
+<tr><td>XLE</td><td class="flat">Friday close unconfirmed — 3rd run</td><td>no company news found</td></tr>
+<tr><td>OWL</td><td class="flat">Friday close unconfirmed — 3rd run</td><td>decoupling test still unanswered</td></tr>
+<tr><td>APO</td><td class="flat">Friday close unconfirmed — 3rd run</td><td>same as above</td></tr>
+<tr><td>ARCC</td><td class="flat">Friday close unconfirmed — 3rd run</td><td>same as above</td></tr>
+</table>
+<p>233 consecutive sessions at zero positions now spans three consecutive failed attempts to answer this file's single most-wanted question this week — whether OWL/APO/ARCC decoupled from or got pulled into Friday's AI-stack selloff — for a structural/tooling reason, not a reporting gap. Nothing here argues for reconsidering the standing zero-position call.</p>
+
+<h2>Private Credit</h2>
+<div class="delta-callout">
+<span class="label">Delta since yesterday morning</span>
+The OWL/APO/ARCC gap is now a third consecutive miss — treat as a standing tooling limitation. CoreWeave's loan moved from "orders due" to active price tightening.
+</div>
+<p>A dedicated search this morning again could not find confirmed Friday closing prices for OWL, APO, or ARCC, extending Friday night's and Saturday morning's same failure to a third run — this file should stop promising "the next session will resolve this" for these specific tickers. <strong>CoreWeave's $4.3B Meta-backed GPU loan has moved from "orders due" to active price tightening:</strong> the spread was cut a quarter point to SOFR+300bp after orders reportedly topped $10B, with an issue price near 98.75 cents — still syndicating, not a confirmed close or filing, but a real, positive signal for neocloud-debt demand adjacent to this beat. On Blue Owl specifically: no new December-dated redemption print or NAV mark was found; the most substantive available context is Blue Owl's own forward-looking comment that it expects a more favorable 2027 fundraising environment for private credit among wealthy individual investors, following a year of redemption pressure on its non-traded BDC vehicles — Blue Owl's own forecast, not a confirmed inflow number. No new Apollo, Ares Capital, or KKR company news found.</p>
+
+<h2>Polymarket Calibration</h2>
+<div class="delta-callout">
+<span class="label">Delta since yesterday morning</span>
+This run could not perform a live direct fetch of Polymarket's pages — a capability gap, not a market-stasis finding. All figures below are one day stale.
+</div>
+<table>
+<tr><th>Market</th><th>Yesterday's live read</th><th>This morning</th><th>Delta</th></tr>
+<tr><td>AI bubble burst by Dec 31, 2026</td><td class="flat">~29-30% (Buy Yes 30.0¢)</td><td class="flat">carried forward, one day stale</td><td class="flat">no live re-pull available this run</td></tr>
+<tr><td>AI bubble burst by June 30, 2027</td><td class="neg">~49-52% (Buy Yes 52¢)</td><td class="flat">carried forward, one day stale</td><td class="flat">no live re-pull available this run</td></tr>
+<tr><td>US invades Iran before 2027</td><td class="flat">4% (header) / 5% (FAQ) / ~4.8% (implied)</td><td class="flat">carried forward, one day stale</td><td class="flat">no live re-pull available this run</td></tr>
+<tr><td>Hormuz traffic returns to normal by Dec 31</td><td class="flat">page gap, no data</td><td class="flat">not tested this run</td><td class="flat">could not even attempt the standing rendering-gap check</td></tr>
+</table>
+<p>No working page-fetch tool was available to this session, so none of the three actively tracked contracts could be re-pulled with a live, dated reading this morning — a different, more basic capability gap than the Hormuz contract's standing client-side-rendering problem. Generic web search for current Polymarket odds returned only stale, undated, or clearly-superseded snapshots from earlier in the year and is not a reliable substitute. This is an honest capability gap for today's run specifically, not evidence that any of the three tracked numbers moved or held — the next run with working page-fetch access should re-pull all three live before drawing any conclusion about whether Friday's selloff and the weak jobs report moved the AI-bubble contracts further.</p>
+
+<div class="punchline-box">
+<h3>Bottom Line / Portfolio Implication</h3>
+<p>Today is the day Israel's coalition-formation clock actually runs out, and the expected outcome — Eisenkot announcing a government even without UTJ's full backing — is progress on the procedural question, not resolution of the real one: whether that government can actually win a Knesset floor vote inside its 7-day window. On markets, this file was telling an incomplete story about Friday's selloff until this morning: a weak jobs report, not just the OpenAI/NVIDIA news, was doing real work, which argues for more caution about a clean Monday bounce than a single-catalyst read would. For the portfolio, 233 consecutive zero-position days remain fully consistent with everything on file. The Lutnick-hearing resolution and the new board-subpoena threat are incremental, not thesis-changing — NVIDIA's chip-business fundamentals and Huang's personal/legal exposure remain two separate questions the market is pricing separately, and CoreWeave's tightening loan spread is a small positive counterweight on the financing side. The still-unanswered question — whether OWL/APO/ARCC decoupled from Friday's selloff — deserves to stay flagged as unknown, not quietly assumed away, now for a third consecutive run.</p>
+</div>
+
+<div class="watchlist">
+<strong>Overnight watchlist for tomorrow / Monday:</strong>
+<ul>
+<li>Whether UTJ's rabbis approve the draft conscription framework, and whether Eisenkot's government actually wins a Knesset confidence vote within the 7-day window.</li>
+<li>A confirmed Friday VIX close and confirmed Friday OWL/APO/ARCC prints — now a three-run-running gap needing a different approach, not another identical search.</li>
+<li>Whether Monday's cash session gives the first real read on both the weak jobs report and the AI-stack selloff/TSMC-event threads simultaneously.</li>
+<li>Any S&amp;P action as the 90-day NVIDIA CreditWatch review progresses.</li>
+<li>The December 9 NVIDIA 10-Q extension deadline.</li>
+<li>Whether Monday's AI-ecosystem analyst report (first since Dec 4, covering two missed weekend days) changes the picture materially.</li>
+<li>A genuinely live Polymarket re-pull once direct page-fetch access is available again.</li>
+</ul>
+</div>
+
+<div class="footer sources">
+<strong>Sources:</strong>
+<p>
+<a href="https://www.aljazeera.com/economy/2026/12/4/us-job-market-shrinks-as-economy-loses-6000-jobs">Al Jazeera, US job market shrinks as economy loses 6,000 jobs, Dec 4, 2026</a> ·
+<a href="https://www.ad-hoc-news.de/boerse/news/marktberichte/vix-rises-11-65-to-20-61-as-payrolls-shock-markets/70641952">Ad Hoc News, VIX rises 11.65% to 20.61 as payrolls shock markets, Dec 4, 2026</a> ·
+<a href="https://aiweekly.co/alerts/coreweave-trims-rate-on-43b-ai-chip-backed-term-loan-after-orders-top-10b">AI Weekly, CoreWeave trims rate on $4.3B loan after orders top $10B</a> ·
+<a href="https://axios.com/2026/12/03/lutnick-subpoena-nvidia-jensen-huang">Axios, Senate panel authorizes Lutnick subpoena if he skips hearing, Dec 3, 2026</a> ·
+<a href="https://foxnews.com/politics/lutnick-testify-nvidia-scandal-senate-gop-subpoena-threat">Fox News, Lutnick to testify Dec 17 amid subpoena threat</a> ·
+<a href="https://letsdatascience.com/news/sp-places-nvidias-aa-rating-on-creditwatch-negative-over-gov-7bc0b86d">S&amp;P places Nvidia's AA rating on CreditWatch negative, Nov 25, 2026</a> ·
+<a href="https://www.timesofisrael.com/liveblog-december-06-2026/">Times of Israel, live blog, Dec 6, 2026</a> ·
+<a href="https://www.aljazeera.com/news/2026/12/5/december-6-deadline-looms-for-israels-government-where-do-things-stand">Al Jazeera, December 6 deadline looms for Israel's government</a> ·
+<a href="https://www.jpost.com/israel-news/politics-and-diplomacy/article-917198">Jerusalem Post, Eisenkot expected to announce coalition on Sunday</a> ·
+<a href="https://alpha-maven.com/news/private-credit/blue-owl-sees-better-private-credit-fundraising-in-2027-wisevoter">AlphaMaven, Blue Owl sees better private credit fundraising in 2027</a> ·
+<a href="https://polymarket.com/event/ai-bubble-burst-by">Polymarket, "AI bubble burst by" markets</a> ·
+<a href="https://polymarket.com/event/will-the-us-invade-iran-before-2027">Polymarket, "Will the US invade Iran before 2027"</a>
+</p>
+<p style="margin-top:16px;">Generated by Andres's unattended daily news analyst. Internal state files cross-referenced and revised this morning: state/iran.md, state/markets.md, state/ai.md, state/portfolio-context.md, state/private-credit.md, state/polymarket.md.</p>
+</div>
+
+</div>
+</body>
+</html>
