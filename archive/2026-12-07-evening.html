@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daily News Brief — December 7, 2026 — Evening Wrap</title>
+<style>
+  :root {
+    --bg: #0b0e14;
+    --surface: #121820;
+    --surface2: #1a2230;
+    --border: #243044;
+    --text: #c8d3e0;
+    --text-dim: #6b7d93;
+    --heading: #e8edf3;
+    --accent: #4fc3f7;
+    --accent2: #81c784;
+    --warn: #ffb74d;
+    --danger: #ef5350;
+    --gold: #ffd54f;
+    --purple: #b39ddb;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'SF Pro Text', -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    font-size: 15px;
+  }
+  .header {
+    background: linear-gradient(135deg, #0a1420 0%, #0a1a2e 50%, #10161f 100%);
+    border-bottom: 1px solid var(--accent);
+    padding: 50px 40px 40px;
+    text-align: center;
+  }
+  .header .day-tag {
+    display: inline-block;
+    background: rgba(79,195,247,0.15);
+    border: 1px solid rgba(79,195,247,0.4);
+    color: var(--accent);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 4px 14px;
+    border-radius: 4px;
+    margin-bottom: 16px;
+  }
+  .header h1 {
+    font-size: 34px;
+    font-weight: 700;
+    color: var(--heading);
+    letter-spacing: -0.5px;
+    margin-bottom: 6px;
+  }
+  .header .subtitle {
+    font-size: 18px;
+    color: var(--warn);
+    font-weight: 400;
+  }
+  .header .subtitle-sub {
+    font-size: 13px;
+    color: var(--text-dim);
+    margin-top: 10px;
+    max-width: 720px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .container {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 40px;
+  }
+  h2 {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--heading);
+    margin: 48px 0 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+  }
+  h2:first-child { margin-top: 0; }
+  h3 {
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--accent);
+    margin: 28px 0 12px;
+  }
+  p { margin-bottom: 14px; }
+  strong { color: var(--heading); }
+  em { color: var(--accent); font-style: italic; }
+  ul, ol { margin: 0 0 14px 22px; }
+  li { margin-bottom: 6px; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+    margin: 16px 0;
+  }
+  table th {
+    text-align: left;
+    padding: 10px 14px;
+    background: var(--surface2);
+    color: var(--text-dim);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 600;
+    border-bottom: 1px solid var(--border);
+  }
+  table td {
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  table tr:last-child td { border-bottom: none; }
+  table td:first-child {
+    font-weight: 700;
+    color: var(--heading);
+  }
+  .badge {
+    display: inline-block;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    padding: 2px 7px;
+    border-radius: 3px;
+    margin-left: 6px;
+    vertical-align: middle;
+    text-transform: uppercase;
+  }
+  .badge-red { background: var(--danger); color: #fff; }
+  .badge-green { background: var(--accent2); color: var(--bg); }
+  .badge-blue { background: var(--accent); color: var(--bg); }
+  .badge-yellow { background: var(--warn); color: var(--bg); }
+  .badge-purple { background: var(--purple); color: var(--bg); }
+  .tldr-box {
+    background: linear-gradient(135deg, rgba(79,195,247,0.1), rgba(255,183,77,0.05));
+    border: 2px solid var(--accent);
+    border-radius: 10px;
+    padding: 24px 28px;
+    margin: 24px 0 32px;
+  }
+  .tldr-box h3 {
+    color: var(--accent);
+    margin-top: 0;
+    font-size: 15px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+  .faction-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+    margin: 20px 0;
+  }
+  .faction-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 22px 26px;
+    border-left: 4px solid var(--border);
+  }
+  .faction-card.f-irgc { border-left-color: var(--danger); }
+  .faction-card.f-hawk { border-left-color: var(--warn); }
+  .faction-card.f-civ { border-left-color: var(--accent); }
+  .faction-card.f-ref { border-left-color: var(--accent2); }
+  .faction-card.f-cler { border-left-color: var(--purple); }
+  .faction-card h4 {
+    font-size: 16px;
+    color: var(--heading);
+    margin-bottom: 4px;
+  }
+  .faction-card .lead {
+    font-size: 12px;
+    color: var(--text-dim);
+    margin-bottom: 14px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .faction-card .row {
+    display: grid;
+    grid-template-columns: 110px 1fr;
+    gap: 10px;
+    font-size: 13.5px;
+    margin-bottom: 8px;
+  }
+  .faction-card .row .k {
+    color: var(--text-dim);
+    text-transform: uppercase;
+    font-size: 10px;
+    letter-spacing: 1px;
+    padding-top: 2px;
+  }
+  .scenario-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 14px;
+    margin: 20px 0;
+  }
+  .scenario-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 18px 20px;
+  }
+  .scenario-card .pct {
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--accent);
+    font-variant-numeric: tabular-nums;
+  }
+  .scenario-card h4 {
+    font-size: 14px;
+    color: var(--heading);
+    margin: 4px 0 10px;
+  }
+  .scenario-card p {
+    font-size: 13px;
+    color: var(--text);
+    margin: 0;
+  }
+  .scenario-card.red .pct { color: var(--danger); }
+  .scenario-card.yellow .pct { color: var(--warn); }
+  .scenario-card.green .pct { color: var(--accent2); }
+  .scenario-card.purple .pct { color: var(--purple); }
+  .quote-box {
+    background: var(--surface);
+    border-left: 3px solid var(--accent);
+    padding: 16px 22px;
+    margin: 16px 0;
+    font-style: italic;
+    color: var(--text);
+    border-radius: 0 6px 6px 0;
+  }
+  .quote-box .src {
+    display: block;
+    margin-top: 8px;
+    font-style: normal;
+    font-size: 12px;
+    color: var(--text-dim);
+  }
+  .honest-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--purple);
+    border-radius: 8px;
+    padding: 22px 26px;
+    margin: 24px 0;
+  }
+  .honest-box h3 {
+    color: var(--purple);
+    margin-top: 0;
+    margin-bottom: 14px;
+  }
+  .honest-box ol { margin-left: 20px; }
+  .honest-box ol li { margin-bottom: 12px; }
+  .timeline {
+    border-left: 2px solid var(--border);
+    margin: 16px 0 24px 10px;
+    padding-left: 22px;
+  }
+  .timeline .item {
+    position: relative;
+    margin-bottom: 18px;
+  }
+  .timeline .item::before {
+    content: '';
+    position: absolute;
+    left: -30px;
+    top: 6px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--accent);
+    border: 2px solid var(--bg);
+  }
+  .timeline .item.red::before { background: var(--danger); }
+  .timeline .item.green::before { background: var(--accent2); }
+  .timeline .item.yellow::before { background: var(--warn); }
+  .timeline .date {
+    font-size: 11px;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 700;
+  }
+  .timeline .text {
+    font-size: 14px;
+    color: var(--text);
+    margin-top: 4px;
+  }
+  .punchline-box {
+    background: linear-gradient(135deg, rgba(79,195,247,0.08), rgba(179,157,219,0.05));
+    border: 2px solid rgba(79,195,247,0.3);
+    border-radius: 10px;
+    padding: 28px;
+    margin: 32px 0;
+    text-align: center;
+  }
+  .punchline-box h3 {
+    color: var(--accent);
+    font-size: 18px;
+    margin-top: 0;
+    margin-bottom: 14px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+  .punchline-box p {
+    font-size: 15.5px;
+    line-height: 1.8;
+    max-width: 760px;
+    margin: 0 auto 10px;
+    color: var(--text);
+  }
+  .watchlist {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 18px 24px;
+    margin: 20px 0;
+  }
+  .watchlist ul { margin-left: 20px; }
+  .watchlist ul li { margin-bottom: 8px; font-size: 14px; }
+  .sources { font-size: 12.5px; color: var(--text-dim); }
+  .sources a { color: var(--accent); text-decoration: none; }
+  .sources a:hover { text-decoration: underline; }
+  .footer {
+    border-top: 1px solid var(--border);
+    margin-top: 50px;
+    padding-top: 20px;
+    color: var(--text-dim);
+    font-size: 12px;
+    text-align: center;
+  }
+  .delta-callout {
+    background: var(--surface2);
+    border-left: 3px solid var(--accent);
+    border-radius: 0 8px 8px 0;
+    padding: 14px 20px;
+    margin: 16px 0 20px;
+    font-size: 13.5px;
+    color: var(--text);
+  }
+  .delta-callout .label {
+    display: block;
+    font-size: 10.5px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .pos { color: var(--accent2); font-weight: 700; }
+  .neg { color: var(--danger); font-weight: 700; }
+  .flat { color: var(--text-dim); font-weight: 700; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="day-tag">Monday Evening — Eisenkot Announces Government — NVIDIA 10-Q Due Dec 9</div>
+  <h1>Daily News Brief — December 7, 2026</h1>
+  <div class="subtitle">Evening Wrap · Day 283, Monday</div>
+  <div class="subtitle-sub">Run: ~17:30 PT · 235th zero-position day · Chip complex split at the close; private credit broadened into the selloff · Eisenkot's Dec 6 announcement now confirmed — confidence vote expected Wed/Thu · AI analyst source reviewed: research/2026-12-07-update.md (no newer report yet)</div>
+</div>
+
+<div class="container">
+
+<div class="tldr-box">
+<h3>TL;DR — What changed and why it matters</h3>
+<ul>
+<li><strong>The morning's clean "chips red, everything else green" picture blurred by the close.</strong> NVDA (-5.73%), MU (-6.69%), TSM (-4.30%), and AVGO (-2.33%) all recovered off their morning lows; NBIS (-7.53%) and CRWV (-5.36%) deepened instead. PLTR and XLE flipped from green to roughly flat/red; only META held a clean, strong gain (+4.13%).</li>
+<li><strong>Private credit broke this morning's decoupling story.</strong> OWL fell -5.37% into the close — harder than TSM or AVGO — and ARCC, flagged this morning as the one name cleanly decoupled from the AI selloff, posted its first real down session (-1.05%), ending that streak.</li>
+<li><strong>Eisenkot announced he formed a government — resolving this morning's "can't confirm" murkiness — but it's a 47-seat minority government without UTJ,</strong> and the real test, a Knesset confidence vote, is still ahead (expected Wed/Thu, hard deadline Dec 14).</li>
+<li><strong>Polymarket's AI-bubble-burst odds pulled back partway from this morning's sharp jump.</strong> The Dec-31-2026 bucket eased from 38.2% to 35.9-37%; the June-30-2027 bucket eased from 60% to 57% — a partial reversal, not an extension, consistent with tonight's mixed equity close.</li>
+<li><strong>NVIDIA's regulatory timeline is unchanged, as expected:</strong> no 10-Q filed yet (confirmed via direct EDGAR check), no S&amp;P rating action, two days ahead of the Dec 9 deadline.</li>
+</ul>
+</div>
+
+<h2>Morning → Evening: What Moved</h2>
+<div class="delta-callout">
+<span class="label">The single most important correction tonight</span>
+This file's own morning read on private credit (OWL/APO modest sympathy, ARCC decoupled) did not survive the trading day. All three fell by the close, and OWL fell harder than most of the core chip complex.
+</div>
+<table>
+<tr><th>Ticker / Index</th><th>This morning (live)</th><th>Monday close</th><th>Note</th></tr>
+<tr><td>NVDA</td><td class="neg">$129.77 (-6.51%)</td><td class="neg">$130.86 (-5.73%)</td><td>recovered off the morning low</td></tr>
+<tr><td>MU</td><td class="neg">$666.00 (-8.40%)</td><td class="neg">$678.43 (-6.69%)</td><td>recovered off the morning low</td></tr>
+<tr><td>TSM</td><td class="neg">$340.30 (-5.05%)</td><td class="neg">$343.00 (-4.30%)</td><td>recovered off the morning low</td></tr>
+<tr><td>AVGO</td><td class="neg">$307.36 (-3.10%)</td><td class="neg">$309.80 (-2.33%)</td><td>recovered off the morning low</td></tr>
+<tr><td>NBIS</td><td class="neg">$95.23 (-6.32%)</td><td class="neg">$94.00 (-7.53%)</td><td>deepened into the close</td></tr>
+<tr><td>CRWV</td><td class="neg">$45.95 (-4.15%)</td><td class="neg">$45.37 (-5.36%)</td><td>deepened into the close</td></tr>
+<tr><td>VIX</td><td class="neg">22.60 (+4.29%)</td><td class="neg">23.26 (+7.34%)</td><td>third straight rising session (18.46→21.67→22.60→23.26)</td></tr>
+<tr><td>SPX / QQQ</td><td class="flat">—</td><td class="neg">7,222.57 (-1.02%) / $644.35 (-1.54%)</td><td>well short of a broad rout</td></tr>
+<tr><td>PLTR</td><td class="pos">+0.86%</td><td class="flat">-0.09%</td><td>flipped from green to roughly flat</td></tr>
+<tr><td>XLE</td><td class="pos">+0.92%</td><td class="neg">-0.57%</td><td>flipped from green to red</td></tr>
+<tr><td>AMZN</td><td class="pos">+0.31%</td><td class="flat">+0.07%</td><td>barely held a gain</td></tr>
+<tr><td>META</td><td class="pos">+3.64%</td><td class="pos">+4.13%</td><td>the one clean outperformer, extending</td></tr>
+<tr><td>OWL</td><td class="neg">-1.65%</td><td class="neg">-5.37%</td><td>deepened sharply — harder than TSM or AVGO tonight</td></tr>
+<tr><td>APO</td><td class="neg">-1.77%</td><td class="neg">-2.13%</td><td>deepened</td></tr>
+<tr><td>ARCC</td><td class="flat">-0.16%</td><td class="neg">-1.05%</td><td>decoupling streak ended — first real down session</td></tr>
+<tr><td>WTI (front-month)</td><td class="flat">—</td><td class="neg">$81.11 (-0.59%)</td><td>oversupply-driven grind lower; no Gulf-risk premium</td></tr>
+<tr><td>Polymarket: AI bubble by Dec 31 '26</td><td class="neg">38.2%</td><td class="flat">35.9-37%</td><td>partial pullback, not an extension</td></tr>
+<tr><td>Polymarket: AI bubble by June 30 '27</td><td class="neg">60%</td><td class="flat">57%</td><td>partial pullback, not an extension</td></tr>
+</table>
+<p>The morning's framing — chip complex down hard, megacaps/energy/retail up, a clean "concentrated not systemic" story — only partly held through the close. Within the chip complex itself, NVDA/MU/TSM/AVGO recovered off their morning lows while NBIS/CRWV deepened further: a split, not a uniform move. Outside the complex, the morning's "everything else green" names lost their cushion — PLTR and XLE flipped negative, AMZN barely held a gain — while META was the one name that held and extended a clean, strong outperformance. Oil's front-month WTI contract settled $81.11 (-0.59%), continuing its oversupply-driven decline with still no sign of a Gulf-risk premium; USO, the ETF proxy, showed a larger -2.46% move, a discrepancy not fully reconciled here. A direct EDGAR check tonight confirms NVIDIA has not yet filed its 10-Q (most recent on file: Aug 26, 2026) — expected, two days ahead of the Dec 9 deadline — and no S&amp;P rating action was found on the open CreditWatch-negative review.</p>
+
+<h2>Iran / Middle East Geopolitics</h2>
+<div class="delta-callout">
+<span class="label">Delta since this morning</span>
+Resolved: Eisenkot did announce a government, three hours before his Dec 6 deadline expired. It's a 47-seat minority government without UTJ. The real test — a Knesset confidence vote — is still ahead.
+</div>
+<p><strong>This morning's file could not confirm what happened on Eisenkot's actual Dec 6 deadline. Tonight's search resolves that directly:</strong> Eisenkot told President Herzog on Sunday evening, December 6 — about three hours before his mandate expired — that he has formed a government. This is a <strong>minority government</strong>: Eisenkot's own bloc of 47 seats (Yashar's 21 plus six B'Yachad defectors merging in, plus allied parties), with potential outside backing — not formal membership — from Ra'am and the Joint List (19 seats combined).</p>
+<p><strong>UTJ is neither part of it nor backing it.</strong> UTJ chairman Yaakov Asher said all UTJ lawmakers would vote against a minority government if a confidence vote happens before a coalition agreement is signed, and the UTJ-Yashar conscription framework this file has tracked for days still has not cleared UTJ's rabbinic leadership — Degel HaTorah's rabbis are reportedly split, with Rabbi Dov Lando supporting and Rabbi Moshe Hillel Hirsch opposing. Rabbi Yechiel Nadel, whose reported walkout from the draft-framework talks this file flagged this morning, is simply not mentioned in tonight's coverage; his status is unaddressed, not resolved either way.</p>
+<p>Procedurally: Knesset Speaker Matan Kahana must notify the plenum, then the Knesset has seven days to hold a confidence vote requiring only a simple majority of those voting. Coalition agreements must be submitted at least 24 hours before any swearing-in. Multiple outlets frame Eisenkot as likely to win narrowly if his own 47 hold together, but warn that defections — not just abstentions — from within his own bloc could cost him the vote. Expect the vote itself no earlier than Wednesday or Thursday, with a hard deadline of December 14.</p>
+<p><strong>This is a genuine resolution, not a deeper muddle.</strong> The file now knows what actually happened on the Dec 6 deadline — an announcement, not a swearing-in — and the open question has shifted from "did he announce" to "does a 47-seat minority bloc hold together through a floor vote this week without UTJ." No new UKMTO-confirmed Gulf incident, Iranian mine claim, or CENTCOM statement was found tonight; the December 2 strike on the LNG tanker <em>Glasgow</em> remains the most recent verified incident.</p>
+
+<h2>Markets / Macro</h2>
+<div class="delta-callout">
+<span class="label">Delta since this morning</span>
+The chip complex itself split at the close — some names recovering, others deepening — and the morning's safe-haven names (PLTR, XLE, even AMZN) lost their cushion.
+</div>
+<p>See the Morning → Evening table above for full ticker-level detail. The headline read: tonight's close argues against a clean "AI-infrastructure-only" story. NVDA, MU, TSM, and AVGO all recovered off their morning lows; NBIS and CRWV deepened instead. VIX closed 23.26, a third consecutive session of rising volatility. SPX (-1.02%) and QQQ (-1.54%) both stayed well short of a broad-market rout, so the session remained concentrated at the index level — but the "everything else green" half of the morning's framing did not fully hold, with PLTR and XLE flipping negative and only META holding a clean, strong gain.</p>
+
+<h2>AI Ecosystem</h2>
+<div class="delta-callout">
+<span class="label">Delta since this morning</span>
+No material change. No newer upstream analyst report exists yet (expected tomorrow); NVIDIA has not filed its 10-Q; no S&amp;P action.
+</div>
+<p><strong>AI analyst source reviewed: research/2026/2026-12-07-update.md (report date 2026-12-07, premarket)</strong> — still the most recent upstream report as of tonight. A directory check of research/2026/ tonight confirms no newer dated report exists; this is expected, not a gap, since the upstream analyst runs weekdays at 06:00 local and tomorrow (Tuesday, Dec 8) is the next scheduled run.</p>
+<p>A direct EDGAR check tonight confirms NVIDIA has not yet filed its 10-Q (most recent 10-Q on file remains dated August 26, 2026) — unsurprising, two days ahead of the December 9 deadline. No S&amp;P rating action on the open CreditWatch-negative review was found tonight; the November 25 90-day review window remains open. No confirmation of CoreWeave's $4.3B loan closing, or of its reported ~$3B stock-and-warrant offering, was found either — both remain unverified against a primary filing, unchanged from this morning.</p>
+
+<h2>Portfolio Tickers</h2>
+<div class="delta-callout">
+<span class="label">Delta since this morning</span>
+235th consecutive zero-position day. The chip complex split at the close; AMZN and XLE lost their positive divergence; private credit broadened into the selloff (see below).
+</div>
+<p>Full ticker detail is in the Morning → Evening table above. 235 consecutive sessions at zero positions now includes a genuine correction to this file's own morning read on private credit, not just a market move — see the Private Credit section below. Nothing here argues for reconsidering the standing zero-position call; if anything, tonight's broadening of the selloff beyond the core chip names is a reason the stance holds, not a reason to revisit it.</p>
+
+<h2>Private Credit</h2>
+<div class="delta-callout">
+<span class="label">Delta since this morning</span>
+ARCC's two-session decoupling ended today, and OWL fell harder than the sympathy-decline pattern this file logged this morning would have predicted.
+</div>
+<p>Confirmed Monday closes: <strong>OWL $9.16 (-5.37% vs. Friday's $9.68)</strong> — deepened sharply from the morning's -1.65%, now a harder percentage decline than TSM (-4.30%) or AVGO (-2.33%) in the core chip complex tonight. <strong>APO $117.94 (-2.13% vs. Friday's $120.51)</strong>, also deepening from the morning's -1.77%. <strong>ARCC $18.89 (-1.05% vs. Friday's $19.09)</strong> — its first real down session in this stretch, ending the "cleanest single-name decoupling" framing this file carried as of this morning. CoreWeave's $4.3B Meta-backed loan still has no confirmed final close, 8-K, or press release tonight. <strong>Read: this beat's "OWL/APO modest sympathy, ARCC decoupled" story from this morning was a snapshot of an intraday moment, not a settled pattern.</strong> Treat the private-credit complex as currently more exposed to a severe AI-stack selloff day than this morning's read suggested, not less.</p>
+
+<h2>Polymarket Calibration</h2>
+<div class="delta-callout">
+<span class="label">Delta since this morning</span>
+Both AI-bubble buckets pulled back partway from this morning's sharp jump — a partial reversal, not an extension.
+</div>
+<table>
+<tr><th>Market</th><th>This morning</th><th>Tonight (live, ~noon PT)</th><th>Delta</th></tr>
+<tr><td>AI bubble burst by Dec 31, 2026</td><td class="neg">38.2%</td><td class="flat">35.9-37%</td><td class="flat">partial pullback</td></tr>
+<tr><td>AI bubble burst by June 30, 2027</td><td class="neg">60%</td><td class="flat">57%</td><td class="flat">partial pullback</td></tr>
+<tr><td>US invades Iran before 2027</td><td class="flat">4% ($82.9M vol)</td><td class="flat">not re-pulled tonight</td><td class="flat">no change logged</td></tr>
+<tr><td>Hormuz traffic normal by Dec 31</td><td class="flat">rendering gap</td><td class="flat">rendering gap on direct slug; broader landing page worked</td><td class="flat">still unresolved</td></tr>
+</table>
+<p>Live re-pull at 2026-12-07T20:00:27Z (roughly noon PT — a genuinely current same-day read, though not a confirmed post-close settle). Both contracts gave back roughly a quarter of this morning's sharp jump — consistent with, not contradicting, tonight's market close, where the chip complex itself diverged rather than extending uniformly lower. Treat tonight's pullback as "cooling, not resolving," not as a reversal of the underlying thesis.</p>
+
+<div class="punchline-box">
+<h3>Bottom Line / Portfolio Implication</h3>
+<p>Tonight's close is messier than this morning's clean divergence story, and that messiness is itself the finding. The AI/chip complex split rather than moving uniformly — NVDA, MU, TSM, and AVGO recovered off their morning lows while NBIS and CRWV deepened — and the morning's "everything else is fine" names lost ground too: PLTR and XLE flipped negative, and only META held a clean gain. The most consequential correction tonight is this file's own: private credit (OWL, APO, ARCC) did not stay decoupled from the AI selloff the way this morning's read suggested — all three fell, and OWL fell harder than several core chip names. That argues the private-credit complex carries more AI-correlated risk on a bad day than this file had been crediting it with. On Iran, Eisenkot's announcement resolves this morning's confusion about what happened, but not the substantive question — a 47-seat minority government without UTJ still needs to survive a Knesset floor vote this week. None of tonight's resolutions argue for revisiting the 235-day zero-position stance; if anything, a selloff that broadens into adjacent, previously "decoupled" names on a day the market still treats as index-level contained is exactly the kind of fragility the standing caution was built for.</p>
+</div>
+
+<div class="watchlist">
+<strong>Watchlist for tomorrow / overnight:</strong>
+<ul>
+<li>The Knesset confidence vote itself — expected Wednesday or Thursday, hard deadline December 14 — and whether Eisenkot's 47-seat bloc holds together without defections.</li>
+<li>Whether UTJ's rabbinic leadership approves or formally rejects the conscription framework before the vote.</li>
+<li>Whether tonight's chip-complex split and private-credit broadening extend or reverse in Tuesday's session.</li>
+<li>NVIDIA's Dec 9 10-Q filing deadline — now also Broadcom's fiscal Q4 earnings and the FOMC decision, two trading days away.</li>
+<li>Any S&amp;P rating action on NVIDIA's open CreditWatch-negative review.</li>
+<li>Sen. Scott's Dec 10 records-preservation compliance deadline for NVIDIA.</li>
+<li>Confirmation of CoreWeave's $4.3B loan actually closing, and of its reported ~$3B stock-and-warrant offering.</li>
+<li>Whether Polymarket's AI-bubble pullback continues, holds, or re-extends.</li>
+<li>Tomorrow's scheduled AI-ecosystem-analyst upstream report.</li>
+</ul>
+</div>
+
+<div class="footer sources">
+<strong>Sources:</strong>
+<p>
+<a href="https://www.timesofisrael.com/with-hours-to-spare-eisenkot-announces-he-has-formed-a-government-paving-the-way-to-oust-netanyahu/">Times of Israel, Eisenkot announces he has formed a government, Dec 7, 2026</a> ·
+<a href="https://www.thenationalnews.com/news/mena/2026/12/07/what-happens-now-that-eisenkot-says-he-formed-an-israeli-government/">The National, What happens now that Eisenkot says he formed a government</a> ·
+<a href="https://www.usnews.com/news/world/articles/2026-12-07/israels-eisenkot-seeks-to-expand-support-after-announcing-new-government">US News, Eisenkot seeks to expand support after announcing new government</a> ·
+<a href="https://www.jta.org/2026/12/07/israel/eisenkot-says-he-has-a-government-but-is-it-a-done-deal-what-happens-now">JTA, Eisenkot says he has a government, but is it a done deal</a> ·
+<a href="https://polymarket.com/event/ai-bubble-burst-by">Polymarket, "AI bubble burst by" markets (Dec 7, 8:00pm UTC)</a> ·
+<a href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001045810&type=10-Q">SEC EDGAR, NVIDIA 10-Q filing history (checked Dec 7, 2026)</a> ·
+<a href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001045810&type=NT">SEC EDGAR, NVIDIA Form 12b-25, filed Dec 4, 2026</a>
+</p>
+<p style="margin-top:16px;">Generated by Andres's unattended daily news analyst. Internal state files cross-referenced and revised tonight: state/iran.md, state/markets.md, state/ai.md, state/portfolio-context.md, state/private-credit.md, state/polymarket.md. Market data via direct IBKR snapshot and price history (NVDA, MU, NBIS, TSM, CRWV, AVGO, AMD, VIX, SPX, QQQ, AMZN, META, PLTR, XLE, USO, WTI front-month, OWL, APO, ARCC).</p>
+</div>
+
+</div>
+</body>
+</html>
