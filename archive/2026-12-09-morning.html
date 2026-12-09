@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daily News Brief — December 9, 2026 — Morning Brief</title>
+<style>
+  :root {
+    --bg: #0b0e14;
+    --surface: #121820;
+    --surface2: #1a2230;
+    --border: #243044;
+    --text: #c8d3e0;
+    --text-dim: #6b7d93;
+    --heading: #e8edf3;
+    --accent: #4fc3f7;
+    --accent2: #81c784;
+    --warn: #ffb74d;
+    --danger: #ef5350;
+    --gold: #ffd54f;
+    --purple: #b39ddb;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'SF Pro Text', -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    font-size: 15px;
+  }
+  .header {
+    background: linear-gradient(135deg, #0a1420 0%, #0a1a2e 50%, #10161f 100%);
+    border-bottom: 1px solid var(--accent);
+    padding: 50px 40px 40px;
+    text-align: center;
+  }
+  .header .day-tag {
+    display: inline-block;
+    background: rgba(79,195,247,0.15);
+    border: 1px solid rgba(79,195,247,0.4);
+    color: var(--accent);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 4px 14px;
+    border-radius: 4px;
+    margin-bottom: 16px;
+  }
+  .header h1 {
+    font-size: 34px;
+    font-weight: 700;
+    color: var(--heading);
+    letter-spacing: -0.5px;
+    margin-bottom: 6px;
+  }
+  .header .subtitle {
+    font-size: 18px;
+    color: var(--warn);
+    font-weight: 400;
+  }
+  .header .subtitle-sub {
+    font-size: 13px;
+    color: var(--text-dim);
+    margin-top: 10px;
+    max-width: 720px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .container {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 40px;
+  }
+  h2 {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--heading);
+    margin: 48px 0 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+  }
+  h2:first-child { margin-top: 0; }
+  h3 {
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--accent);
+    margin: 28px 0 12px;
+  }
+  p { margin-bottom: 14px; }
+  strong { color: var(--heading); }
+  em { color: var(--accent); font-style: italic; }
+  ul, ol { margin: 0 0 14px 22px; }
+  li { margin-bottom: 6px; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+    margin: 16px 0;
+  }
+  table th {
+    text-align: left;
+    padding: 10px 14px;
+    background: var(--surface2);
+    color: var(--text-dim);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 600;
+    border-bottom: 1px solid var(--border);
+  }
+  table td {
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  table tr:last-child td { border-bottom: none; }
+  table td:first-child {
+    font-weight: 700;
+    color: var(--heading);
+  }
+  .badge {
+    display: inline-block;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    padding: 2px 7px;
+    border-radius: 3px;
+    margin-left: 6px;
+    vertical-align: middle;
+    text-transform: uppercase;
+  }
+  .badge-red { background: var(--danger); color: #fff; }
+  .badge-green { background: var(--accent2); color: var(--bg); }
+  .badge-blue { background: var(--accent); color: var(--bg); }
+  .badge-yellow { background: var(--warn); color: var(--bg); }
+  .badge-purple { background: var(--purple); color: var(--bg); }
+  .tldr-box {
+    background: linear-gradient(135deg, rgba(79,195,247,0.1), rgba(255,183,77,0.05));
+    border: 2px solid var(--accent);
+    border-radius: 10px;
+    padding: 24px 28px;
+    margin: 24px 0 32px;
+  }
+  .tldr-box h3 {
+    color: var(--accent);
+    margin-top: 0;
+    font-size: 15px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+  .quote-box {
+    background: var(--surface);
+    border-left: 3px solid var(--accent);
+    padding: 16px 22px;
+    margin: 16px 0;
+    font-style: italic;
+    color: var(--text);
+    border-radius: 0 6px 6px 0;
+  }
+  .quote-box .src {
+    display: block;
+    margin-top: 8px;
+    font-style: normal;
+    font-size: 12px;
+    color: var(--text-dim);
+  }
+  .honest-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--purple);
+    border-radius: 8px;
+    padding: 22px 26px;
+    margin: 24px 0;
+  }
+  .honest-box h3 {
+    color: var(--purple);
+    margin-top: 0;
+    margin-bottom: 14px;
+  }
+  .honest-box ol { margin-left: 20px; }
+  .honest-box ol li { margin-bottom: 12px; }
+  .punchline-box {
+    background: linear-gradient(135deg, rgba(79,195,247,0.08), rgba(179,157,219,0.05));
+    border: 2px solid rgba(79,195,247,0.3);
+    border-radius: 10px;
+    padding: 28px;
+    margin: 32px 0;
+    text-align: center;
+  }
+  .punchline-box h3 {
+    color: var(--accent);
+    font-size: 18px;
+    margin-top: 0;
+    margin-bottom: 14px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+  .punchline-box p {
+    font-size: 15.5px;
+    line-height: 1.8;
+    max-width: 760px;
+    margin: 0 auto 10px;
+    color: var(--text);
+  }
+  .watchlist {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 18px 24px;
+    margin: 20px 0;
+  }
+  .watchlist ul { margin-left: 20px; }
+  .watchlist ul li { margin-bottom: 8px; font-size: 14px; }
+  .sources { font-size: 12.5px; color: var(--text-dim); }
+  .sources a { color: var(--accent); text-decoration: none; }
+  .sources a:hover { text-decoration: underline; }
+  .footer {
+    border-top: 1px solid var(--border);
+    margin-top: 50px;
+    padding-top: 20px;
+    color: var(--text-dim);
+    font-size: 12px;
+    text-align: center;
+  }
+  .delta-callout {
+    background: var(--surface2);
+    border-left: 3px solid var(--accent);
+    border-radius: 0 8px 8px 0;
+    padding: 14px 20px;
+    margin: 16px 0 20px;
+    font-size: 13.5px;
+    color: var(--text);
+  }
+  .delta-callout .label {
+    display: block;
+    font-size: 10.5px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .pos { color: var(--accent2); font-weight: 700; }
+  .neg { color: var(--danger); font-weight: 700; }
+  .flat { color: var(--text-dim); font-weight: 700; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="day-tag">Wednesday Morning — Triple-Catalyst Day Arrives — CoreWeave Financing Confirmed, Polymarket Buckets Diverge</div>
+  <h1>Daily News Brief — December 9, 2026</h1>
+  <div class="subtitle">Morning Brief · Day 285, Wednesday</div>
+  <div class="subtitle-sub">Run: ~07:30 PT · 238th zero-position day · T-0 to NVIDIA's 10-Q deadline, Broadcom's earnings, and the FOMC decision — all today · AI analyst source: research/2026/2026-12-09-update.md (today's scheduled report, on time)</div>
+</div>
+
+<div class="container">
+
+<div class="tldr-box">
+<h3>TL;DR — What changed and why it matters</h3>
+<ul>
+<li><strong>Today is the triple-catalyst day itself:</strong> NVIDIA's self-committed Form 10-Q extension deadline, Broadcom's fiscal Q4 earnings (after the close), and the FOMC rate decision (2:00pm ET) all land today — none resolved as of this morning's premarket read.</li>
+<li><strong>CoreWeave's previously-unconfirmed ~$9.5B financing package is now confirmed</strong> via the company's own December 7 press release, ending a three-plus-day unconfirmed flag. It's dilutive financing that closes a funding gap, not a demand signal.</li>
+<li><strong>Polymarket's two AI-bubble-burst buckets are diverging:</strong> the Dec 31, 2026 bucket keeps cooling (33.9-34%, down from 35.9-37%), while the June 30, 2027 bucket jumped to <strong>65%</strong> — its highest level this file has logged this cycle.</li>
+<li><strong>A DOJ indictment unsealed overnight ties a third defendant to the Megaspeed smuggling case</strong> behind the Huang governance saga — reinforces the backdrop, doesn't move the needle on NVIDIA governance predictions.</li>
+<li><strong>Eisenkot's confidence vote still hasn't happened;</strong> Netanyahu has now offered a rotation deal and a bloc-aligned MK is reportedly weighing resignation — more complexity, not more clarity.</li>
+</ul>
+</div>
+
+<h2>Iran / Middle East Geopolitics</h2>
+<div class="delta-callout">
+<span class="label">Delta since last night</span>
+The vote still hasn't happened. Three new facts complicate the picture: a Netanyahu rotation-deal offer, a possible Tropper resignation, and a one-seat discrepancy in Eisenkot's own reported vote count.
+</div>
+<p>A dedicated search this morning found no report of the confidence vote taking place yet — today is Wednesday, the first day several outlets had flagged as possible, but no outlet reports it happening today either. Three new facts, none yet reconciled with each other or with this file's standing framing: <strong>Al Jazeera now reports Eisenkot has confirmed yes votes from 46 Knesset members</strong>, not the 47-seat bloc figure this file has carried for days — a one-seat discrepancy that matters at these margins and is unexplained in the reporting. <strong>Netanyahu has offered Eisenkot a rotation deal</strong> — splitting the premiership, with Eisenkot going first — the first reported olive branch from the incumbent rather than a pure confidence-vote fight. And <strong>Hili Tropper, a bloc-aligned MK, is reported weighing resignation from the Knesset rather than casting a vote</strong> — arguably more serious than an against-vote, since a resignation changes the seat math outright. Separately, the outgoing Netanyahu coalition is reported considering a filibuster to delay the Knesset speaker's procedural steps. The named-defector picture (Peretz, Sharabi against; Ohana undecided) is unchanged and still unreconciled with the earlier "clear majority regardless of UTJ" claim.</p>
+<p>No new UKMTO-confirmed Gulf incident, Iranian mine claim, or CENTCOM statement found this morning — a dedicated search for a UKMTO advisory dated Dec 8 or 9 returned nothing. The Dec 2 <em>Glasgow</em> strike remains the most recent independently verified incident, unchanged for an eighth straight day, despite scattered aggregator claims of Dec 4-7 tanker incidents that this file continues to treat as unconfirmed absent a primary UKMTO/CENTCOM source.</p>
+<p><strong>Read:</strong> this morning adds more moving parts, not more clarity — a rotation-deal offer and a possible resignation are both more consequential than another day of "vote pushed back," and the 46-vs-47 discrepancy on the bloc's own headcount is worth resolving before trusting any "clear majority" claim either way. <strong>Bear case on the bloc holding:</strong> a resignation threat plus a one-seat counting discrepancy plus a rival rotation offer, all landing the same week, is a cluster of erosion signals, not noise. <strong>Bear case on Netanyahu's offer working:</strong> an incumbent offering a rotation deal only days before a confidence vote he's expected to lose reads as a defensive move from weakness, not strength.</p>
+
+<h2>Markets / Macro</h2>
+<div class="delta-callout">
+<span class="label">Delta since last night</span>
+Today is the triple-catalyst day itself — FOMC, NVIDIA's 10-Q deadline, and Broadcom's earnings all land today, none resolved yet. A NAND-specific memory crack is layered in, separate from the AI-relevant DRAM/HBM story.
+</div>
+<table>
+<tr><th>Ticker / Index</th><th>Premarket (09:01-09:02 ET)</th><th>Note</th></tr>
+<tr><td>NVDA</td><td class="pos">$131.96 (+1.62%)</td><td>10-Q deadline is today; not yet filed as of EDGAR check</td></tr>
+<tr><td>AVGO</td><td class="pos">$312.44 (+0.13%)</td><td>reports fiscal Q4 earnings after today's close</td></tr>
+<tr><td>TSM (ADR)</td><td class="pos">$341.77 (+1.22%)</td><td>Taiwan primary closed -0.47%; Nov revenue not yet published</td></tr>
+<tr><td>MU</td><td class="pos">$668.50 (+0.50%)</td><td>not following NAND-specific weakness; HBM/DRAM guidance unchanged</td></tr>
+<tr><td>MSFT</td><td class="neg">$463.08 (-2.89%)</td><td>WSJ attributes to NVDA-filing/Fed anxiety, not company news</td></tr>
+<tr><td>META</td><td class="neg">$657.80 (-0.43%)</td><td></td></tr>
+<tr><td>AMZN</td><td class="neg">$258.95 (-0.18%)</td><td></td></tr>
+<tr><td>CRWV</td><td class="neg">$44.65 (-0.49%)</td><td>~$9.5B financing package now confirmed via primary source</td></tr>
+<tr><td>NBIS</td><td class="neg">$92.34 (-0.21%)</td><td></td></tr>
+<tr><td>SK Hynix (primary)</td><td class="neg">1,229,000 KRW (-3.23%)</td><td>NAND-specific crack, not DRAM/HBM</td></tr>
+<tr><td>Samsung (primary)</td><td class="neg">182,400 KRW (-2.46%)</td><td>same NAND coverage</td></tr>
+<tr><td>ASML (primary)</td><td class="neg">1,191 EUR (-2.58%)</td><td>Dutch opposition to proposed MATCH Act also recirculating</td></tr>
+</table>
+<p>A NAND-specific memory-price crack is new this morning, separate from the AI-relevant memory story: BofA and TrendForce data show commodity NAND spot prices down roughly 20% since mid-October, with TrendForce cutting its Q4 NAND contract-price-increase forecast to 8-13% (from 15-20%). <strong>This is not a DRAM/HBM crack</strong> — TrendForce's DDR5 contract data remains "mostly stable," and Micron's and SK Hynix's own 2027 HBM/DRAM sold-out guidance is unchanged; Micron itself is premarket +0.50%, not following NAND down. Don't conflate the two.</p>
+<p>NVIDIA's Form 10-Q had not been filed as of a direct EDGAR check this morning — expected, since today is the Rule 12b-25 extension deadline itself (P060, held 85%), not a negative signal on its own. Lutnick's Senate Banking hearing is now firmly dated December 17, resolving a scheduling ambiguity carried since early December; Huang's classified House Intelligence briefing remains set for tomorrow, December 10.</p>
+<p><strong>Read:</strong> today's premarket split (chip-adjacent names up, non-chip megacaps down on filing/Fed anxiety per WSJ's own framing, NAND-specific names down on a real but narrowly-scoped memory-price crack) sets up three separate resolutions later today — any one of which could move the tape sharply by the close. <strong>Bear case:</strong> three live catalysts on one day is exactly the kind of setup where a single bad surprise (a further 10-Q delay, a Broadcom miss, a hawkish Fed) compounds with the others rather than being absorbed independently.</p>
+
+<h2>AI Ecosystem</h2>
+<div class="delta-callout">
+<span class="label">Delta since last night</span>
+CoreWeave's financing is confirmed. A DOJ indictment reinforces the Megaspeed backdrop without naming Huang or NVIDIA.
+</div>
+<p><strong>AI analyst source reviewed: research/2026/2026-12-09-update.md</strong> (report date 2026-12-09, premarket, as of 06:02 PT / 09:02 ET) — today's scheduled report, on time.</p>
+<p>A DOJ indictment unsealed December 8 (SDNY) charges Shuwei "Sam" Shao with conspiracy to violate export-control law, alleging he used his own companies as a front to route NVIDIA-equipped servers to China on behalf of Megaspeed — the Singapore company whose former executive, Alice Huang, is the other party in Jensen Huang's personal relationship that triggered the board investigation and his November resignation. Shao joins two March-2026 defendants already charged in the existing $2.5B diversion case; a fourth has already pleaded guilty. Megaspeed itself is not charged and calls its business "legitimate and lawful." This is corroborated by AP/ABC News and CBS News; the DOJ/SDNY press release itself could not be located directly. It reinforces the evidentiary backdrop to the Megaspeed matter but does not name Huang or NVIDIA directly and does not move <strong>P056</strong> (S&amp;P downgrade risk, 70%) or <strong>P057</strong> (further board action, 15%).</p>
+<p><strong>CoreWeave's previously-unconfirmed ~$9.5B financing package is now confirmed</strong> via the company's own December 7 press release, read directly at coreweave.com: a $3B equity offering (Jane Street as purchaser, expected to close today), a $4.3B delayed-draw term loan priced at SOFR+300bp, ~$650M of ATM issuance already raised this quarter, and $1.5B+ of incremental customer prepayment — bringing total expected prepayments and deposits to $10.5B+ over the three months following Q3 earnings. FY2026 guidance is unchanged ($13.0-13.3B revenue, $37-39B capex). This is dilutive financing closing a funding gap, not a demand signal. A direct EDGAR check still found no corresponding 8-K (most recent on file remains Nov 10) — the press release is a primary source, but the SEC filing itself may be pending.</p>
+<p>No change to the computational-abundance thesis's 40/35/25 demand-regime weights — nothing today cleared the bar for a new tracker entry beyond Dec 8's Microsoft white-paper logging. No change to P056, P057, P060 (85%), or P061 (18%) this morning.</p>
+
+<h2>Portfolio Tickers</h2>
+<div class="delta-callout">
+<span class="label">Delta since last night</span>
+238th consecutive zero-position day. See the Markets table above for full ticker detail.
+</div>
+<p>AMD and XLE: no fresh company news found this morning — carrying forward yesterday's closes. OWL, APO, ARCC: no premarket data or company-specific news found this morning (see Private Credit below). Nothing this morning argues for revisiting the zero-position stance ahead of today's three unresolved catalysts — if anything, three live event risks landing the same day argues for staying out through the close rather than reacting to premarket noise either way.</p>
+
+<h2>Private Credit</h2>
+<div class="delta-callout">
+<span class="label">Delta since last night</span>
+No new OWL/APO/ARCC data found this morning — a real gap, not a "no change" finding.
+</div>
+<p>Last confirmed closes remain Tuesday's: OWL $9.22 (+0.77%), APO $118.29 (+0.29%), ARCC $18.53 (-1.38%) — the fourth different internal grouping across four sessions this file has now logged, reinforcing the standing read that this trio doesn't move as a block relative to the broader AI complex. CoreWeave's financing confirmation (above) bears on CRWV directly, not on OWL/APO/ARCC. No new Blue Owl, Apollo, Ares Capital, or KKR company news found this morning.</p>
+
+<h2>Polymarket Calibration</h2>
+<div class="delta-callout">
+<span class="label">Delta since last night</span>
+First clean direct pull in three straight runs — and it shows the two AI-bubble buckets diverging, not moving together.
+</div>
+<table>
+<tr><th>Market</th><th>Last read (Mon evening)</th><th>This morning (direct fetch)</th><th>Note</th></tr>
+<tr><td>AI bubble burst by Dec 31, 2026</td><td class="flat">35.9-37%</td><td class="flat">33.9-34%</td><td>continuing cooldown from last Tuesday's 38.2% spike</td></tr>
+<tr><td>AI bubble burst by June 30, 2027</td><td class="flat">57%</td><td class="neg">65%</td><td>new cycle high — up sharply, opposite direction from the Dec bucket</td></tr>
+<tr><td>US invades Iran before 2027</td><td class="flat">4% ($82.9M vol)</td><td class="flat">3% ($83.0M vol)</td><td>essentially flat — a genuine non-mover</td></tr>
+<tr><td>Hormuz traffic normal by Dec 31</td><td class="flat">unreachable</td><td class="flat">1% Yes ($18.8M vol)</td><td>readable again after weeks unreachable; pricing near-zero chance</td></tr>
+</table>
+<p><strong>Read:</strong> the June-2027 bubble-burst contract hitting a new cycle high while the Dec-2026 bucket keeps cooling is the cleanest divergence this file has caught between near-term and medium-term AI-correction pricing. Read together, the market is pricing less near-term tail risk but more conviction that some AI-infrastructure correction lands within two quarters — worth carrying forward as two separate stories rather than one blended probability. The Hormuz contract's 1% reading, now readable again, lines up with iran.md's standing SEVERE-threat-level read on the Gulf.</p>
+
+<div class="punchline-box">
+<h3>Bottom Line / Portfolio Implication</h3>
+<p>Nothing that happened overnight changes the 238-day zero-position stance, and today isn't the day to revisit it either — three separate catalysts (NVIDIA's 10-Q, Broadcom's print, the FOMC decision) all resolve today, and the two overnight deltas that did land (CoreWeave's financing confirmation, the Megaspeed indictment) are both confirmations of standing threads rather than new risks. The one number worth sitting with is Polymarket's: the market is now pricing a 65% chance of some AI-bubble-adjacent correction by next June — a new cycle high — even as it cools slightly on the nearer-term Dec-2026 bucket. That's not a reason to act today, but it is a reason to treat tonight's actual close, after all three catalysts land, as considerably more informative than this morning's premarket chop.</p>
+</div>
+
+<div class="watchlist">
+<strong>Watchlist for tonight's evening run:</strong>
+<ul>
+<li>All three catalysts resolve today: the FOMC decision (2:00pm ET, press conference 2:30pm ET), NVIDIA's actual 10-Q filing (or a further delay), and Broadcom's fiscal Q4 print after the close.</li>
+<li>Whether the NAND-specific weakness (SK Hynix, Samsung, ASML) stays contained or starts bleeding into HBM/DRAM sentiment.</li>
+<li>Whether Netanyahu's rotation-deal offer gets any real traction, and whether Tropper actually resigns.</li>
+<li>Whether the June-2027 Polymarket bubble-burst contract's jump to 65% holds, extends, or reverts once today's catalysts land.</li>
+<li>Any new fact in the Shao/Megaspeed indictment that names Huang or NVIDIA directly.</li>
+<li>Today's actual OWL/APO/ARCC close.</li>
+</ul>
+</div>
+
+<div class="footer sources">
+<strong>Sources:</strong>
+<p>
+Premarket and primary-market data via the AI-ecosystem research desk's Dec 9 premarket brief ·
+<a href="https://coreweave.com/news/coreweave-advances-financing-strategy-to-fund-existing-backlog-through-2027">CoreWeave press release, Dec 7, 2026</a> ·
+<a href="https://www.abc.net.au/news/2026-12-09/us-megaspeed-indictment-chip-smuggling/107477716">ABC News/AP, Megaspeed indictment, Dec 9, 2026</a> ·
+<a href="https://www.cbsnews.com/news/chinese-executive-indictment-megaspeed-diverting-chips-china/">CBS News, Megaspeed indictment</a> ·
+<a href="https://polymarket.com/event/ai-bubble-burst-by">Polymarket, "AI bubble burst by" markets (direct pull, Dec 9 morning)</a> ·
+<a href="https://polymarket.com/event/strait-of-hormuz-traffic-returns-to-normal-by-december-31">Polymarket, Hormuz traffic-normal contract</a> ·
+<a href="https://polymarket.com/event/will-the-us-invade-iran-before-2027">Polymarket, US-invades-Iran contract</a> ·
+<a href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001045810&type=10-Q">SEC EDGAR, NVIDIA 10-Q filing history</a>
+</p>
+<p style="margin-top:16px;">Generated by Andres's unattended daily news analyst. Internal state files cross-referenced and revised this morning: state/iran.md, state/markets.md, state/ai.md, state/portfolio-context.md, state/private-credit.md, state/polymarket.md.</p>
+</div>
+
+</div>
+</body>
+</html>
