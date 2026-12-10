@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daily News Brief — December 9, 2026 — Evening Wrap</title>
+<style>
+  :root {
+    --bg: #0b0e14;
+    --surface: #121820;
+    --surface2: #1a2230;
+    --border: #243044;
+    --text: #c8d3e0;
+    --text-dim: #6b7d93;
+    --heading: #e8edf3;
+    --accent: #4fc3f7;
+    --accent2: #81c784;
+    --warn: #ffb74d;
+    --danger: #ef5350;
+    --gold: #ffd54f;
+    --purple: #b39ddb;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'SF Pro Text', -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    font-size: 15px;
+  }
+  .header {
+    background: linear-gradient(135deg, #0a1420 0%, #0a1a2e 50%, #10161f 100%);
+    border-bottom: 1px solid var(--accent);
+    padding: 50px 40px 40px;
+    text-align: center;
+  }
+  .header .day-tag {
+    display: inline-block;
+    background: rgba(79,195,247,0.15);
+    border: 1px solid rgba(79,195,247,0.4);
+    color: var(--accent);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 4px 14px;
+    border-radius: 4px;
+    margin-bottom: 16px;
+  }
+  .header h1 {
+    font-size: 34px;
+    font-weight: 700;
+    color: var(--heading);
+    letter-spacing: -0.5px;
+    margin-bottom: 6px;
+  }
+  .header .subtitle {
+    font-size: 18px;
+    color: var(--warn);
+    font-weight: 400;
+  }
+  .header .subtitle-sub {
+    font-size: 13px;
+    color: var(--text-dim);
+    margin-top: 10px;
+    max-width: 720px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .container {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 40px;
+  }
+  h2 {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--heading);
+    margin: 48px 0 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+  }
+  h2:first-child { margin-top: 0; }
+  h3 {
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--accent);
+    margin: 28px 0 12px;
+  }
+  p { margin-bottom: 14px; }
+  strong { color: var(--heading); }
+  em { color: var(--accent); font-style: italic; }
+  ul, ol { margin: 0 0 14px 22px; }
+  li { margin-bottom: 6px; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+    margin: 16px 0;
+  }
+  table th {
+    text-align: left;
+    padding: 10px 14px;
+    background: var(--surface2);
+    color: var(--text-dim);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 600;
+    border-bottom: 1px solid var(--border);
+  }
+  table td {
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  table tr:last-child td { border-bottom: none; }
+  table td:first-child {
+    font-weight: 700;
+    color: var(--heading);
+  }
+  .badge {
+    display: inline-block;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    padding: 2px 7px;
+    border-radius: 3px;
+    margin-left: 6px;
+    vertical-align: middle;
+    text-transform: uppercase;
+  }
+  .badge-red { background: var(--danger); color: #fff; }
+  .badge-green { background: var(--accent2); color: var(--bg); }
+  .badge-blue { background: var(--accent); color: var(--bg); }
+  .badge-yellow { background: var(--warn); color: var(--bg); }
+  .badge-purple { background: var(--purple); color: var(--bg); }
+  .tldr-box {
+    background: linear-gradient(135deg, rgba(79,195,247,0.1), rgba(255,183,77,0.05));
+    border: 2px solid var(--accent);
+    border-radius: 10px;
+    padding: 24px 28px;
+    margin: 24px 0 32px;
+  }
+  .tldr-box h3 {
+    color: var(--accent);
+    margin-top: 0;
+    font-size: 15px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+  .quote-box {
+    background: var(--surface);
+    border-left: 3px solid var(--accent);
+    padding: 16px 22px;
+    margin: 16px 0;
+    font-style: italic;
+    color: var(--text);
+    border-radius: 0 6px 6px 0;
+  }
+  .quote-box .src {
+    display: block;
+    margin-top: 8px;
+    font-style: normal;
+    font-size: 12px;
+    color: var(--text-dim);
+  }
+  .honest-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--purple);
+    border-radius: 8px;
+    padding: 22px 26px;
+    margin: 24px 0;
+  }
+  .honest-box h3 {
+    color: var(--purple);
+    margin-top: 0;
+    margin-bottom: 14px;
+  }
+  .honest-box ol { margin-left: 20px; }
+  .honest-box ol li { margin-bottom: 12px; }
+  .punchline-box {
+    background: linear-gradient(135deg, rgba(79,195,247,0.08), rgba(179,157,219,0.05));
+    border: 2px solid rgba(79,195,247,0.3);
+    border-radius: 10px;
+    padding: 28px;
+    margin: 32px 0;
+    text-align: center;
+  }
+  .punchline-box h3 {
+    color: var(--accent);
+    font-size: 18px;
+    margin-top: 0;
+    margin-bottom: 14px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+  .punchline-box p {
+    font-size: 15.5px;
+    line-height: 1.8;
+    max-width: 760px;
+    margin: 0 auto 10px;
+    color: var(--text);
+  }
+  .watchlist {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 18px 24px;
+    margin: 20px 0;
+  }
+  .watchlist ul { margin-left: 20px; }
+  .watchlist ul li { margin-bottom: 8px; font-size: 14px; }
+  .sources { font-size: 12.5px; color: var(--text-dim); }
+  .sources a { color: var(--accent); text-decoration: none; }
+  .sources a:hover { text-decoration: underline; }
+  .footer {
+    border-top: 1px solid var(--border);
+    margin-top: 50px;
+    padding-top: 20px;
+    color: var(--text-dim);
+    font-size: 12px;
+    text-align: center;
+  }
+  .delta-callout {
+    background: var(--surface2);
+    border-left: 3px solid var(--accent);
+    border-radius: 0 8px 8px 0;
+    padding: 14px 20px;
+    margin: 16px 0 20px;
+    font-size: 13.5px;
+    color: var(--text);
+  }
+  .delta-callout .label {
+    display: block;
+    font-size: 10.5px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .pos { color: var(--accent2); font-weight: 700; }
+  .neg { color: var(--danger); font-weight: 700; }
+  .flat { color: var(--text-dim); font-weight: 700; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="day-tag">Wednesday Evening — Fed Hikes, NVIDIA Files, Broadcom Beats — Eisenkot Vote Pushed to Tomorrow</div>
+  <h1>Daily News Brief — December 9, 2026</h1>
+  <div class="subtitle">Evening Wrap · Day 285, Wednesday</div>
+  <div class="subtitle-sub">Run: ~17:30 PT · 239th zero-position day · All three morning catalysts resolved today · AI analyst source: research/2026/2026-12-09-update.md (reviewed this morning; no newer scheduled report expected tonight)</div>
+</div>
+
+<div class="container">
+
+<div class="tldr-box">
+<h3>TL;DR — What changed and why it matters</h3>
+<ul>
+<li><strong>The FOMC hiked 25bp to 4.00-4.25% and signaled at least two more hikes into 2027</strong> — the morning brief's biggest calibration miss, since it framed the decision as an open "rate-path signal" rather than naming a hike as the live outcome. Equities barely reacted, but higher-for-longer rates are a real headwind for long-duration AI-capex valuations.</li>
+<li><strong>NVIDIA filed its delayed Form 10-Q today, within the extension deadline</strong> — resolving P060 to effectively YES — but the filing discloses the SEC, DOJ, and Commerce Department are all investigating matters tied to Megaspeed and others. NVDA closed +2.3% anyway, snapping a five-session losing streak.</li>
+<li><strong>Broadcom beat cleanly on every headline number after the close</strong> (revenue, EPS, AI-semi revenue, and Q1 guide all above consensus; dividend +11%, new $20B buyback) — but management didn't reaffirm its $115B FY27 AI-revenue target, a flag worth watching.</li>
+<li><strong>Eisenkot's confidence vote did not happen today</strong> — it's now tomorrow, 5:30pm Israel time (~7:30am PT), and a new UTJ coalition deal just scrambled the reported seat count again (53-48 vs. this morning's 46-47).</li>
+<li><strong>Several data points are a genuine gap tonight, not a "no change" finding:</strong> no confirmed CRWV/TSM/NBIS/OWL/APO/ARCC closes, no same-day oil or Treasury-yield read, and no clean Polymarket direct-fetch — all flagged for tomorrow morning rather than guessed at.</li>
+</ul>
+</div>
+
+<div class="honest-box">
+<h3>Morning → Evening: What Moved</h3>
+<ol>
+<li><strong>The Fed outcome reverses the morning's framing.</strong> This morning treated the FOMC decision as a genuinely open "rate-path signal against an already-stressed tape." It wasn't open — the Fed hiked 25bp to 4.00-4.25% and projected at least two more hikes in 2027, the second hike in three months this cycle. That's a materially more hawkish outcome than a coin-flip, and this file should stop defaulting to "cuts are coming" as the base case.</li>
+<li><strong>NVIDIA's 10-Q resolved cleanly on timing, messily on substance.</strong> The morning noted it "had not been filed as of this morning's direct EDGAR check" and correctly treated that as expected, not alarming. It filed today, on deadline — but the content (SEC, DOJ, and Commerce all investigating matters tied to Megaspeed and others) is the broadest confirmation yet that the probe extends well past Huang's personal-relationship disclosure. The market read the filing itself as a relief event (+2.3%) despite that.</li>
+<li><strong>Broadcom beat bigger than guided, with one asterisk.</strong> The morning carried Broadcom's own guidance ($34.8B revenue / $21.7B AI chips) as the number to beat. It beat on all axes (revenue $35.4B, AI-semi $22.3B, EPS $3.91) — but did not reaffirm its $115B FY27 AI-revenue target, a detail that didn't exist in this morning's framing because the print hadn't happened yet.</li>
+<li><strong>Eisenkot's vote slipped a day, and the seat math changed under it.</strong> The morning's framing (vote pending, rotation-deal offer, Tropper resignation risk, a 46-vs-47 seat discrepancy) held up as accurate — nothing in it was wrong. But the vote itself is now tomorrow morning (PT), and a new UTJ coalition deal has produced a third, different seat count (53-48) that still doesn't reconcile with either number this file had before.</li>
+<li><strong>Several items the morning flagged as "resolving today" instead became tonight's data gaps:</strong> CRWV's equity-offering close, TSM/NBIS/OWL/APO/ARCC closes, same-day oil and Treasury yields, and a clean Polymarket read. None of these are "no change" — they're genuinely unconfirmed, carried forward explicitly rather than guessed at.</li>
+</ol>
+</div>
+
+<h2>Markets / Macro</h2>
+<div class="delta-callout">
+<span class="label">Delta since this morning</span>
+All three catalysts resolved. The Fed hiked, not held — the session's real story is underneath an almost-flat index close.
+</div>
+<table>
+<tr><th>Ticker / Index</th><th>Close</th><th>Note</th></tr>
+<tr><td>S&amp;P 500</td><td class="flat">~7,258 (flat)</td><td>dipped as much as 0.9% intraday on the Fed's dot-plot, recovered into the close</td></tr>
+<tr><td>Nasdaq Composite</td><td class="pos">~24,063 (+0.16%)</td><td></td></tr>
+<tr><td>NVDA</td><td class="pos">~$132.8-132.9 (+2.3%)</td><td>filed delayed 10-Q today; snapped a five-session losing streak</td></tr>
+<tr><td>AVGO</td><td class="pos">after-hours +1% to +4% (sources vary)</td><td>clean beat after the close — see AI Ecosystem below</td></tr>
+<tr><td>MU</td><td class="pos">+11%</td><td>CHIPS Act buyback restriction expired; unrelated to this morning's NAND crack</td></tr>
+<tr><td>MSFT</td><td class="neg">-3.98%</td><td>session's weakest Tier-1 name; no specific catalyst identified</td></tr>
+<tr><td>TSM / NBIS / CRWV / PLTR / ANET</td><td class="flat">no confirmed close found</td><td>real gap — flagged for tomorrow, not guessed at</td></tr>
+<tr><td>Oil (WTI/Brent) / 10-yr Treasury</td><td class="flat">no confirmed same-day read found</td><td>re-check tomorrow morning</td></tr>
+</table>
+<p>The FOMC raised the target range a quarter point to <strong>4.00-4.25%</strong>, and projections now show at least two more hikes pencilled in for 2027 — a materially more hawkish outcome than this morning's neutral framing implied. This cycle's Fed (chaired by Kevin Warsh, with Powell now a voting member) is still fighting inflation, not easing. Equity reaction was muted, not panicked, but the dot-plot alone pushed the Dow down as much as 0.9% intraday before it recovered. <a href="https://finance.yahoo.com/markets/live/stock-market-today-wednesday-december-9-dow-sp-500-nasdaq-091741216.html">Yahoo Finance</a>, <a href="https://washingtonpost.com/business/2026/12/09/fed-raises-interest-rates-again-trump-demands-cuts">Washington Post</a>.</p>
+<p><strong>Read:</strong> today's actual outcome diverges from the morning's framing in one important way — the Fed is still hiking, and signaling more hikes into next year, which raises the real cost of capital for the long-duration AI-capex trade underlying this entire brief, even on a day equities shrugged it off. <strong>Bear case:</strong> a market that shrugs off a hawkish surprise once can still re-price it later, especially once Thursday's session has had a full day to digest the dot-plot rather than a three-catalyst news dump.</p>
+
+<h2>AI Ecosystem</h2>
+<div class="delta-callout">
+<span class="label">Delta since this morning</span>
+NVIDIA filed; Broadcom beat; the Fed's hike adds a cross-beat headwind. Nothing here changes governance-risk predictions yet.
+</div>
+<p><strong>NVIDIA filed its delayed Form 10-Q today</strong>, within the Rule 12b-25 extension deadline (CNBC: "Nvidia files delayed 10-Q after Jensen Huang return") — resolving <strong>P060</strong> (held 85% all week) to effectively YES. The filing discloses that the <strong>SEC, DOJ, and Commerce Department are all investigating matters related to Megaspeed and others</strong> — the broadest primary-sourced confirmation yet that the governance probe extends past Huang's personal-relationship disclosure alone. This sharpens, but doesn't yet move, <strong>P056</strong> (S&amp;P downgrade risk, 70%) or <strong>P057</strong> (further board action, 15%). NVDA closed +2.3% anyway, snapping a five-session losing streak — the market read the filing itself as a relief event even though its contents aren't reassuring.</p>
+<p><strong>Broadcom beat on every headline number after the close.</strong> Revenue $35.4B (vs. $34.8B guided / ~$34.89B consensus), adjusted EPS $3.91 (vs. ~$3.81-3.83 est.), AI semiconductor revenue $22.3B (vs. $21.7B guided). Q1 FY27 guide: ~$38.7B revenue / ~$26.0B AI semi, both above consensus. Dividend raised 11% to $0.72/share, new $20B buyback authorized. Shares rose after hours. <a href="https://www.benzinga.com/markets/earnings/26/12/64018871/broadcom-posts-q4-double-beat-strong-outlook-as-ai-revenue-soars">Benzinga</a>. <strong>One flag, not yet resolved:</strong> management did not reaffirm its $115B fiscal-2027 AI-revenue target, and free cash flow ($13.3B) missed estimates (~$15.76B) — a crack under an otherwise clean print, worth checking against the call commentary rather than reading either way tonight.</p>
+<p>No change to the computational-abundance thesis's 40/35/25 demand-regime weights tonight. No AI-analyst source update expected before tomorrow's scheduled 06:00 report.</p>
+
+<h2>Iran / Middle East Geopolitics</h2>
+<div class="delta-callout">
+<span class="label">Delta since this morning</span>
+The vote didn't happen — it's tomorrow morning (PT). A new UTJ deal just produced a third, different seat count.
+</div>
+<p>Eisenkot's confidence vote has been pushed to <strong>tomorrow, December 10, 5:30pm Israel time (~7:30am PT)</strong> — squarely inside tomorrow morning's brief window. Eisenkot struck a coalition deal with the ultra-Orthodox UTJ party, reported as a major step toward the vote — but the seat count now being reported (Jerusalem Post: Netanyahu's bloc 53, Eisenkot 48) is sharply different from the 46-47 split this file carried this morning, and still doesn't reconcile with AP's separate claim that Eisenkot has "as many as 54." Known defectors are unchanged (Peretz and Sharabi against Eisenkot; Ohana undecided) — and now there's a new wrinkle on the other side too: individual UTJ members (Stark, Porush) may not back Eisenkot despite their own party's deal. Netanyahu's rotation-deal offer from this morning has no reported resolution either way. <a href="https://www.timesofisrael.com/liveblog_entry/knesset-confidence-vote-on-eisenkot-government-moved-to-530-p-m-on-thursday/">Times of Israel</a>, <a href="https://www.nbcnews.com/world/israel/israels-knesset-confidence-vote-eisenkot-government-netanyahu-rcna613646">NBC News</a>.</p>
+<p>No new UKMTO-confirmed Gulf incident, Iranian mine claim, or CENTCOM statement found this evening — the Dec 2 <em>Glasgow</em> strike remains the most recent independently verified incident.</p>
+<p><strong>Read:</strong> tonight's delta is the vote's timing and a seat-count swing this file still cannot reconcile across sources — treat any single outlet's headcount as provisional until the vote itself settles it tomorrow. This is squarely tomorrow morning's lead item.</p>
+
+<h2>Portfolio Tickers</h2>
+<div class="delta-callout">
+<span class="label">Delta since this morning</span>
+239th consecutive zero-position day. The news underneath the flat tape was better than the tape suggests for the chip-adjacent names.
+</div>
+<p>NVDA +2.3%, MU +11%, MSFT -3.98% are the only confirmed closes tonight among the named tickers beyond AVGO's after-hours beat (see Markets table above). <strong>No confirmed closes found for TSM, CRWV, NBIS, PLTR, ANET, OWL, APO, or ARCC</strong> — a real gap; CoreWeave's $3B equity offering was expected to close today per its own Dec 7 press release, but this file has no confirmed post-close price. AMD and XLE: no fresh news found. Nothing here argues for revisiting the zero-position stance.</p>
+
+<h2>Private Credit</h2>
+<div class="delta-callout">
+<span class="label">Delta since this morning</span>
+A fifth consecutive session with no confirmed OWL/APO/ARCC close — now a standing tooling limitation, not a live unknown.
+</div>
+<p>A search this evening found no same-day closing prints for OWL, APO, or ARCC and no new Blue Owl, Apollo, Ares Capital, or KKR company news. Tuesday's close (OWL $9.22 +0.77%, APO $118.29 +0.29%, ARCC $18.53 -1.38%) remains the last confirmed read. The Fed's hike to 4.00-4.25%, with more signaled into 2027, raises the cost-of-capital backdrop this entire sector borrows against — worth watching once a confirmed close is available.</p>
+
+<h2>Polymarket Calibration</h2>
+<div class="delta-callout">
+<span class="label">Delta since this morning</span>
+No clean direct-fetch read tonight — a real gap. This morning's baseline stands pending tomorrow's fetch.
+</div>
+<table>
+<tr><th>Market</th><th>This morning (direct fetch)</th><th>Tonight</th><th>Note</th></tr>
+<tr><td>AI bubble burst by Dec 31, 2026</td><td class="flat">33.9-34%</td><td class="flat">no clean read</td><td>secondary aggregator figures tonight were noisy and unreconciled — not treated as a real move</td></tr>
+<tr><td>AI bubble burst by June 30, 2027</td><td class="neg">65% (cycle high)</td><td class="flat">no clean read</td><td>same caveat</td></tr>
+</table>
+<p><strong>Read:</strong> this morning's direct-fetch baseline stands as the last confirmed numbers. Tomorrow morning's fetch is doing double duty — confirming today's actual levels and capturing the reaction to a day that should have moved both buckets: a hawkish Fed surprise, a messy-but-filed NVIDIA 10-Q, and a clean Broadcom beat.</p>
+
+<div class="punchline-box">
+<h3>Bottom Line / Portfolio Implication</h3>
+<p>All three catalysts this file has tracked for two days landed today, and the net read is more constructive for the chip-adjacent names specifically than the flat S&amp;P close suggests — NVIDIA's filing (messy contents, clean relief rally) and Broadcom's clean beat both argue the AI-infrastructure demand story is intact for now. But the Fed hiking and signaling more hikes into 2027 is the one piece of tonight's news that doesn't wash out — higher-for-longer rates are a structural headwind for the long-duration AI-capex trade this entire brief tracks, independent of how calmly equities absorbed it today. That's a reason to keep watching the cost-of-capital thread more carefully going forward, not a reason to revisit 239 days at zero positions. Tomorrow morning's real event is Eisenkot's vote, not a market catalyst — worth treating as this week's actual tail risk for the broader tape if it produces instability.</p>
+</div>
+
+<div class="watchlist">
+<strong>Watchlist for tomorrow's morning run:</strong>
+<ul>
+<li>Eisenkot's confidence vote, 5:30pm Israel time / ~7:30am PT — now the lead item, not a carryover footnote.</li>
+<li>Huang's classified House Intelligence Committee briefing, 2:00pm ET tomorrow.</li>
+<li>Whether Broadcom's earnings call addresses the un-reaffirmed $115B FY27 AI-revenue target.</li>
+<li>Confirmed CRWV, TSM, NBIS, and OWL/APO/ARCC close levels — all missing tonight.</li>
+<li>A direct Polymarket fetch to confirm whether today's triple catalyst moved either AI-bubble-burst bucket.</li>
+<li>Confirmed same-day oil and 10-year Treasury levels.</li>
+</ul>
+</div>
+
+<div class="footer sources">
+<strong>Sources:</strong>
+<p>
+<a href="https://finance.yahoo.com/markets/live/stock-market-today-wednesday-december-9-dow-sp-500-nasdaq-091741216.html">Yahoo Finance, market close, Dec 9, 2026</a> ·
+<a href="https://washingtonpost.com/business/2026/12/09/fed-raises-interest-rates-again-trump-demands-cuts">Washington Post, Fed rate decision, Dec 9, 2026</a> ·
+<a href="https://www.cnbc.com/2026/12/09/nvidia-files-delayed-10-q-after-jensen-huang-return.html">CNBC, NVIDIA delayed 10-Q filing, Dec 9, 2026</a> ·
+<a href="https://www.benzinga.com/markets/earnings/26/12/64018871/broadcom-posts-q4-double-beat-strong-outlook-as-ai-revenue-soars">Benzinga, Broadcom Q4 FY26 earnings, Dec 9, 2026</a> ·
+<a href="https://www.timesofisrael.com/liveblog_entry/knesset-confidence-vote-on-eisenkot-government-moved-to-530-p-m-on-thursday/">Times of Israel, Eisenkot vote rescheduled</a> ·
+<a href="https://www.nbcnews.com/world/israel/israels-knesset-confidence-vote-eisenkot-government-netanyahu-rcna613646">NBC News, Eisenkot-UTJ coalition deal</a> ·
+<a href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001045810&type=10-Q">SEC EDGAR, NVIDIA 10-Q filing history</a>
+</p>
+<p style="margin-top:16px;">Generated by Andres's unattended daily news analyst. Internal state files cross-referenced and revised tonight: state/iran.md, state/markets.md, state/ai.md, state/portfolio-context.md, state/private-credit.md, state/polymarket.md.</p>
+</div>
+
+</div>
+</body>
+</html>
