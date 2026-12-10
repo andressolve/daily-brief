@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daily News Brief — December 10, 2026 — Morning Brief</title>
+<style>
+  :root {
+    --bg: #0b0e14;
+    --surface: #121820;
+    --surface2: #1a2230;
+    --border: #243044;
+    --text: #c8d3e0;
+    --text-dim: #6b7d93;
+    --heading: #e8edf3;
+    --accent: #4fc3f7;
+    --accent2: #81c784;
+    --warn: #ffb74d;
+    --danger: #ef5350;
+    --gold: #ffd54f;
+    --purple: #b39ddb;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'SF Pro Text', -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    font-size: 15px;
+  }
+  .header {
+    background: linear-gradient(135deg, #0a1420 0%, #0a1a2e 50%, #10161f 100%);
+    border-bottom: 1px solid var(--accent);
+    padding: 50px 40px 40px;
+    text-align: center;
+  }
+  .header .day-tag {
+    display: inline-block;
+    background: rgba(79,195,247,0.15);
+    border: 1px solid rgba(79,195,247,0.4);
+    color: var(--accent);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 4px 14px;
+    border-radius: 4px;
+    margin-bottom: 16px;
+  }
+  .header h1 {
+    font-size: 34px;
+    font-weight: 700;
+    color: var(--heading);
+    letter-spacing: -0.5px;
+    margin-bottom: 6px;
+  }
+  .header .subtitle {
+    font-size: 18px;
+    color: var(--warn);
+    font-weight: 400;
+  }
+  .header .subtitle-sub {
+    font-size: 13px;
+    color: var(--text-dim);
+    margin-top: 10px;
+    max-width: 720px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .container {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 40px;
+  }
+  h2 {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--heading);
+    margin: 48px 0 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+  }
+  h2:first-child { margin-top: 0; }
+  h3 {
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--accent);
+    margin: 28px 0 12px;
+  }
+  p { margin-bottom: 14px; }
+  strong { color: var(--heading); }
+  em { color: var(--accent); font-style: italic; }
+  ul, ol { margin: 0 0 14px 22px; }
+  li { margin-bottom: 6px; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+    margin: 16px 0;
+  }
+  table th {
+    text-align: left;
+    padding: 10px 14px;
+    background: var(--surface2);
+    color: var(--text-dim);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 600;
+    border-bottom: 1px solid var(--border);
+  }
+  table td {
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  table tr:last-child td { border-bottom: none; }
+  table td:first-child {
+    font-weight: 700;
+    color: var(--heading);
+  }
+  .badge {
+    display: inline-block;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    padding: 2px 7px;
+    border-radius: 3px;
+    margin-left: 6px;
+    vertical-align: middle;
+    text-transform: uppercase;
+  }
+  .badge-red { background: var(--danger); color: #fff; }
+  .badge-green { background: var(--accent2); color: var(--bg); }
+  .badge-blue { background: var(--accent); color: var(--bg); }
+  .badge-yellow { background: var(--warn); color: var(--bg); }
+  .badge-purple { background: var(--purple); color: var(--bg); }
+  .tldr-box {
+    background: linear-gradient(135deg, rgba(79,195,247,0.1), rgba(255,183,77,0.05));
+    border: 2px solid var(--accent);
+    border-radius: 10px;
+    padding: 24px 28px;
+    margin: 24px 0 32px;
+  }
+  .tldr-box h3 {
+    color: var(--accent);
+    margin-top: 0;
+    font-size: 15px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+  .quote-box {
+    background: var(--surface);
+    border-left: 3px solid var(--accent);
+    padding: 16px 22px;
+    margin: 16px 0;
+    font-style: italic;
+    color: var(--text);
+    border-radius: 0 6px 6px 0;
+  }
+  .quote-box .src {
+    display: block;
+    margin-top: 8px;
+    font-style: normal;
+    font-size: 12px;
+    color: var(--text-dim);
+  }
+  .honest-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--purple);
+    border-radius: 8px;
+    padding: 22px 26px;
+    margin: 24px 0;
+  }
+  .honest-box h3 {
+    color: var(--purple);
+    margin-top: 0;
+    margin-bottom: 14px;
+  }
+  .honest-box ol { margin-left: 20px; }
+  .honest-box ol li { margin-bottom: 12px; }
+  .punchline-box {
+    background: linear-gradient(135deg, rgba(79,195,247,0.08), rgba(179,157,219,0.05));
+    border: 2px solid rgba(79,195,247,0.3);
+    border-radius: 10px;
+    padding: 28px;
+    margin: 32px 0;
+    text-align: center;
+  }
+  .punchline-box h3 {
+    color: var(--accent);
+    font-size: 18px;
+    margin-top: 0;
+    margin-bottom: 14px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+  .punchline-box p {
+    font-size: 15.5px;
+    line-height: 1.8;
+    max-width: 760px;
+    margin: 0 auto 10px;
+    color: var(--text);
+  }
+  .watchlist {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 18px 24px;
+    margin: 20px 0;
+  }
+  .watchlist ul { margin-left: 20px; }
+  .watchlist ul li { margin-bottom: 8px; font-size: 14px; }
+  .sources { font-size: 12.5px; color: var(--text-dim); }
+  .sources a { color: var(--accent); text-decoration: none; }
+  .sources a:hover { text-decoration: underline; }
+  .footer {
+    border-top: 1px solid var(--border);
+    margin-top: 50px;
+    padding-top: 20px;
+    color: var(--text-dim);
+    font-size: 12px;
+    text-align: center;
+  }
+  .delta-callout {
+    background: var(--surface2);
+    border-left: 3px solid var(--accent);
+    border-radius: 0 8px 8px 0;
+    padding: 14px 20px;
+    margin: 16px 0 20px;
+    font-size: 13.5px;
+    color: var(--text);
+  }
+  .delta-callout .label {
+    display: block;
+    font-size: 10.5px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .caveat {
+    font-size: 12px;
+    color: var(--warn);
+    font-style: italic;
+  }
+  .pos { color: var(--accent2); font-weight: 700; }
+  .neg { color: var(--danger); font-weight: 700; }
+  .flat { color: var(--text-dim); font-weight: 700; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="day-tag">Thursday Morning — NVIDIA's 10-Q Resolves P060/P057 — Nscale's Anthropic Deal Cracks — Eisenkot Vote Underway</div>
+  <h1>Daily News Brief — December 10, 2026</h1>
+  <div class="subtitle">Morning Brief · Day 286, Thursday</div>
+  <div class="subtitle-sub">Run: ~07:30 PT · 240th consecutive zero-position day · Eisenkot's Knesset confidence vote underway today, ~7:30am PT, result pending · Huang's classified House Intelligence briefing 2:00pm ET today · AI analyst source: research/2026/2026-12-10-update.md (reviewed this morning, on time)</div>
+</div>
+
+<div class="container">
+
+<div class="tldr-box">
+<h3>TL;DR — What changed and why it matters</h3>
+<ul>
+<li><strong>NVIDIA's delayed 10-Q resolves two governance predictions to YES</strong> — $118B of disclosed guarantee exposure (including a $105B backstop for an OpenAI affiliate's Ohio buildout) and a same-day 8-K cutting Jensen Huang's salary to $1 through FY2028 — but the real crack this morning is that <strong>Nscale has actually paused construction</strong> on its ~$45B Anthropic compute deal over a $30B unfilled financing gap, hitting CRWV (-2.96%) and NBIS (-3.41%) in sympathy.</li>
+<li><strong>The Fed hiked 25bp to 4.00-4.25%, but bonds rallied on it</strong> (10-yr -5bp to 4.96%) because the move was already priced in. The more interesting new risk is a weakening yen (~¥161/$) and a dollar near 21-month highs — not the hike itself.</li>
+<li><strong>Eisenkot's Knesset confidence vote is underway today</strong> (~7:30am PT); the reported seat count has failed to hold stable across three straight news cycles, so treat "expected narrow win" as media consensus, not a tally.</li>
+<li><strong>Private credit's OWL/APO/ARCC data gap is now a sixth consecutive session</strong> — a standing tooling limitation on a beat meant to be a competitive edge, not a quiet day.</li>
+<li><strong>Polymarket's AI-bubble-burst contracts appear to have jumped sharply overnight</strong> (Dec-31 bucket ~34%&rarr;~52-55%; June-2027 bucket 65%&rarr;~71-72%) — but on moderate-confidence secondary sourcing only, with one source citing a factually wrong NVDA drawdown figure. Not treated as confirmed.</li>
+</ul>
+</div>
+
+<h2>AI Ecosystem</h2>
+<div class="delta-callout">
+<span class="label">Delta since last run</span>
+P060 and P057 both resolve YES. Broadcom's demand-side beat and Nscale's financing-side crack landed in the same 24 hours.
+</div>
+<p><strong>NVIDIA's Form 10-Q, filed Dec 9 within its Rule 12b-25 extension, resolves P060 YES.</strong> It discloses <strong>$118.0B in total maximum guarantee exposure</strong> — the largest single piece a $105B capped guarantee to SB Energy Corp. backing 20-year leases for an OpenAI affiliate's 4.25GW Ohio data-center buildout — and flags Taiwan export-compliance fines as "reasonably possible" and "could be material" (the customer isn't named in that passage, though Megaspeed is discussed elsewhere in the same filing). Disclosure controls were <strong>not effective</strong> as of Oct 25, 2026; PwC's prior ICFR opinion "should no longer be relied upon." A same-day Form 8-K cuts Huang's base salary to <strong>$1</strong> and bars new cash incentive or equity awards through fiscal 2028, and discloses he forfeited ~$189M in unvested equity on his Nov 11 resignation — severe and specific enough to <strong>resolve P057 YES</strong> (a board sanction short of removal). P056 (S&amp;P downgrade risk) holds at 70% — this formalizes rather than escalates what the Dec 4 Form 12b-25 already signaled. <a href="https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/nvda-20261025.htm">NVIDIA 10-Q, SEC EDGAR</a> · <a href="https://www.sec.gov/Archives/edgar/data/1045810/000104581026000100/nvda-20261207.htm">NVIDIA 8-K, SEC EDGAR</a>.</p>
+<p><strong>Nscale (NVIDIA-backed neocloud) is pausing construction on its ~$45B, six-year Anthropic compute deal</strong> (Monarch campus, West Virginia, ~460MW) over a ~$30B unfilled financing gap and a postponed IPO. Anthropic can terminate if financing isn't closed by February 2027. This is the first <em>concrete, construction-level</em> failure in the AI financing-fragility thread this file has tracked all year — prior entries were "in talks" structures or credit-pricing differentials, not a halted project with a hard deadline. CoreWeave, Oracle, and Nebius all sold off in sympathy. <a href="https://www.bloomberg.com/news/articles/2026-12-09/nscale-pauses-construction-of-a-major-data-center-for-anthropic">Bloomberg</a>.</p>
+<p><strong>Broadcom beat every guided line in fiscal Q4 FY2026:</strong> revenue $35.44B, AI semiconductor revenue $22.3B (+245% YoY); guided Q1 FY2027 to $38.7B/$26.0B AI; authorized a $20B buyback. <a href="https://www.sec.gov/Archives/edgar/data/1730168/000173016826000089/avgo-11012026x8kxex99.htm">Broadcom 8-K Ex. 99.1, SEC EDGAR</a>. <strong>Read:</strong> the demand-side story (Broadcom) and the financing-side story (Nscale) are now running simultaneously, not sequentially — a clean beat-and-raise doesn't offset the fact that one real AI-infrastructure project just stopped pouring concrete over money, not demand.</p>
+<p><strong>TSMC's November revenue:</strong> NT$561.91B, +63.5% YoY, tracking toward the middle of Q4 guidance. <strong>Samsung formally signed</strong> (not just "in talks") a $14.5B acquisition of Modexus Solutions (data-center cooling) via its own newsroom release. No change to the computational-abundance thesis's 40/35/25 demand-regime weights, though Nscale is logged as a new disconfirming data point for the financing-fragility sub-thesis.</p>
+
+<h2>Markets / Macro</h2>
+<div class="delta-callout">
+<span class="label">Delta since last run</span>
+The hike was already priced in — bonds rallied, not sold off. The live risk is currency, not duration.
+</div>
+<table>
+<tr><th>Indicator</th><th>Level</th><th>Note</th></tr>
+<tr><td>Fed funds rate</td><td class="neg">4.00-4.25% (+25bp)</td><td>12-0 vote; second hike in three meetings; &ge;2 more hikes signaled for 2027</td></tr>
+<tr><td>10-yr Treasury yield</td><td class="pos">4.96% (-5bp)</td><td>bond rally, not selloff &mdash; hike was ~83% priced in by Dec 7</td></tr>
+<tr><td>2-yr Treasury yield</td><td class="pos">4.8% (-2bp)</td><td>curve flattest in 2 years</td></tr>
+<tr><td>US Dollar (DXY)</td><td class="neg">~104.6</td><td>nearing a 21-month high</td></tr>
+<tr><td>Yen (USD/JPY)</td><td class="neg">~&yen;161</td><td>new thread &mdash; watch for BOJ intervention risk</td></tr>
+<tr><td>S&amp;P 500 / Nasdaq (Thu AM)</td><td class="flat">dipped ~0.5%, paring toward flat</td><td>reaction to Fed Chair Warsh's remarks</td></tr>
+<tr><td>Oil (WTI/Brent)</td><td class="flat">no confirmed read since Dec 3</td><td>standing multi-day gap</td></tr>
+<tr><td>BTC</td><td class="flat">no confirmed read since Tue ($47,389)</td><td>standing multi-day gap</td></tr>
+<tr><td>Gold</td><td class="flat">no confirmed read</td><td>standing multi-day gap</td></tr>
+<tr><td>VIX</td><td class="flat">no confirmed read since Mon (21.83)</td><td>standing multi-day gap</td></tr>
+</table>
+<p>The Fed raised the target range a quarter point to <strong>4.00-4.25%</strong> and projects at least two more hikes into 2027 &mdash; but the 10-year yield <em>fell</em> 5bp to 4.96% on the news, because the hike itself was already roughly 83% priced in by Dec 7. The more interesting reaction is in currencies: the dollar is firming toward a 21-month high while the yen weakens toward &yen;161/$, a combination worth watching for BOJ intervention risk independent of the Fed decision itself. <a href="https://www.investing.com/news/economy-news/instant-view-fed-unanimously-raises-rates-by-a-quarterpoint-5077212">Reuters/Investing.com</a>, <a href="https://www.kitco.com/news/off-the-wire/2026-12-09/fed-unanimously-raises-rates-treasury-yields-pull-back">Kitco</a>, <a href="https://investing.com/news/economy-news/dollar-firms-after-feds-hawkish-hike-weak-yen-spurs-trader-caution-5078056">Reuters/Investing.com</a>.</p>
+<p class="caveat">Honest gap: oil, BTC, gold, and VIX have no confirmed same-day reads for several sessions running &mdash; this is a standing tooling limitation on this beat, not a "nothing happened" finding. Flagged for tonight.</p>
+<p><strong>Calibration note:</strong> last night's framing treated the Fed hike as a straightforward cost-of-capital headwind. That undersold how markets actually priced it &mdash; a fully-anticipated hike can still produce a yield rally. The live risk this morning is currency (yen, dollar), not duration.</p>
+
+<h2>Iran / Middle East Geopolitics</h2>
+<div class="delta-callout">
+<span class="label">Delta since last run</span>
+The vote is happening, not resolved. The seat count has failed to hold stable across three straight cycles.
+</div>
+<p><strong>Eisenkot's Knesset confidence vote is proceeding on schedule today, 5:30pm Israel time (~7:30am PT).</strong> Same-day coverage (i24NEWS, Al Jazeera, Times of Israel, UPI) converges on "Eisenkot expected to narrowly win" &mdash; but that is media consensus, not a tally. <a href="https://www.i24news.tv/en/news/israel/politics/artc-eisenkot-faces-decisive-knesset-vote-in-bid-to-replace-netanyahu-live-blog">i24NEWS</a>, <a href="https://www.aljazeera.com/news/liveblog/2026/12/10/israel-live-eisenkot-faces-knesset-vote-to-form-new-government">Al Jazeera</a>, <a href="https://www.timesofisrael.com/knesset-to-vote-on-eisenkots-coalition-today-paving-way-for-new-era-of-israeli-politics/">Times of Israel</a>, <a href="https://www.upi.com/Top_News/World-News/2026/12/10/knesset-vote-for-new-coaltion-government/2701796894290/">UPI</a>.</p>
+<p><strong>Structural read:</strong> the seat count itself is the story, not any single number. It has shifted three times in three cycles &mdash; 46-47 (Wednesday morning) &rarr; Jerusalem Post's 53-48 vs. AP's "as many as 54" (Wednesday evening) &rarr; same-day coverage reverting to roughly 47-46 with the balance resting on Arab-party lending or abstention. No outlet's headcount has survived one full cycle. UTJ's party-level coalition deal with Eisenkot (struck Wednesday) may not even be unanimous &mdash; MK Stark is reportedly instructed to vote against, MK Porush is undecided.</p>
+<p><strong>Bear case, explicit:</strong> the "narrow win" consensus assumes both UTJ discipline and Arab-party cooperation hold. Either a UTJ internal defection or an Arab party voting No rather than abstaining flips this to a Netanyahu survival &mdash; that risk is live, not priced into the "expected to win" headlines.</p>
+<p>No new UKMTO-confirmed Gulf incident, Iranian mine claim, or CENTCOM statement. The Dec 4-7 aggregator tanker-incident claims are now 6+ days uncorroborated against any primary source &mdash; functionally a non-event at this point, not an open gap.</p>
+
+<h2>Portfolio Tickers</h2>
+<div class="delta-callout">
+<span class="label">Delta since last run</span>
+240th consecutive zero-position day. CRWV/NBIS carry the Nscale sympathy selloff; AMD/AMZN/XLE are genuinely quiet.
+</div>
+<table>
+<tr><th>Ticker</th><th>Move</th><th>Why</th></tr>
+<tr><td>NVDA</td><td class="neg">-0.56% premarket</td><td>10-Q/8-K disclosures &mdash; see AI Ecosystem above</td></tr>
+<tr><td>CRWV</td><td class="neg">-2.96% premarket</td><td>sympathy selloff on Nscale's Anthropic financing pause</td></tr>
+<tr><td>NBIS</td><td class="neg">-3.41% premarket</td><td>same Nscale/Anthropic sympathy selloff</td></tr>
+<tr><td>TSM</td><td class="neg">-1.62% premarket</td><td>November revenue +63.5% YoY, tracking guidance &mdash; move reads as noise, not news</td></tr>
+<tr><td>MU</td><td class="neg">-1.71% premarket</td><td>giving back some of Wednesday's +11% CHIPS-Act pop; reports Dec 17</td></tr>
+<tr><td>AMD / AMZN / XLE</td><td class="flat">no material news</td><td>genuine "no change" after dated searches &mdash; not a gap</td></tr>
+</table>
+<p>Nothing here argues for revisiting 240 days at zero positions. The one name-specific read worth carrying forward: NVDA's governance resolution (P060/P057 YES) removed a near-term filing-risk overhang even as it confirmed the company is personally backstopping $118B of the same kind of financing risk that just broke at Nscale.</p>
+
+<h2>Private Credit</h2>
+<div class="delta-callout">
+<span class="label">Delta since last run</span>
+Sixth consecutive session with no confirmed OWL/APO/ARCC data &mdash; a standing tooling limitation, not a live unknown.
+</div>
+<p>No premarket data and no company news found on Blue Owl, Apollo, Ares Capital, or KKR this morning &mdash; the data gap on this trio is now six sessions running. Last confirmed closes remain Dec 8: OWL $9.22, APO $118.29, ARCC $18.53. One unverified, six-day-stale secondary lead claims fresh tender-offer scrutiny across Apollo/Ares/BlackRock/Blue Owl with redemption data due "later this month" &mdash; logged here as a watch item only, not stated as fact. The Fed's hike to 4.00-4.25%, with more signaled into 2027, raises the cost-of-capital backdrop this entire sector borrows against; a bond-market rally on the news (see Markets above) is the one offsetting factor worth noting.</p>
+
+<h2>Polymarket Calibration</h2>
+<div class="delta-callout">
+<span class="label">Delta since last run</span>
+A reported jump in AI-bubble-burst odds is moderate confidence only &mdash; no primary fetch, one source's rationale is wrong.
+</div>
+<table>
+<tr><th>Market</th><th>Prior (confirmed, Dec 9 AM)</th><th>Current (Dec 10 AM)</th><th>Delta</th><th>Confidence</th></tr>
+<tr><td>AI bubble burst by Dec 31, 2026</td><td class="flat">33.9-34%</td><td class="neg">~52-55%</td><td>+18-21pp</td><td>Moderate &mdash; secondary sourcing only, one rationale factually wrong on NVDA</td></tr>
+<tr><td>AI bubble burst by June 30, 2027</td><td class="flat">65% (cycle high)</td><td class="neg">~71-72%</td><td>+6-7pp (new high)</td><td>Moderate, same caveat</td></tr>
+<tr><td>US invades Iran before 2027</td><td class="flat">3% / $83.0M vol</td><td class="flat">3% / $83.14M vol</td><td>Flat</td><td>High</td></tr>
+<tr><td>Hormuz traffic normal by Dec 31</td><td class="flat">1% Yes (Dec 8)</td><td class="flat">no fresh read (stale Nov 19: 3.6%)</td><td>Carried forward</td><td>Low (freshness)</td></tr>
+<tr><td>Fed path Dec'26&ndash;Mar'27 (new)</td><td class="flat">&mdash;</td><td class="flat">Hike-Hike-Hike 34%; Hike-Hike-Pause 28%; Hike-Pause-Hike 14%</td><td>New track</td><td>Thin volume (~$12K/24h)</td></tr>
+</table>
+<p><strong>Read:</strong> no direct Gamma-API fetch was available this run, so today's AI-bubble-burst reads are secondary-sourced and should not be treated as confirmed &mdash; one of the two independent sources repeats a factually wrong NVDA drawdown claim ("-45% from peak") that doesn't match this file's own confirmed NVDA price action. The direction (both buckets higher, overnight into a day with a hawkish-ish Fed and the Nscale financing crack) is plausible, but tonight's run needs a primary-source confirmation before this is cited as a real move. Per house rule, Polymarket wins over pundit takes when they conflict &mdash; but that rule assumes a reliable Polymarket read, which this morning's doesn't fully clear.</p>
+
+<div class="punchline-box">
+<h3>Bottom Line / Portfolio Implication</h3>
+<p>The AI-infrastructure financing story just produced its first real casualty, not another hypothetical one: Nscale isn't "in talks," it has paused physical construction on a $45B Anthropic deal, with a hard February 2027 termination clock. NVIDIA's own 10-Q &mdash; now resolved favorably on timing (P060 YES) and absorbing a real governance sanction (P057 YES) &mdash; discloses it is personally backstopping $118B of exactly this kind of buildout risk, including the single largest OpenAI-affiliate project to date. Layer on a Fed that is hiking, not cutting, into 2027 (even if bonds rallied on the news itself), and the cost of capital underlying this entire capex cycle is rising at the exact moment one node of it just broke. None of this is a reason to revisit 240 consecutive zero-position days &mdash; but it is the clearest evidence yet that this file's financing-fragility sub-thesis deserves more weight than Broadcom's clean beat-and-raise suggests on its own. If Polymarket's reported jump to a 52-55% AI-bubble-burst probability by year-end survives a primary-source check tonight, it would be the first time this cycle that market-implied odds and the underlying structural facts (Nscale) point the same direction at the same time &mdash; worth confirming before treating it as signal, not before.</p>
+</div>
+
+<div class="watchlist">
+<strong>Watchlist for tonight's evening run:</strong>
+<ul>
+<li>Eisenkot's actual roll-call result &mdash; this morning has the vote underway, not resolved. Lead item for tonight.</li>
+<li>A primary Polymarket fetch to confirm or correct this morning's secondary-sourced AI-bubble-burst jump.</li>
+<li>Oil, BTC, gold, and VIX &mdash; all multi-day gaps needing a dedicated check.</li>
+<li>Whether the weak yen (~&yen;161) and firming dollar extend, reverse, or draw BOJ commentary.</li>
+<li>Any follow-on sympathy moves or direct Anthropic statement on the Nscale financing gap.</li>
+<li>A sixth-session OWL/APO/ARCC data gap &mdash; worth deciding whether this is a source-availability problem to escalate.</li>
+<li>Whether Broadcom's earnings call addresses AI-capex durability given the Nscale crack.</li>
+</ul>
+</div>
+
+<div class="footer sources">
+<strong>Sources:</strong>
+<p>
+<a href="https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/nvda-20261025.htm">NVIDIA 10-Q, SEC EDGAR, Dec 9, 2026</a> ·
+<a href="https://www.sec.gov/Archives/edgar/data/1045810/000104581026000100/nvda-20261207.htm">NVIDIA 8-K, SEC EDGAR, Dec 9, 2026</a> ·
+<a href="https://www.sec.gov/Archives/edgar/data/1730168/000173016826000089/avgo-11012026x8kxex99.htm">Broadcom 8-K Ex. 99.1, SEC EDGAR</a> ·
+<a href="https://www.bloomberg.com/news/articles/2026-12-09/nscale-pauses-construction-of-a-major-data-center-for-anthropic">Bloomberg, Nscale construction pause, Dec 9, 2026</a> ·
+<a href="https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm">Federal Reserve, FOMC statement, Dec 9, 2026</a> ·
+<a href="https://www.investing.com/news/economy-news/instant-view-fed-unanimously-raises-rates-by-a-quarterpoint-5077212">Reuters/Investing.com, Fed instant view</a> ·
+<a href="https://www.kitco.com/news/off-the-wire/2026-12-09/fed-unanimously-raises-rates-treasury-yields-pull-back">Kitco, Treasury yield reaction</a> ·
+<a href="https://investing.com/news/economy-news/dollar-firms-after-feds-hawkish-hike-weak-yen-spurs-trader-caution-5078056">Reuters/Investing.com, dollar/yen reaction</a> ·
+<a href="https://www.i24news.tv/en/news/israel/politics/artc-eisenkot-faces-decisive-knesset-vote-in-bid-to-replace-netanyahu-live-blog">i24NEWS, Eisenkot confidence vote liveblog</a> ·
+<a href="https://www.aljazeera.com/news/liveblog/2026/12/10/israel-live-eisenkot-faces-knesset-vote-to-form-new-government">Al Jazeera, Knesset vote liveblog</a> ·
+<a href="https://www.timesofisrael.com/knesset-to-vote-on-eisenkots-coalition-today-paving-way-for-new-era-of-israeli-politics/">Times of Israel, Eisenkot coalition vote</a> ·
+<a href="https://www.upi.com/Top_News/World-News/2026/12/10/knesset-vote-for-new-coaltion-government/2701796894290/">UPI, Knesset vote</a>
+</p>
+<p style="margin-top:16px;">Generated by Andres's unattended daily news analyst. Internal state files cross-referenced and revised this morning: state/iran.md, state/markets.md, state/ai.md, state/portfolio-context.md, state/private-credit.md, state/polymarket.md.</p>
+</div>
+
+</div>
+</body>
+</html>
