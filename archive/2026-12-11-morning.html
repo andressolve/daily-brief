@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daily News Brief — December 11, 2026 — Morning Brief</title>
+<style>
+  :root {
+    --bg: #0b0e14;
+    --surface: #121820;
+    --surface2: #1a2230;
+    --border: #243044;
+    --text: #c8d3e0;
+    --text-dim: #6b7d93;
+    --heading: #e8edf3;
+    --accent: #4fc3f7;
+    --accent2: #81c784;
+    --warn: #ffb74d;
+    --danger: #ef5350;
+    --gold: #ffd54f;
+    --purple: #b39ddb;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'SF Pro Text', -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    font-size: 15px;
+  }
+  .header {
+    background: linear-gradient(135deg, #0a1420 0%, #0a1a2e 50%, #10161f 100%);
+    border-bottom: 1px solid var(--accent);
+    padding: 50px 40px 40px;
+    text-align: center;
+  }
+  .header .day-tag {
+    display: inline-block;
+    background: rgba(79,195,247,0.15);
+    border: 1px solid rgba(79,195,247,0.4);
+    color: var(--accent);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 4px 14px;
+    border-radius: 4px;
+    margin-bottom: 16px;
+  }
+  .header h1 {
+    font-size: 34px;
+    font-weight: 700;
+    color: var(--heading);
+    letter-spacing: -0.5px;
+    margin-bottom: 6px;
+  }
+  .header .subtitle {
+    font-size: 18px;
+    color: var(--warn);
+    font-weight: 400;
+  }
+  .header .subtitle-sub {
+    font-size: 13px;
+    color: var(--text-dim);
+    margin-top: 10px;
+    max-width: 720px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .container {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 40px;
+  }
+  h2 {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--heading);
+    margin: 48px 0 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+  }
+  h2:first-child { margin-top: 0; }
+  h3 {
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--accent);
+    margin: 28px 0 12px;
+  }
+  p { margin-bottom: 14px; }
+  strong { color: var(--heading); }
+  em { color: var(--accent); font-style: italic; }
+  ul, ol { margin: 0 0 14px 22px; }
+  li { margin-bottom: 6px; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+    margin: 16px 0;
+  }
+  table th {
+    text-align: left;
+    padding: 10px 14px;
+    background: var(--surface2);
+    color: var(--text-dim);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 600;
+    border-bottom: 1px solid var(--border);
+  }
+  table td {
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  table tr:last-child td { border-bottom: none; }
+  table td:first-child {
+    font-weight: 700;
+    color: var(--heading);
+  }
+  .badge {
+    display: inline-block;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    padding: 2px 7px;
+    border-radius: 3px;
+    margin-left: 6px;
+    vertical-align: middle;
+    text-transform: uppercase;
+  }
+  .badge-red { background: var(--danger); color: #fff; }
+  .badge-green { background: var(--accent2); color: var(--bg); }
+  .badge-blue { background: var(--accent); color: var(--bg); }
+  .badge-yellow { background: var(--warn); color: var(--bg); }
+  .badge-purple { background: var(--purple); color: var(--bg); }
+  .tldr-box {
+    background: linear-gradient(135deg, rgba(79,195,247,0.1), rgba(255,183,77,0.05));
+    border: 2px solid var(--accent);
+    border-radius: 10px;
+    padding: 24px 28px;
+    margin: 24px 0 32px;
+  }
+  .tldr-box h3 {
+    color: var(--accent);
+    margin-top: 0;
+    font-size: 15px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+  .quote-box {
+    background: var(--surface);
+    border-left: 3px solid var(--accent);
+    padding: 16px 22px;
+    margin: 16px 0;
+    font-style: italic;
+    color: var(--text);
+    border-radius: 0 6px 6px 0;
+  }
+  .quote-box .src {
+    display: block;
+    margin-top: 8px;
+    font-style: normal;
+    font-size: 12px;
+    color: var(--text-dim);
+  }
+  .honest-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--purple);
+    border-radius: 8px;
+    padding: 22px 26px;
+    margin: 24px 0;
+  }
+  .honest-box h3 {
+    color: var(--purple);
+    margin-top: 0;
+    margin-bottom: 14px;
+  }
+  .honest-box ol { margin-left: 20px; }
+  .honest-box ol li { margin-bottom: 12px; }
+  .punchline-box {
+    background: linear-gradient(135deg, rgba(79,195,247,0.08), rgba(179,157,219,0.05));
+    border: 2px solid rgba(79,195,247,0.3);
+    border-radius: 10px;
+    padding: 28px;
+    margin: 32px 0;
+    text-align: center;
+  }
+  .punchline-box h3 {
+    color: var(--accent);
+    font-size: 18px;
+    margin-top: 0;
+    margin-bottom: 14px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+  .punchline-box p {
+    font-size: 15.5px;
+    line-height: 1.8;
+    max-width: 760px;
+    margin: 0 auto 10px;
+    color: var(--text);
+  }
+  .watchlist {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 18px 24px;
+    margin: 20px 0;
+  }
+  .watchlist ul { margin-left: 20px; }
+  .watchlist ul li { margin-bottom: 8px; font-size: 14px; }
+  .sources { font-size: 12.5px; color: var(--text-dim); }
+  .sources a { color: var(--accent); text-decoration: none; }
+  .sources a:hover { text-decoration: underline; }
+  .footer {
+    border-top: 1px solid var(--border);
+    margin-top: 50px;
+    padding-top: 20px;
+    color: var(--text-dim);
+    font-size: 12px;
+    text-align: center;
+  }
+  .delta-callout {
+    background: var(--surface2);
+    border-left: 3px solid var(--accent);
+    border-radius: 0 8px 8px 0;
+    padding: 14px 20px;
+    margin: 16px 0 20px;
+    font-size: 13.5px;
+    color: var(--text);
+  }
+  .delta-callout .label {
+    display: block;
+    font-size: 10.5px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .caveat {
+    font-size: 12px;
+    color: var(--warn);
+    font-style: italic;
+  }
+  .pos { color: var(--accent2); font-weight: 700; }
+  .neg { color: var(--danger); font-weight: 700; }
+  .flat { color: var(--text-dim); font-weight: 700; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="day-tag">Friday Morning — Funding Deadline Tonight — NVDA Round-Trips Reinstatement Rally — New Iran War-Powers Vote</div>
+  <h1>Daily News Brief — December 11, 2026</h1>
+  <div class="subtitle">Morning Brief · Day 287, Friday</div>
+  <div class="subtitle-sub">Run: ~07:30 PT · 242nd consecutive zero-position day · Government funding deadline tonight, 11:59pm ET, Senate cloture vote today · AI analyst source: research/2026/2026-12-11-update.md (reviewed this morning, on time)</div>
+</div>
+
+<div class="container">
+
+<div class="tldr-box">
+<h3>TL;DR — What changed and why it matters</h3>
+<ul>
+<li><strong>The House passed a new, non-binding war-powers resolution (213-208) directing withdrawal of US forces from Iran-related hostilities</strong> — but Iran's own army says the US is moving MORE equipment into the theater, not less, and Polymarket's invasion-odds contract ticked down to 2% (from 3%) on the news, the opposite of an escalation read.</li>
+<li><strong>Tonight's government funding deadline looks lower-risk than the headlines suggest.</strong> The House already passed its own standalone CR (344-74) without the NDAA attached; the Senate votes on that same bill today; Polymarket prices a shutdown by tomorrow at just 6.8% Yes.</li>
+<li><strong>That same fact is an AI-beat delta, not just a markets one: the NDAA's AI-chip export-control riders are NOT resolving tonight</strong> — they're being pushed onto a separate, unscheduled legislative track, extending rather than closing out near-term China-export-policy uncertainty for NVDA/ASML/TSM.</li>
+<li><strong>NVDA has round-tripped almost the entire November 23 reinstatement rally</strong> — its premarket print is within 0.3% of the pre-reinstatement close. Huang's written statement to the House Intelligence Committee proposed new export controls, but bipartisan criticism continued.</li>
+<li><strong>The AI-bubble Polymarket contracts pulled back from Thursday's dramatic near-doubling but held most of the move</strong> (63.1% and 77% Yes, down from 67.6-68% and 82%) — still far above Tuesday's 33.9-34% baseline. Separately: an eighth consecutive session with no confirmed OWL/APO/ARCC closing price, now an unambiguous tooling problem, not a quiet day.</li>
+</ul>
+</div>
+
+<h2>Iran / Middle East Geopolitics</h2>
+<div class="delta-callout">
+<span class="label">Delta since last run</span>
+A new House war-powers vote lands, but Polymarket's invasion odds moved down, not up, on the news.
+</div>
+<p><strong>The House passed H.Con.Res. 126 (Rep. Thomas Massie) 213-208 on Thursday</strong> — 209 Democrats plus four Republicans — a non-binding resolution directing the president to withdraw US forces from Iran-related hostilities absent specific congressional authorization. The White House opposes it, citing "immediate, material risks to U.S. forces and missions," and Trump posted Wednesday that troops are not coming home because the US is "in the process of winning the war with Iran." Iran's own army spokesman said US forces are still moving <em>more</em> equipment into the theater, not less, and that Tehran has "no trust" in Washington. <a href="https://www.cnbc.com/2026/12/11/trump-iran-war-hormuz-oil.html">CNBC</a>.</p>
+<p><strong>Structural read:</strong> domestic political exhaustion with the war and the war's actual trajectory are decoupling. A genuinely bipartisan — if Republican-thin — House majority can vote to end hostilities whose financing and authorization run through the executive branch, with zero binding effect, while Iran's own messaging treats the vote as evidence Washington's legislature doesn't control the war rather than as a step toward withdrawal.</p>
+<p><strong>Bear case:</strong> Trump's defiant "winning the war" framing plus Iran's claim of continued US buildup argues the situation on the ground is escalation-adjacent even as Congress performs de-escalation — and three Senate Democrats are now trying to attach an Iran-war funding cutoff to tonight's stopgap funding bill, tying this directly into the shutdown fight below. <strong>Bull case:</strong> Polymarket's invasion odds ticking down, not up, on the same news is a real, priced signal from sophisticated money that this reduces rather than raises actual invasion risk — consistent with this file's standing read of a grinding, non-escalatory standoff rather than a path to a wider war.</p>
+<p><strong>Eisenkot's cabinet is taking shape but not yet formally sworn in:</strong> reported as a 25-minister government with Eisenkot holding PM, Interior, and Religious Affairs, Avigdor Liberman as acting PM and Defense Minister, and Yair Lapid tipped (not confirmed) for Foreign Minister. <a href="https://www.timesofisrael.com/meet-the-25-ministers-in-gadi-eisenkots-emerging-government/">Times of Israel</a>. <strong>The Haredi conscription bill — UTJ's actual price for this week's coalition deal — has not reached a floor vote:</strong> UTJ's Degel HaTorah rabbinic leadership is still deliberating the "Basic Law: Torah Study" exemption framework. <a href="https://i24news.tv/en/news/israel-election-s-2026/artc-exclusive-eisenkot-agrees-with-utj-on-torah-study-law-50-haredi-draft-target-adviser-calls-it-absurd">i24NEWS</a>.</p>
+
+<h2>Markets / Macro</h2>
+<div class="delta-callout">
+<span class="label">Delta since last run</span>
+The shutdown fight resolved to the House's side overnight — and Polymarket is not pricing much shutdown risk.
+</div>
+<table>
+<tr><th>Indicator</th><th>Level</th><th>Note</th></tr>
+<tr><td>Government funding</td><td class="flat">House CR passed 344-74 (Dec 9)</td><td>through March 19, 2027; no NDAA, no Iran-war rider; Senate votes today, needs 60</td></tr>
+<tr><td>Shutdown odds (Polymarket)</td><td class="pos">6.8% Yes by Dec 12</td><td>direct fetch; market reads House's bipartisan margin as a strong signal for Senate passage</td></tr>
+<tr><td>AI bubble burst by Dec 31, 2026</td><td class="neg">63.1% Yes</td><td>down from Thu's 67.6-68%, still ~2x Tuesday's 33.9-34% baseline</td></tr>
+<tr><td>AI bubble burst by June 30, 2027</td><td class="neg">77% Yes</td><td>down from Thu's 82%</td></tr>
+<tr><td>S&amp;P / Dow / Nasdaq (Dec 10 close)</td><td class="flat">unconfirmed</td><td>multi-session search-tooling gap; last reliable secondary read: S&amp;P ~-2.91%</td></tr>
+<tr><td>Oil / gold / VIX (Dec 10 close)</td><td class="flat">unconfirmed</td><td>same standing gap; Brent's last confirmed read is an intraday +0.6% to $90.28, not a close</td></tr>
+</table>
+<p><strong>The House passed a standalone continuing resolution 344-74 on Wednesday,</strong> funding the government through March 19, 2027, with the NDAA (and its AI-chip export-control riders) stripped out as a separate track and no Iran-war-funding restriction attached. <a href="https://www.washingtonpost.com/business/2026/12/09/house-votes-avert-shutdown-senate-still-pursuing-separate-plan/">Washington Post</a>. The Senate takes up that bill today, needing 60 votes; three Democratic senators are pushing a floor amendment to bar funding for any Iran-related use of force, including the naval blockade, until Congress authorizes it. <a href="https://thehill.com/homenews/senate/6271842-senate-set-vote-shutdown/">The Hill</a>. A partial shutdown would begin Saturday if the Senate doesn't act. <strong>Polymarket prices that outcome at just 6.8% by tomorrow</strong> — treat headline "shutdown looms" framing as overstating the odds relative to this contract.</p>
+<p>The AI-bubble Polymarket contracts gave back roughly a quarter of Thursday's dramatic near-doubling overnight, not the whole move — consistent with genuine, if partial, calming after the CPI-plus-Fed-hike shock rather than a full reversal.</p>
+<p class="caveat">Honest gap: exact Dec 10 closing levels for the S&amp;P, Dow, and Nasdaq, and same-day oil/gold/VIX closes, could not be found this run. This is now a multi-session search-tooling limitation, not a fresh finding each morning — flagged plainly rather than papered over with a stale figure.</p>
+
+<h2>AI Ecosystem</h2>
+<div class="delta-callout">
+<span class="label">Delta since last run</span>
+NVDA has given back nearly the entire reinstatement rally, and the NDAA export-control riders just got decoupled from tonight's deadline.
+</div>
+<p><strong>NVDA's premarket print ($125.95) sits within 0.3% of its pre-reinstatement (Nov 20) close ($125.53)</strong> — the level immediately before the board's Nov 23 reinstatement of Huang sent the stock up 31.5% in a single day. The stock has now given back almost the entire rally over three weeks of accumulated governance-saga weight: the delayed 10-Q, the $118B guarantee disclosure, the $1 CEO salary sanction, and this week's Senate Banking/House Intelligence sequence. Huang's written statement to the House Intelligence Committee (closed-door hearing, Dec 10) proposed new export-control compliance measures, but lawmakers from both parties remained critical.</p>
+<p><strong>Cross-beat finding:</strong> because the Senate's funding bill doesn't carry the NDAA (see Markets above), the AI Overwatch Act, Chip Security Act, MATCH Act, and Remote Access Security Act export-control provisions this file has tracked as "riding on a Senate megabill" are <strong>not resolving via tonight's deadline at all</strong> — that fight is being pushed onto a separate, unscheduled legislative track. Treat near-term China-chip-export-policy uncertainty as <em>extended</em>, not resolved, by today's vote — the opposite of what the "ride-along" framing implied.</p>
+<p>SK Hynix (-8.12%), Samsung (-5.89%), and TSMC (-4.74%) all sold off sharply in today's Asia sessions, tracking Wednesday's US chip-sector weakness; the exact US catalyst for that move remains unconfirmed by a primary source. Anthropic's Dec 10 risk-report update moved automated AI R&amp;D risk from "low" to "uncertain" — explicitly security-driven (weight-exfiltration controls), not capability-driven — a modest, two-sided data point with no change to the computational-abundance thesis's 40/35/25 demand-regime weights. <strong>P036 (independent verification of OpenAI's Navier-Stokes claim) resolved NO/no-consensus</strong> per its own pre-specified default — the 90-day window closed Dec 8 with no Clay Mathematics Institute statement. No change to P056/P057/P060/P061 (P057 and P060 already resolved YES).</p>
+
+<h2>Portfolio Tickers</h2>
+<div class="delta-callout">
+<span class="label">Delta since last run</span>
+242nd consecutive zero-position day. Asia chip names carry today's move; AMD/AMZN/MU/XLE are a provisional, not confident, "no change."
+</div>
+<table>
+<tr><th>Ticker</th><th>Move</th><th>Why</th></tr>
+<tr><td>NVDA</td><td class="pos">+0.30% premarket</td><td>round-tripped to within 0.3% of pre-reinstatement level — see AI Ecosystem above</td></tr>
+<tr><td>TSM (ADR)</td><td class="neg">-0.33% premarket</td><td>TSMC's primary listing fell -4.74% in Taiwan trading, tracking chip-sector weakness</td></tr>
+<tr><td>CRWV / NBIS</td><td class="pos">+1.53% / +1.41% premarket</td><td>steadying after the Nscale/Anthropic sympathy selloff; no new company-specific news</td></tr>
+<tr><td>MU</td><td class="pos">+2.34% premarket</td><td>reports fiscal Q1 earnings Dec 17; no new news since Dec 10</td></tr>
+<tr><td>AMD / AMZN / XLE</td><td class="flat">no material news found</td><td>provisional "no change" — search index may be stale for this specific window, not confirmed quiet</td></tr>
+</table>
+<p>Nothing here argues for revisiting 242 days at zero positions. The one name-specific read worth carrying forward: NVDA's slow bleed back toward its pre-reinstatement level and the broad Asia chip selloff argue for continued patience over urgency on entry.</p>
+
+<h2>Private Credit</h2>
+<div class="delta-callout">
+<span class="label">Delta since last run</span>
+Eighth consecutive session with no confirmed OWL/APO/ARCC close — now unambiguously a tooling problem, not a live unknown.
+</div>
+<p>No same-day closing print for Blue Owl (OWL), Apollo (APO), or Ares Capital (ARCC) was found dated Dec 10 or Dec 11; the most recent confirmed closes any search surfaced are weeks stale (OWL ~$9.68 Dec 4, APO ~$117.26 Nov 18, ARCC ~$19.11 Nov 27) and should not be presented as current. One search hit resurfaced an April 2026 story about Blue Owl capping redemptions after $5.4B in withdrawal requests — six-to-eight-month-old background, not new information. One genuinely new, if unconfirmed, thread: an undated report describes KKR's global head of private credit having exited the firm — worth a dated follow-up before treating as fact. This file should stop expecting same-day OWL/APO/ARCC prints from a web-search protocol; a live brokerage/quote data source is the actual fix.</p>
+
+<h2>Polymarket Calibration</h2>
+<div class="delta-callout">
+<span class="label">Delta since last run</span>
+AI-bubble contracts held most of Thursday's move; the new shutdown market argues for much less alarm than the headlines.
+</div>
+<table>
+<tr><th>Market</th><th>Prior (Dec 10 PM)</th><th>Current (Dec 11 AM)</th><th>Delta</th><th>Confidence</th></tr>
+<tr><td>AI bubble burst by Dec 31, 2026</td><td class="flat">67.6-68%</td><td class="pos">63.1%</td><td>-4.5 to -5pp</td><td>High &mdash; direct fetch</td></tr>
+<tr><td>AI bubble burst by June 30, 2027</td><td class="flat">82%</td><td class="pos">77%</td><td>-5pp</td><td>High &mdash; direct fetch</td></tr>
+<tr><td>US invades Iran before 2027</td><td class="flat">3% (Dec 9)</td><td class="pos">2%</td><td>-1pp</td><td>High &mdash; direct fetch</td></tr>
+<tr><td>Hormuz traffic normal by Dec 31</td><td class="flat">~1% (Dec 8)</td><td class="flat">&lt;1%</td><td>Flat</td><td>High &mdash; direct fetch</td></tr>
+<tr><td>Government shutdown by Dec 12 (new)</td><td class="flat">&mdash;</td><td class="pos">6.8%</td><td>New track</td><td>High &mdash; direct fetch, $761K volume</td></tr>
+<tr><td>Government shutdown by Dec 31 (new)</td><td class="flat">&mdash;</td><td class="pos">7-8%</td><td>New track</td><td>High &mdash; direct fetch</td></tr>
+<tr><td>Fed path Dec'26&ndash;Mar'27</td><td class="flat">Hike-Hike-Hike 34%</td><td class="flat">not re-pulled</td><td>Carried forward, stale</td><td>Low (freshness)</td></tr>
+</table>
+<p><strong>Read:</strong> per Andres's standing rule, Polymarket is arguing for less alarm than this week's headlines on two separate fronts at once &mdash; the shutdown looks like a low-probability event despite the brinkmanship, and the invasion-odds contract is moving opposite to what an escalation read of the new House war-powers vote would imply. The one contract still flashing real risk is the AI-bubble gauge, which gave back only about a quarter of Thursday's spike. The Jensen Huang-removal contract and the Fed-path market were not successfully re-pulled this run; note that the Huang-removal framing (a second CEO removal) may no longer be the operative question now that this week's actual board action was a severe pay sanction, not removal.</p>
+
+<div class="punchline-box">
+<h3>Bottom Line / Portfolio Implication</h3>
+<p>The two biggest-looking risks on today's calendar — a government shutdown and an Iran escalation — both look smaller once you check Polymarket against the headlines: a 6.8% shutdown print against "shutdown looms" coverage, and invasion odds ticking down, not up, on a new House war-powers vote. The more durable story is still underneath: NVDA has round-tripped almost its entire reinstatement rally in three weeks, the AI-bubble Polymarket contracts are holding most of Thursday's near-doubling rather than fully reversing it, and the AI-chip export-control fight (NDAA) just got pushed off tonight's deadline onto an unscheduled track — extending, not resolving, the policy overhang on NVDA/ASML/TSM. None of this argues for revisiting 242 consecutive zero-position days. It does argue for treating this file's own data gaps — OWL/APO/ARCC closes now eight sessions unconfirmed, exact index/oil/gold/VIX levels likewise — as a standing tooling problem worth fixing with a different data source, not a nightly search that keeps coming up empty.</p>
+</div>
+
+<div class="watchlist">
+<strong>Watchlist for tonight's evening run:</strong>
+<ul>
+<li>Today's actual Senate cloture vote outcome on the funding bill, against Polymarket's 6.8% shutdown pricing.</li>
+<li>Which legislative vehicle the NDAA's AI-chip export-control riders end up attached to, now that today's CR excludes them.</li>
+<li>Whether NVDA's round-trip toward its pre-reinstatement level continues or finds a floor.</li>
+<li>A confirmed OWL/APO/ARCC close via any method — the standing eight-session data gap.</li>
+<li>UTJ's rabbinic ruling on the Haredi conscription framework, and formal confirmation of Eisenkot's cabinet.</li>
+<li>Whether the AI-bubble Polymarket contracts keep unwinding toward Tuesday's baseline or stabilize near current levels.</li>
+</ul>
+</div>
+
+<div class="footer sources">
+<strong>Sources:</strong>
+<p>
+<a href="https://www.cnbc.com/2026/12/11/trump-iran-war-hormuz-oil.html">CNBC, House war-powers vote &amp; Iran, Dec 11, 2026</a> ·
+<a href="https://www.washingtonpost.com/business/2026/12/09/house-votes-avert-shutdown-senate-still-pursuing-separate-plan/">Washington Post, House CR passage, Dec 9, 2026</a> ·
+<a href="https://thehill.com/homenews/senate/6271842-senate-set-vote-shutdown/">The Hill, Senate funding vote</a> ·
+<a href="https://www.timesofisrael.com/meet-the-25-ministers-in-gadi-eisenkots-emerging-government/">Times of Israel, Eisenkot cabinet</a> ·
+<a href="https://i24news.tv/en/news/israel-election-s-2026/artc-exclusive-eisenkot-agrees-with-utj-on-torah-study-law-50-haredi-draft-target-adviser-calls-it-absurd">i24NEWS, UTJ conscription deal</a> ·
+<a href="https://polymarket.com/event/ai-bubble-burst-by">Polymarket, AI bubble burst by</a> ·
+<a href="https://polymarket.com/event/will-the-us-invade-iran-before-2027">Polymarket, US invades Iran before 2027</a> ·
+<a href="https://polymarket.com/event/strait-of-hormuz-traffic-returns-to-normal-by-december-31">Polymarket, Hormuz traffic normal by Dec 31</a> ·
+<a href="https://polymarket.com/event/government-shutdown-by">Polymarket, government shutdown by</a>
+</p>
+<p style="margin-top:16px;">Generated by Andres's unattended daily news analyst. Internal state files cross-referenced and revised this morning: state/iran.md, state/markets.md, state/ai.md, state/portfolio-context.md, state/private-credit.md, state/polymarket.md.</p>
+</div>
+
+</div>
+</body>
+</html>
