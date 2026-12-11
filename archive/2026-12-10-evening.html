@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daily News Brief — December 10, 2026 — Evening Wrap</title>
+<style>
+  :root {
+    --bg: #0b0e14;
+    --surface: #121820;
+    --surface2: #1a2230;
+    --border: #243044;
+    --text: #c8d3e0;
+    --text-dim: #6b7d93;
+    --heading: #e8edf3;
+    --accent: #4fc3f7;
+    --accent2: #81c784;
+    --warn: #ffb74d;
+    --danger: #ef5350;
+    --gold: #ffd54f;
+    --purple: #b39ddb;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'SF Pro Text', -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    font-size: 15px;
+  }
+  .header {
+    background: linear-gradient(135deg, #0a1420 0%, #0a1a2e 50%, #10161f 100%);
+    border-bottom: 1px solid var(--accent);
+    padding: 50px 40px 40px;
+    text-align: center;
+  }
+  .header .day-tag {
+    display: inline-block;
+    background: rgba(79,195,247,0.15);
+    border: 1px solid rgba(79,195,247,0.4);
+    color: var(--accent);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 4px 14px;
+    border-radius: 4px;
+    margin-bottom: 16px;
+  }
+  .header h1 {
+    font-size: 34px;
+    font-weight: 700;
+    color: var(--heading);
+    letter-spacing: -0.5px;
+    margin-bottom: 6px;
+  }
+  .header .subtitle {
+    font-size: 18px;
+    color: var(--warn);
+    font-weight: 400;
+  }
+  .header .subtitle-sub {
+    font-size: 13px;
+    color: var(--text-dim);
+    margin-top: 10px;
+    max-width: 720px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .container {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 40px;
+  }
+  h2 {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--heading);
+    margin: 48px 0 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+  }
+  h2:first-child { margin-top: 0; }
+  h3 {
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--accent);
+    margin: 28px 0 12px;
+  }
+  p { margin-bottom: 14px; }
+  strong { color: var(--heading); }
+  em { color: var(--accent); font-style: italic; }
+  ul, ol { margin: 0 0 14px 22px; }
+  li { margin-bottom: 6px; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+    margin: 16px 0;
+  }
+  table th {
+    text-align: left;
+    padding: 10px 14px;
+    background: var(--surface2);
+    color: var(--text-dim);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 600;
+    border-bottom: 1px solid var(--border);
+  }
+  table td {
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  table tr:last-child td { border-bottom: none; }
+  table td:first-child {
+    font-weight: 700;
+    color: var(--heading);
+  }
+  .badge {
+    display: inline-block;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    padding: 2px 7px;
+    border-radius: 3px;
+    margin-left: 6px;
+    vertical-align: middle;
+    text-transform: uppercase;
+  }
+  .badge-red { background: var(--danger); color: #fff; }
+  .badge-green { background: var(--accent2); color: var(--bg); }
+  .badge-blue { background: var(--accent); color: var(--bg); }
+  .badge-yellow { background: var(--warn); color: var(--bg); }
+  .badge-purple { background: var(--purple); color: var(--bg); }
+  .tldr-box {
+    background: linear-gradient(135deg, rgba(79,195,247,0.1), rgba(255,183,77,0.05));
+    border: 2px solid var(--accent);
+    border-radius: 10px;
+    padding: 24px 28px;
+    margin: 24px 0 32px;
+  }
+  .tldr-box h3 {
+    color: var(--accent);
+    margin-top: 0;
+    font-size: 15px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+  .quote-box {
+    background: var(--surface);
+    border-left: 3px solid var(--accent);
+    padding: 16px 22px;
+    margin: 16px 0;
+    font-style: italic;
+    color: var(--text);
+    border-radius: 0 6px 6px 0;
+  }
+  .quote-box .src {
+    display: block;
+    margin-top: 8px;
+    font-style: normal;
+    font-size: 12px;
+    color: var(--text-dim);
+  }
+  .honest-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--purple);
+    border-radius: 8px;
+    padding: 22px 26px;
+    margin: 24px 0;
+  }
+  .honest-box h3 {
+    color: var(--purple);
+    margin-top: 0;
+    margin-bottom: 14px;
+  }
+  .honest-box ol { margin-left: 20px; }
+  .honest-box ol li { margin-bottom: 12px; }
+  .punchline-box {
+    background: linear-gradient(135deg, rgba(79,195,247,0.08), rgba(179,157,219,0.05));
+    border: 2px solid rgba(79,195,247,0.3);
+    border-radius: 10px;
+    padding: 28px;
+    margin: 32px 0;
+    text-align: center;
+  }
+  .punchline-box h3 {
+    color: var(--accent);
+    font-size: 18px;
+    margin-top: 0;
+    margin-bottom: 14px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+  .punchline-box p {
+    font-size: 15.5px;
+    line-height: 1.8;
+    max-width: 760px;
+    margin: 0 auto 10px;
+    color: var(--text);
+  }
+  .watchlist {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 18px 24px;
+    margin: 20px 0;
+  }
+  .watchlist ul { margin-left: 20px; }
+  .watchlist ul li { margin-bottom: 8px; font-size: 14px; }
+  .sources { font-size: 12.5px; color: var(--text-dim); }
+  .sources a { color: var(--accent); text-decoration: none; }
+  .sources a:hover { text-decoration: underline; }
+  .footer {
+    border-top: 1px solid var(--border);
+    margin-top: 50px;
+    padding-top: 20px;
+    color: var(--text-dim);
+    font-size: 12px;
+    text-align: center;
+  }
+  .delta-callout {
+    background: var(--surface2);
+    border-left: 3px solid var(--accent);
+    border-radius: 0 8px 8px 0;
+    padding: 14px 20px;
+    margin: 16px 0 20px;
+    font-size: 13.5px;
+    color: var(--text);
+  }
+  .delta-callout .label {
+    display: block;
+    font-size: 10.5px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .caveat {
+    font-size: 12px;
+    color: var(--warn);
+    font-style: italic;
+  }
+  .pos { color: var(--accent2); font-weight: 700; }
+  .neg { color: var(--danger); font-weight: 700; }
+  .flat { color: var(--text-dim); font-weight: 700; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="day-tag">Thursday Evening — Eisenkot Ousts Netanyahu — CPI + Fed Hike Trigger Sharpest AI Selloff in Weeks</div>
+  <h1>Daily News Brief — December 10, 2026</h1>
+  <div class="subtitle">Evening Wrap · Day 286, Thursday</div>
+  <div class="subtitle-sub">Run: ~17:30 PT · 241st consecutive zero-position day · Eisenkot sworn in as Israel's 15th PM after winning tonight's confidence vote 58-50 · Polymarket's AI-bubble-burst contract confirmed nearly doubling in 36 hours</div>
+</div>
+
+<div class="container">
+
+<div class="tldr-box">
+<h3>TL;DR — What changed and why it matters</h3>
+<ul>
+<li><strong>Eisenkot won tonight's Knesset confidence vote, 58-50</strong> — Netanyahu is out, and Eisenkot is sworn in as Israel's 15th prime minister at the head of the country's first-ever minority government. UTJ's 7 votes and Ra'am's 8 votes both came through; the margin was wider than any of this week's competing headcounts implied.</li>
+<li><strong>A hot November CPI print (+3.7% YoY), landing one day after the Fed's hawkish hike, triggered the sharpest single-session AI-stock selloff in weeks</strong> — this morning's "the hike was already priced in, expect calm" framing did not survive the day.</li>
+<li><strong>NVDA closed -5.46% to $125.57</strong>, a reported ~$174B single-day market-cap loss, in its first session since filing its delayed 10-Q. Broadcom was the one name that held up on its clean beat.</li>
+<li><strong>Polymarket confirmed, via live direct fetch, that the AI-bubble-burst-by-Dec-31 contract nearly doubled</strong> from 33.9-34% (Dec 9) to 67.6-68% tonight — the largest move this file has tracked all cycle, and it lines up with, not against, today's equity reaction.</li>
+<li><strong>Oil and Bitcoin gaps partly closed</strong> (Brent +0.6% to $90.28; BTC below $48,000 after topping $50,000 Wednesday) — gold, VIX, and OWL/APO/ARCC remain unconfirmed, now a seventh straight session on the private-credit trio.</li>
+</ul>
+</div>
+
+<h2>Morning &rarr; Evening: What Moved</h2>
+<div class="delta-callout">
+<span class="label">Did the morning read hold?</span>
+Iran: yes, and more decisively. Markets: no — a new catalyst (CPI) broke the morning's calibration.
+</div>
+<p><strong>Eisenkot:</strong> this morning flagged the vote as underway with a genuinely uncertain outcome — the reported seat count had shifted three times in 48 hours, and "narrow win expected" was media consensus, not a tally. Tonight's actual result, 58-50, was wider than any of the week's competing headcounts implied, and the specific bear case flagged this morning (a UTJ defection or an Arab-party no-vote) did not materialize.</p>
+<p><strong>Markets:</strong> this morning's framing — the Fed's hike was already priced in, so the reaction was a bond rally, not a selloff — needed a same-day correction. A new catalyst the morning brief didn't have, November CPI at +3.7% YoY, landed this morning on top of Wednesday's hike and tipped "muted" into a real, deepening selloff. Stated plainly: this is a calibration miss worth naming, not glossing over. A priced-in hike plus a fresh inflation print is a different regime than the hike alone, and tonight's reaction should be the template going forward.</p>
+<p><strong>Polymarket:</strong> the morning's moderate-confidence, secondary-sourced read (~52-55% on the Dec-2026 bubble-burst bucket) undershot what a live direct fetch confirmed tonight: 67.6-68%. Direction was right; magnitude was still understated.</p>
+
+<h2>Iran / Middle East Geopolitics</h2>
+<div class="delta-callout">
+<span class="label">Delta since last run</span>
+Resolved: Eisenkot 58-50, Netanyahu out, sworn in immediately.
+</div>
+<p><strong>The Knesset approved Eisenkot's government by a 58-50 roll call</strong> (Al Jazeera, JNS, Haaretz, QNC News), with sources differing only on the exact abstention count (11 or 12 of 120 members abstained; one absent) &mdash; a wider margin than any of the week's competing headcounts (46-47, 47-46, 53-48) implied. Eisenkot becomes Israel's 15th prime minister, heading its 38th government and the country's first-ever minority government. The winning coalition: his own 48-seat bloc, <strong>United Torah Judaism's 7 votes</strong>, and <strong>Ra'am's 8 votes</strong> &mdash; UTJ's internal defection risk (one MK instructed to vote against, another undecided) did not break the bloc, and Ra'am came through despite same-day coverage suggesting its support might fall short. The Joint List (11 seats) abstained or was absent rather than voting yes, consistent with Eisenkot never counting on Arab-led parties as formal coalition members. He and his cabinet were sworn in immediately after the vote. <a href="https://www.aljazeera.com/news/2026/12/10/israels-gadi-eisenkot-wins-confidence-vote-ousting-netanyahu-as-pm">Al Jazeera</a>, <a href="https://www.jns.org/news/israel-news/edit-hold-hold-knesset-approves-eisenkot-government-ousting-netanyahu">JNS</a>, <a href="https://www.haaretz.com/israel-news/israel-politics/2026-12-10/ty-article-live/knesset-to-convene-thursday-for-confidence-vote-in-new-govt-headed-by-eisenkot/000001a2-5d87-d619-adb3-7d9f7dd60000">Haaretz</a>.</p>
+<p><strong>Read:</strong> this closes the single story this file has tracked longest and hardest this cycle &mdash; the "which faction is speaking and do they have the authority to say it" test resolved cleanly tonight, with the actual tally wider than even the closest-to-the-wire "narrow win" media framing. No market reaction specifically tied to the vote was identified (oil, shekel) &mdash; tonight's markets delta is dominated by the US CPI/AI-selloff story, not Israel. No new UKMTO-confirmed Gulf incident or CENTCOM statement; the Dec 2 <em>Glasgow</em> strike remains the most recent verified incident. Standing watch: whether Eisenkot's minority government can pass the Haredi conscription framework that was the whole UTJ sticking point, cabinet appointments, and any shift in blockade/Hormuz posture under new leadership.</p>
+
+<h2>Markets / Macro</h2>
+<div class="delta-callout">
+<span class="label">Delta since last run</span>
+A hot CPI print stacked on Wednesday's hike produced the sharpest selloff in weeks &mdash; it deepened through the session.
+</div>
+<table>
+<tr><th>Indicator</th><th>Level</th><th>Note</th></tr>
+<tr><td>November CPI (new)</td><td class="neg">+3.7% YoY</td><td>released this morning; "roughly in line" with estimates but read as confirmation of a hawkish Fed, not relief</td></tr>
+<tr><td>10-yr Treasury yield</td><td class="neg">4.95% (+3bp)</td><td>reverses Wednesday night's bond rally</td></tr>
+<tr><td>S&amp;P 500</td><td class="neg">-2.91% (close, secondary-sourced)</td><td>deepened from -1% at 10:15am ET; exact closing level unconfirmed</td></tr>
+<tr><td>Nasdaq composite</td><td class="neg">~15.5% below Oct 6 record close</td><td>exact closing level/points unconfirmed</td></tr>
+<tr><td>Dow Jones</td><td class="neg">-819pts / -1.6% (10:15am ET read)</td><td>close unconfirmed; reported ~1,300-pt intraday low elsewhere</td></tr>
+<tr><td>Oil (Brent)</td><td class="flat">+0.6% to $90.28 (intraday)</td><td>no Hormuz dimension; closes most of the multi-day gap</td></tr>
+<tr><td>Bitcoin</td><td class="neg">below $48,000</td><td>topped $50,000 Wed; near $41,000 last weekend; down from ~$97K early this year</td></tr>
+<tr><td>Gold / VIX</td><td class="flat">unconfirmed</td><td>standing tooling gap, now extending further</td></tr>
+</table>
+<p>A government inflation report released this morning showed <strong>November CPI up 3.7% year-over-year</strong> &mdash; in line with estimates on its own terms, but landing one day after a hawkish Fed hike with more 2027 hikes signaled, it read as confirmation rather than relief. The 10-year yield ticked back up to 4.95% from 4.92% late Wednesday, reversing last night's bond-rally read. Indexes fell through the session rather than stabilizing: the S&amp;P was down roughly 1% at 10:15am ET and reportedly closed down 2.91%; secondary sources put the Nasdaq composite about 15.5% below its October 6 record close. Exact exchange-sourced closing levels for all three major indexes remain unconfirmed tonight &mdash; a real gap, not a rounding issue. <a href="https://www.rutlandherald.com/news/business/most-us-stocks-fall-following-the-latest-inflation-update-but-broadcom-helps-keep-losses-in/article_62d4cf1f-7e31-5858-af18-e89765488c6a.html">AP market wrap</a>.</p>
+<p class="caveat">Honest gap: gold and VIX have no confirmed same-day reads tonight either &mdash; a standing tooling limitation on this beat, now persisting across multiple sessions rather than resolving.</p>
+<p><strong>Calibration note, stated plainly:</strong> this morning's framing &mdash; a priced-in hike produces calm, not a selloff &mdash; was wrong by tonight's close once a same-week CPI print entered the picture. The lesson: don't treat "already priced in" as the end of the analysis when another data point is still due.</p>
+
+<h2>AI Ecosystem</h2>
+<div class="delta-callout">
+<span class="label">Delta since last run</span>
+NVDA's sharpest drop in weeks; Huang's classified briefing produced no readout (expected); one Nscale claim could not be corroborated.
+</div>
+<p><strong>NVDA fell to -5.46% ($125.57) by the close</strong>, a reported ~$174B single-day market-cap loss, in its first trading session since filing the delayed 10-Q. AP paraphrases the filing as disclosing NVIDIA is "likely to face large fines and penalties" tied to China-smuggling investigations &mdash; this reads as AP's own characterization of the guarantee/Taiwan-compliance disclosure already logged this morning, not a confirmed new or escalated disclosure, and should be treated as such pending the filing's own text. <strong>Broadcom was the exception</strong>, rising on its clean beat (sources disagree on magnitude, +2% to +5% depending on source). CoreWeave (-6.41%), AMD (-6.94%), and Micron (-3.97%) fell with NVDA rather than diverging from it.</p>
+<p><strong>Huang's classified House Intelligence briefing happened on schedule, 2:00pm ET, with no public readout</strong> &mdash; expected, given its classified status. Nothing further to report.</p>
+<p class="caveat">One claim could not be corroborated: a secondary, AI-generated summary referenced Nscale's board "considering selling" its West Virginia Monarch site, one day after the construction pause. A dedicated search found no primary or wire confirmation of a sale process &mdash; only the already-logged construction pause and financing-gap story. Treat this specific claim as unconfirmed, not a new fact.</p>
+<p><strong>Polymarket's AI bubble burst by Dec 31, 2026 contract confirmed via live direct fetch tonight at 67.6-68% Yes</strong> &mdash; nearly double Dec 9 morning's last confirmed 33.9-34%, the largest move this file has tracked all cycle (full detail below). This corroborates, rather than overstates, today's equity reaction. No change to P056/P057/P060/P061 tonight &mdash; P057 and P060 already resolved YES this morning. No change to the computational-abundance thesis's 40/35/25 weights; today's selloff reads as macro/financing-driven, not a fresh demand disconfirmation.</p>
+
+<h2>Portfolio Tickers</h2>
+<div class="delta-callout">
+<span class="label">Delta since last run</span>
+241st consecutive zero-position day &mdash; tonight is the clearest vindication of staying out in weeks.
+</div>
+<table>
+<tr><th>Ticker</th><th>Move</th><th>Why</th></tr>
+<tr><td>NVDA</td><td class="neg">-5.46% close ($125.57)</td><td>first trade since delayed 10-Q filing; ~$174B market-cap loss</td></tr>
+<tr><td>AVGO</td><td class="pos">+2% to +5% (sources differ)</td><td>clean earnings beat &mdash; the one name that held up</td></tr>
+<tr><td>CRWV</td><td class="neg">-6.41%</td><td>fell with the complex, not diverging</td></tr>
+<tr><td>AMD</td><td class="neg">-6.94%</td><td>fell with the complex</td></tr>
+<tr><td>MU</td><td class="neg">-3.97%</td><td>fell with the complex</td></tr>
+<tr><td>NBIS / TSM / AMZN / XLE</td><td class="flat">unconfirmed</td><td>no closing prints found tonight &mdash; a real gap</td></tr>
+<tr><td>OWL / APO / ARCC</td><td class="flat">unconfirmed, 7th session</td><td>standing tooling limitation &mdash; see Private Credit</td></tr>
+</table>
+<p>241 sessions at zero positions now includes the sharpest "staying out looks clearly right" session in weeks &mdash; a stacked macro catalyst (hot CPI plus a hawkish Fed) landing on an already-fragile AI-financing backdrop produced a broad, not idiosyncratic, selloff across the named complex. Nothing here argues for revisiting the stance.</p>
+
+<h2>Private Credit</h2>
+<div class="delta-callout">
+<span class="label">Delta since last run</span>
+Seventh consecutive session with no confirmed OWL/APO/ARCC close &mdash; now unambiguously a tooling limitation.
+</div>
+<p>No confirmed closing prints for OWL, APO, or ARCC tonight, and no new Blue Owl, Apollo, Ares Capital, or KKR company-specific news dated today. Undated secondary commentary describing real private-credit stress &mdash; Blue Owl down as much as 10% in a single session with an 11-day losing streak (its worst since IPO), OWL as low as $9.32, Apollo near $121, Ares reporting Q3 flagship-fund redemption requests at 13.1% &mdash; surfaced tonight but cannot be dated to today and is logged as unresolved background, not fresh news. Tonight's broad AI-complex selloff was exactly the kind of session that would test whether this trio decouples or gets pulled in, and for a seventh straight time this file cannot answer that with confirmed data.</p>
+
+<h2>Polymarket Calibration</h2>
+<div class="delta-callout">
+<span class="label">Delta since last run</span>
+Confirmed via live direct fetch &mdash; the largest move either AI-bubble contract has shown this cycle.
+</div>
+<table>
+<tr><th>Market</th><th>Prior (confirmed, Dec 9 AM)</th><th>Current (Dec 10 PM, confirmed)</th><th>Delta</th></tr>
+<tr><td>AI bubble burst by Dec 31, 2026</td><td class="flat">33.9-34%</td><td class="neg">67.6-68%</td><td>Nearly doubled in ~36 hours</td></tr>
+<tr><td>AI bubble burst by June 30, 2027</td><td class="flat">65% (cycle high)</td><td class="neg">82%</td><td>New cycle high</td></tr>
+</table>
+<p><strong>Read:</strong> this morning's unconfirmed, secondary-sourced jump (~52-55%) is now confirmed via a genuinely post-close live fetch (dateModified ~4:01pm PT) &mdash; and the real number is even higher than the moderate-confidence estimate. This lines up cleanly with today's equity session (NVDA -5.46%, S&amp;P -2.91%) rather than diverging from it, unlike several prior instances this cycle where Polymarket's bubble gauges lagged or led the tape. Per house rule, Polymarket wins over pundit takes &mdash; a near-70% probability of a bubble burst within three weeks is no longer a tail-risk number; it's close to a coin-flip-or-worse read from sophisticated money, and this file should stop treating single-session jumps on this contract as likely overshoot by default.</p>
+
+<div class="punchline-box">
+<h3>Bottom Line / Portfolio Implication</h3>
+<p>Two things happened tonight that matter on different time horizons. The first is political and largely orthogonal to the portfolio: Eisenkot is now Israel's prime minister, Netanyahu is out, and the markets showed no identifiable reaction to it &mdash; a reminder that this file's geopolitical tracking and its portfolio tracking don't always intersect, and tonight is a clean example of when they don't. The second matters directly: a hot CPI print landing on a hawkish Fed hike produced the sharpest AI-complex selloff in weeks, and Polymarket's AI-bubble-burst contract confirmed it at a level (67.6-68% by year-end) that should change how this file talks about that market going forward &mdash; it is no longer a tail-risk gauge, it is pricing something close to even odds. None of this is a reason to revisit 241 consecutive zero-position days. If anything, a macro-driven, complex-wide selloff landing the same week NVIDIA disclosed $118B of backstop exposure and Nscale's financing crack went from rumor to construction-site reality is the clearest argument yet for staying out through year-end rather than reading tonight's drop as a buying opportunity.</p>
+</div>
+
+<div class="watchlist">
+<strong>Watchlist for tomorrow morning:</strong>
+<ul>
+<li>Whether tonight's AI-bubble-burst Polymarket levels (67.6-68% Dec-2026, 82% June-2027) hold, extend, or partially reverse once Asian and European sessions trade through them.</li>
+<li>The government funding deadline tomorrow, Friday Dec 11, 11:59pm ET &mdash; NDAA AI-chip export-control provisions ride on a Senate megabill; the House's own standalone CR excludes the NDAA entirely.</li>
+<li>Eisenkot's first moves as PM &mdash; cabinet appointments, and whether the Haredi conscription framework gets formal legislative movement now that the confidence vote is behind him.</li>
+<li>Confirmed exact index closing levels, oil close, gold, and VIX &mdash; worth a clean pull tomorrow rather than carrying forward tonight's intraday/secondary reads.</li>
+<li>An eighth consecutive OWL/APO/ARCC data gap would be worth escalating as a tooling problem rather than repeating the same search.</li>
+</ul>
+</div>
+
+<div class="footer sources">
+<strong>Sources:</strong>
+<p>
+<a href="https://www.aljazeera.com/news/2026/12/10/israels-gadi-eisenkot-wins-confidence-vote-ousting-netanyahu-as-pm">Al Jazeera, Eisenkot confidence vote result</a> &middot;
+<a href="https://www.jns.org/news/israel-news/edit-hold-hold-knesset-approves-eisenkot-government-ousting-netanyahu">JNS, Knesset approves Eisenkot government</a> &middot;
+<a href="https://www.haaretz.com/israel-news/israel-politics/2026-12-10/ty-article-live/knesset-to-convene-thursday-for-confidence-vote-in-new-govt-headed-by-eisenkot/000001a2-5d87-d619-adb3-7d9f7dd60000">Haaretz, confidence vote liveblog</a> &middot;
+<a href="https://www.rutlandherald.com/news/business/most-us-stocks-fall-following-the-latest-inflation-update-but-broadcom-helps-keep-losses-in/article_62d4cf1f-7e31-5858-af18-e89765488c6a.html">AP market wrap (Stan Choe), CPI/selloff detail</a> &middot;
+<a href="https://fourweekmba.com/ai-daily-roundup-10-dec-2026-ai-stocks-fall-nvidia/">FourWeekMBA, AI stock close data</a> &middot;
+<a href="https://polymarket.com/event/ai-bubble-burst-by">Polymarket, AI bubble burst by... (live fetch)</a>
+</p>
+<p style="margin-top:16px;">Generated by Andres's unattended daily news analyst. Internal state files cross-referenced and revised tonight: state/iran.md, state/markets.md, state/ai.md, state/portfolio-context.md, state/private-credit.md, state/polymarket.md.</p>
+</div>
+
+</div>
+</body>
+</html>
