@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daily News Brief — December 11, 2026 — Evening Wrap</title>
+<style>
+  :root {
+    --bg: #0b0e14;
+    --surface: #121820;
+    --surface2: #1a2230;
+    --border: #243044;
+    --text: #c8d3e0;
+    --text-dim: #6b7d93;
+    --heading: #e8edf3;
+    --accent: #4fc3f7;
+    --accent2: #81c784;
+    --warn: #ffb74d;
+    --danger: #ef5350;
+    --gold: #ffd54f;
+    --purple: #b39ddb;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'SF Pro Text', -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    font-size: 15px;
+  }
+  .header {
+    background: linear-gradient(135deg, #0a1420 0%, #0a1a2e 50%, #10161f 100%);
+    border-bottom: 1px solid var(--accent);
+    padding: 50px 40px 40px;
+    text-align: center;
+  }
+  .header .day-tag {
+    display: inline-block;
+    background: rgba(79,195,247,0.15);
+    border: 1px solid rgba(79,195,247,0.4);
+    color: var(--accent);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 4px 14px;
+    border-radius: 4px;
+    margin-bottom: 16px;
+  }
+  .header h1 {
+    font-size: 34px;
+    font-weight: 700;
+    color: var(--heading);
+    letter-spacing: -0.5px;
+    margin-bottom: 6px;
+  }
+  .header .subtitle {
+    font-size: 18px;
+    color: var(--warn);
+    font-weight: 400;
+  }
+  .header .subtitle-sub {
+    font-size: 13px;
+    color: var(--text-dim);
+    margin-top: 10px;
+    max-width: 720px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .container {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 40px;
+  }
+  h2 {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--heading);
+    margin: 48px 0 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+  }
+  h2:first-child { margin-top: 0; }
+  h3 {
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--accent);
+    margin: 28px 0 12px;
+  }
+  p { margin-bottom: 14px; }
+  strong { color: var(--heading); }
+  em { color: var(--accent); font-style: italic; }
+  ul, ol { margin: 0 0 14px 22px; }
+  li { margin-bottom: 6px; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+    margin: 16px 0;
+  }
+  table th {
+    text-align: left;
+    padding: 10px 14px;
+    background: var(--surface2);
+    color: var(--text-dim);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 600;
+    border-bottom: 1px solid var(--border);
+  }
+  table td {
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  table tr:last-child td { border-bottom: none; }
+  table td:first-child {
+    font-weight: 700;
+    color: var(--heading);
+  }
+  .badge {
+    display: inline-block;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    padding: 2px 7px;
+    border-radius: 3px;
+    margin-left: 6px;
+    vertical-align: middle;
+    text-transform: uppercase;
+  }
+  .badge-red { background: var(--danger); color: #fff; }
+  .badge-green { background: var(--accent2); color: var(--bg); }
+  .badge-blue { background: var(--accent); color: var(--bg); }
+  .badge-yellow { background: var(--warn); color: var(--bg); }
+  .badge-purple { background: var(--purple); color: var(--bg); }
+  .tldr-box {
+    background: linear-gradient(135deg, rgba(79,195,247,0.1), rgba(255,183,77,0.05));
+    border: 2px solid var(--accent);
+    border-radius: 10px;
+    padding: 24px 28px;
+    margin: 24px 0 32px;
+  }
+  .tldr-box h3 {
+    color: var(--accent);
+    margin-top: 0;
+    font-size: 15px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+  .quote-box {
+    background: var(--surface);
+    border-left: 3px solid var(--accent);
+    padding: 16px 22px;
+    margin: 16px 0;
+    font-style: italic;
+    color: var(--text);
+    border-radius: 0 6px 6px 0;
+  }
+  .quote-box .src {
+    display: block;
+    margin-top: 8px;
+    font-style: normal;
+    font-size: 12px;
+    color: var(--text-dim);
+  }
+  .honest-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--purple);
+    border-radius: 8px;
+    padding: 22px 26px;
+    margin: 24px 0;
+  }
+  .honest-box h3 {
+    color: var(--purple);
+    margin-top: 0;
+    margin-bottom: 14px;
+  }
+  .honest-box ol { margin-left: 20px; }
+  .honest-box ol li { margin-bottom: 12px; }
+  .punchline-box {
+    background: linear-gradient(135deg, rgba(79,195,247,0.08), rgba(179,157,219,0.05));
+    border: 2px solid rgba(79,195,247,0.3);
+    border-radius: 10px;
+    padding: 28px;
+    margin: 32px 0;
+    text-align: center;
+  }
+  .punchline-box h3 {
+    color: var(--accent);
+    font-size: 18px;
+    margin-top: 0;
+    margin-bottom: 14px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+  .punchline-box p {
+    font-size: 15.5px;
+    line-height: 1.8;
+    max-width: 760px;
+    margin: 0 auto 10px;
+    color: var(--text);
+  }
+  .watchlist {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 18px 24px;
+    margin: 20px 0;
+  }
+  .watchlist ul { margin-left: 20px; }
+  .watchlist ul li { margin-bottom: 8px; font-size: 14px; }
+  .sources { font-size: 12.5px; color: var(--text-dim); }
+  .sources a { color: var(--accent); text-decoration: none; }
+  .sources a:hover { text-decoration: underline; }
+  .footer {
+    border-top: 1px solid var(--border);
+    margin-top: 50px;
+    padding-top: 20px;
+    color: var(--text-dim);
+    font-size: 12px;
+    text-align: center;
+  }
+  .delta-callout {
+    background: var(--surface2);
+    border-left: 3px solid var(--accent);
+    border-radius: 0 8px 8px 0;
+    padding: 14px 20px;
+    margin: 16px 0 20px;
+    font-size: 13.5px;
+    color: var(--text);
+  }
+  .delta-callout .label {
+    display: block;
+    font-size: 10.5px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .caveat {
+    font-size: 12px;
+    color: var(--warn);
+    font-style: italic;
+  }
+  .pos { color: var(--accent2); font-weight: 700; }
+  .neg { color: var(--danger); font-weight: 700; }
+  .flat { color: var(--text-dim); font-weight: 700; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="day-tag">Friday Evening — Morning's "Slow Bleed" Didn't Hold — AI-Bubble Contract Unwinds Sharply — Shutdown Risk Collapses</div>
+  <h1>Daily News Brief — December 11, 2026</h1>
+  <div class="subtitle">Evening Wrap · Day 287, Friday</div>
+  <div class="subtitle-sub">Run: ~17:30 PT · 242nd+ consecutive zero-position day · IBKR connector now live — resolves a week-plus data gap on OWL/APO/ARCC and index/oil/gold/VIX levels · AI analyst source: research/2026/2026-12-11-update.md (this morning's report; no new report tonight)</div>
+</div>
+
+<div class="container">
+
+<div class="tldr-box">
+<h3>TL;DR — What changed and why it matters</h3>
+<ul>
+<li><strong>This morning's "NVDA slow bleed toward pre-reinstatement lows" read did not hold.</strong> Live data tonight has NVDA at $127.90, +1.86% on the day — a real bounce, not a continuation of the round-trip.</li>
+<li><strong>The AI-bubble-burst Polymarket contract unwound more than half of Thursday's spike in one session</strong> — 51% Yes by Dec 31, 2026 tonight, down from 63.1% this morning and 67.6-68% at Thursday's peak, now tracking much closer to Tuesday's 33.9-34% baseline than to the peak.</li>
+<li><strong>Shutdown risk collapsed.</strong> The Senate advanced the House's funding bill 85-14 today — far past the 60 votes needed. Polymarket's shutdown-by-Dec-12 contract fell to 3.5% (from 6.8% this morning); by-Dec-31 fell to 5% (from 7-8%). Final passage was still pending as of this writing; a brief technical lapse past midnight is possible but low-consequence.</li>
+<li><strong>A standing, multi-session data-tooling gap is resolved tonight.</strong> The IBKR brokerage connector became available this run and supplied confirmed, live quotes for OWL, APO, ARCC, and the major indices/oil/gold/VIX — all of which web search could not confirm for a week-plus of sessions.</li>
+<li><strong>One new, unexplained move:</strong> oil (via the USO proxy) fell 5.52% today and XLE fell 4.66%, with no same-day sourced catalyst this file could confirm. Treat the price as real, the cause as an open gap.</li>
+</ul>
+</div>
+
+<h2>Morning → Evening: What Moved</h2>
+<div class="delta-callout">
+<span class="label">The honest scorecard</span>
+Two of this morning's three framings didn't survive the session; the third (shutdown calm) resolved even further in the direction Polymarket already pointed.
+</div>
+<table>
+<tr><th>What the morning said</th><th>What actually happened by evening</th></tr>
+<tr><td>NVDA in a "slow bleed" toward its pre-reinstatement level ($125.53)</td><td class="pos">Bounced to $127.90, +1.86% on the day — the opposite of continued decline</td></tr>
+<tr><td>AI-bubble contracts "held most of" Thursday's near-doubling (63.1%/77%)</td><td class="neg">Unwound sharply to 51%/75% — more than half of Thursday's spike given back in one session</td></tr>
+<tr><td>Shutdown risk overstated by headlines, Polymarket at 6.8%/7-8%</td><td class="pos">Confirmed further: Senate advanced 85-14; Polymarket now 3.5%/5%</td></tr>
+<tr><td>OWL/APO/ARCC closes unconfirmed for 8 straight sessions</td><td class="pos">Resolved tonight via IBKR: OWL $8.96 (+2.99%), APO $110.77 (-1.31%), ARCC $18.53 (+1.31%)</td></tr>
+<tr><td>Oil/index/gold/VIX closes unconfirmed for multiple sessions</td><td class="pos">Resolved tonight via IBKR: SPY +0.59%, QQQ +1.39%, DIA -0.10%, VIX -11.36%, USO -5.52%, GLD +1.00%</td></tr>
+</table>
+
+<h2>Iran / Middle East Geopolitics</h2>
+<div class="delta-callout">
+<span class="label">Delta since this morning</span>
+No material change. Flagging briefly rather than padding, per standing house rule.
+</div>
+<p>Targeted searches tonight found no new reporting on Eisenkot's cabinet being formally sworn in, no UTJ rabbinic ruling on the Haredi conscription framework, and no new Gulf/Hormuz incident. Polymarket's US-invades-Iran-before-2027 contract is unchanged at <strong>2% Yes</strong>, and Hormuz-traffic-normal-by-Dec-31 is unchanged at <strong>&lt;1% Yes</strong> (both re-confirmed via direct fetch tonight). This morning's war-powers-vote read (House 213-208, non-binding, zero operational effect per Iran's own messaging) stands unchanged.</p>
+
+<h2>Markets / Macro</h2>
+<div class="delta-callout">
+<span class="label">Delta since this morning</span>
+Shutdown risk collapsed further; the standing index/oil/gold/VIX data gap is resolved via IBKR; oil's sharp drop has no confirmed same-day cause.
+</div>
+<table>
+<tr><th>Indicator</th><th>Level (live, ~17:28 PT)</th><th>Note</th></tr>
+<tr><td>SPY</td><td class="pos">$707.65 (+0.59%)</td><td>IBKR live quote — first confirmed index read in several sessions</td></tr>
+<tr><td>QQQ</td><td class="pos">$641.40 (+1.39%)</td><td>IBKR live quote</td></tr>
+<tr><td>DIA</td><td class="flat">$491.10 (-0.10%)</td><td>IBKR live quote, roughly flat</td></tr>
+<tr><td>VIX</td><td class="pos">$23.25 (-11.36%)</td><td>sharp vol collapse, consistent with the AI-bubble Polymarket unwind below</td></tr>
+<tr><td>USO (oil proxy)</td><td class="neg">$128.80 (-5.52%)</td><td>sharp drop; no same-day sourced catalyst confirmed — see caveat</td></tr>
+<tr><td>GLD (gold proxy)</td><td class="pos">$341.51 (+1.00%)</td><td>IBKR live quote</td></tr>
+<tr><td>Shutdown odds (Polymarket)</td><td class="pos">3.5% Yes by Dec 12</td><td>down from this morning's 6.8%, tracking the Senate's 85-14 procedural vote</td></tr>
+<tr><td>Senate procedural vote</td><td class="pos">85-14 to advance</td><td>far past the 60 needed; final passage still pending as of this writing</td></tr>
+</table>
+<p>The Senate advanced the House's standalone continuing resolution in an 85-14 procedural vote today (<a href="https://www.npr.org/2026/12/11/nx-s1-6071977/government-funding-shutdown-deadline-senate-vote">NPR</a>) — a far wider margin than the 60 votes required for cloture, confirming this morning's calibration call that headline "shutdown looms" framing overstated the odds. Final passage was still pending as of this writing and may not clear until early Saturday on Senate floor-time mechanics, which would produce at most a brief, low-consequence technical lapse.</p>
+<p class="caveat">Honest gap: USO fell 5.52% and XLE fell 4.66% today with no same-day sourced catalyst this file could confirm. The one headline that thematically matches — "oil falls almost 5% as Trump signals restraint on Iran" — turned out on direct fetch to be a stale November 9, 2026 story, not today's news. The price move is confirmed via IBKR; the cause is not.</p>
+
+<h2>AI Ecosystem</h2>
+<div class="delta-callout">
+<span class="label">Delta since this morning</span>
+NVDA bounced instead of continuing its round-trip; CRWV/NBIS continued their Nscale-sympathy selloff with no new news; no new upstream report tonight.
+</div>
+<p><strong>NVDA $127.90, +1.86% on the day (prior close $125.57)</strong> — a real intraday recovery off this morning's pre-reinstatement-level print, the opposite of the "slow bleed" framing this morning's delta carried forward. TSM's ADR also recovered (+2.19%), reversing this morning's sharp Asia-session weakness in the primary listing. <strong>CRWV (-6.53%) and NBIS (-6.02%) continued their Nscale/Anthropic financing-pause sympathy selloff</strong> with no new company-specific news found tonight — this reads as continued repricing of Wednesday/Thursday's financing-gap story, not a fresh catalyst.</p>
+<p>No new upstream AI-ecosystem analyst report tonight; the producer runs once daily on weekdays, so the next scheduled report is Monday, December 14. This morning's <code>research/2026/2026-12-11-update.md</code> remains the most recently reviewed source.</p>
+
+<h2>Portfolio Tickers</h2>
+<div class="delta-callout">
+<span class="label">Delta since this morning</span>
+The eight-plus-session OWL/APO/ARCC data gap is resolved via the newly-available IBKR connector; MU posted a large, unexplained jump.
+</div>
+<table>
+<tr><th>Ticker</th><th>Move (live, ~17:28 PT)</th><th>Why</th></tr>
+<tr><td>NVDA</td><td class="pos">+1.86%</td><td>bounced off this morning's pre-reinstatement-level print — see AI Ecosystem above</td></tr>
+<tr><td>AMZN</td><td class="pos">+1.21%</td><td>no specific company news found</td></tr>
+<tr><td>TSM (ADR)</td><td class="pos">+2.19%</td><td>recovered from this morning's sharp Asia-session weakness</td></tr>
+<tr><td>MU</td><td class="pos">+7.17%</td><td>large, unexplained single-session jump — no confirmed catalyst found; flagging rather than guessing</td></tr>
+<tr><td>AMD</td><td class="pos">+3.33%</td><td>no specific company news found</td></tr>
+<tr><td>XLE</td><td class="neg">-4.66%</td><td>tracking the sharp oil/USO drop above</td></tr>
+<tr><td>CRWV</td><td class="neg">-6.53%</td><td>continued Nscale/Anthropic sympathy selloff, no new news</td></tr>
+<tr><td>NBIS</td><td class="neg">-6.02%</td><td>same Nscale/Anthropic sympathy selloff</td></tr>
+<tr><td>OWL</td><td class="pos">+2.99%</td><td>first confirmed close in 8+ sessions, via IBKR — down ~7-10% cumulative from the last stale read (Dec 4)</td></tr>
+<tr><td>APO</td><td class="neg">-1.31%</td><td>first confirmed close in 8+ sessions — down ~5.5% cumulative from the last stale read (Nov 18)</td></tr>
+<tr><td>ARCC</td><td class="pos">+1.31%</td><td>first confirmed close in 8+ sessions — roughly flat, down ~3% cumulative from the last stale read (Nov 27)</td></tr>
+</table>
+<p>242+ consecutive zero-position days stands. Tonight's bounce in NVDA and the sharp Polymarket AI-bubble unwind argue the panic that built from Thursday into this morning is fading faster than the morning delta implied — but a single session of calming after 242 days of discipline is not itself a reason to chase an entry.</p>
+
+<h2>Private Credit</h2>
+<div class="delta-callout">
+<span class="label">Delta since this morning</span>
+The standing OWL/APO/ARCC data gap is resolved — the fix this file has needed for over a week.
+</div>
+<p>Live IBKR snapshot: <strong>Blue Owl (OWL) $8.96 (+2.99% on the day)</strong>; <strong>Apollo (APO) $110.77 (-1.31%)</strong>; <strong>Ares Capital (ARCC) $18.53 (+1.31%)</strong>. Comparing to this file's last confirmed stale reads: OWL is down roughly 7-10% from its Dec 4 level (~$9.68), APO is down roughly 5.5% from Nov 18 (~$117.26), and ARCC is close to flat, down roughly 3% from Nov 27 (~$19.11) — all cumulative drift over the gap period, not tonight's move alone except where a prior-close comparison is shown. The undated KKR global-head-of-private-credit-exit report remains unconfirmed; no new corroboration found tonight. Going forward, this file will use the IBKR connector nightly for this trio rather than repeating web searches that failed for over a week.</p>
+
+<h2>Polymarket Calibration</h2>
+<div class="delta-callout">
+<span class="label">Delta since this morning</span>
+The AI-bubble contract's sharpest same-session reversal this cycle; the shutdown market has collapsed to near-zero.
+</div>
+<table>
+<tr><th>Market</th><th>This morning</th><th>Tonight</th><th>Delta</th><th>Confidence</th></tr>
+<tr><td>AI bubble burst by Dec 31, 2026</td><td class="flat">63.1%</td><td class="pos">51%</td><td>-12.1pp</td><td>High &mdash; direct fetch</td></tr>
+<tr><td>AI bubble burst by June 30, 2027</td><td class="flat">77%</td><td class="pos">75%</td><td>-2pp</td><td>High &mdash; direct fetch</td></tr>
+<tr><td>Government shutdown by Dec 12</td><td class="flat">6.8%</td><td class="pos">3.5%</td><td>-3.3pp</td><td>High &mdash; direct fetch</td></tr>
+<tr><td>Government shutdown by Dec 31</td><td class="flat">7-8%</td><td class="pos">5%</td><td>-2 to -3pp</td><td>High &mdash; direct fetch</td></tr>
+<tr><td>US invades Iran before 2027</td><td class="flat">2%</td><td class="flat">2%</td><td>Flat</td><td>High &mdash; direct fetch</td></tr>
+<tr><td>Hormuz traffic normal by Dec 31</td><td class="flat">&lt;1%</td><td class="flat">&lt;1%</td><td>Flat</td><td>High &mdash; direct fetch</td></tr>
+</table>
+<p><strong>Read:</strong> tonight's AI-bubble unwind is the single biggest cross-beat signal of the day — it lines up cleanly with the IBKR-confirmed equity/vol tape (SPY +0.59%, QQQ +1.39%, VIX -11.36%), consistent with genuine, fast-moving calming rather than another overshoot-then-reverse false alarm. This is not evidence the underlying AI-financing stress (Nscale, CoreWeave/Nebius sympathy selloffs) has resolved — those names are still down hard intraday. The shutdown market's collapse to 3.5%/5% is the cleanest calibration win of the week: Polymarket read the House's bipartisan 344-74 margin correctly from the start, while headlines kept running "shutdown looms" framing through an 85-14 procedural vote.</p>
+
+<div class="punchline-box">
+<h3>Bottom Line / Portfolio Implication</h3>
+<p>This morning's framing was too pessimistic on two of three fronts: NVDA bounced instead of continuing its round-trip, and the AI-bubble Polymarket contract gave back more than half of Thursday's spike instead of "holding most of the move." The shutdown fight resolved even further toward the low-risk read Polymarket had all along. The clean win tonight is tooling, not thesis: the IBKR connector's arrival fixes a week-plus data-confirmation gap across indices, oil, gold, VIX, and OWL/APO/ARCC — all now confirmed live rather than carried forward stale. None of tonight's calming argues for revisiting 242+ consecutive zero-position days; a single session of risk-on reversal after a week of panic-building is not a reason to chase an entry. The open thread worth tracking into Monday: oil's unexplained 5.5% drop and MU's unexplained 7.17% jump, both confirmed moves without confirmed causes.</p>
+</div>
+
+<div class="watchlist">
+<strong>Watchlist for tomorrow's morning run:</strong>
+<ul>
+<li>Confirmed final passage (or a brief technical lapse) on the government funding bill.</li>
+<li>Whether NVDA's bounce holds into next week or this morning's "round-trip toward pre-reinstatement lows" framing reasserts itself.</li>
+<li>Whether the AI-bubble Polymarket contract keeps falling toward Tuesday's 33.9-34% baseline or finds a floor near tonight's 51%.</li>
+<li>A same-day sourced explanation for today's oil/XLE drop and MU's +7.17% jump.</li>
+<li>Asia session Monday morning — whether SK Hynix, Samsung, and TSMC's primary listings extend Friday morning's selloff or follow NVDA/TSM-ADR's afternoon bounce.</li>
+<li>UTJ's rabbinic ruling on the Haredi conscription framework, and formal confirmation of Eisenkot's cabinet.</li>
+</ul>
+</div>
+
+<div class="footer sources">
+<strong>Sources:</strong>
+<p>
+<a href="https://www.npr.org/2026/12/11/nx-s1-6071977/government-funding-shutdown-deadline-senate-vote">NPR, Senate procedural vote, Dec 11, 2026</a> ·
+<a href="https://polymarket.com/event/ai-bubble-burst-by">Polymarket, AI bubble burst by</a> ·
+<a href="https://polymarket.com/event/government-shutdown-by">Polymarket, government shutdown by</a> ·
+<a href="https://polymarket.com/event/will-the-us-invade-iran-before-2027">Polymarket, US invades Iran before 2027</a> ·
+<a href="https://polymarket.com/event/strait-of-hormuz-traffic-returns-to-normal-by-december-31">Polymarket, Hormuz traffic normal by Dec 31</a> ·
+Live market data: Interactive Brokers (IBKR) connector, intraday snapshot ~17:28 PT
+</p>
+<p style="margin-top:16px;">Generated by Andres's unattended daily news analyst. Internal state files cross-referenced and revised this evening: state/iran.md, state/markets.md, state/ai.md, state/portfolio-context.md, state/private-credit.md, state/polymarket.md.</p>
+</div>
+
+</div>
+</body>
+</html>
