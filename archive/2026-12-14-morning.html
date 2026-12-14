@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daily News Brief — December 14, 2026 — Morning Brief</title>
+<style>
+  :root {
+    --bg: #0b0e14;
+    --surface: #121820;
+    --surface2: #1a2230;
+    --border: #243044;
+    --text: #c8d3e0;
+    --text-dim: #6b7d93;
+    --heading: #e8edf3;
+    --accent: #4fc3f7;
+    --accent2: #81c784;
+    --warn: #ffb74d;
+    --danger: #ef5350;
+    --gold: #ffd54f;
+    --purple: #b39ddb;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'SF Pro Text', -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    font-size: 15px;
+  }
+  .header {
+    background: linear-gradient(135deg, #0a1420 0%, #0a1a2e 50%, #10161f 100%);
+    border-bottom: 1px solid var(--accent);
+    padding: 50px 40px 40px;
+    text-align: center;
+  }
+  .header .day-tag {
+    display: inline-block;
+    background: rgba(79,195,247,0.15);
+    border: 1px solid rgba(79,195,247,0.4);
+    color: var(--accent);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 4px 14px;
+    border-radius: 4px;
+    margin-bottom: 16px;
+  }
+  .header h1 {
+    font-size: 34px;
+    font-weight: 700;
+    color: var(--heading);
+    letter-spacing: -0.5px;
+    margin-bottom: 6px;
+  }
+  .header .subtitle {
+    font-size: 18px;
+    color: var(--warn);
+    font-weight: 400;
+  }
+  .header .subtitle-sub {
+    font-size: 13px;
+    color: var(--text-dim);
+    margin-top: 10px;
+    max-width: 720px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .container {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 40px;
+  }
+  h2 {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--heading);
+    margin: 48px 0 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+  }
+  h2:first-child { margin-top: 0; }
+  h3 {
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--accent);
+    margin: 28px 0 12px;
+  }
+  p { margin-bottom: 14px; }
+  strong { color: var(--heading); }
+  em { color: var(--accent); font-style: italic; }
+  ul, ol { margin: 0 0 14px 22px; }
+  li { margin-bottom: 6px; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+    margin: 16px 0;
+  }
+  table th {
+    text-align: left;
+    padding: 10px 14px;
+    background: var(--surface2);
+    color: var(--text-dim);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 600;
+    border-bottom: 1px solid var(--border);
+  }
+  table td {
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  table tr:last-child td { border-bottom: none; }
+  table td:first-child {
+    font-weight: 700;
+    color: var(--heading);
+  }
+  .badge {
+    display: inline-block;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    padding: 2px 7px;
+    border-radius: 3px;
+    margin-left: 6px;
+    vertical-align: middle;
+    text-transform: uppercase;
+  }
+  .badge-red { background: var(--danger); color: #fff; }
+  .badge-green { background: var(--accent2); color: var(--bg); }
+  .badge-blue { background: var(--accent); color: var(--bg); }
+  .badge-yellow { background: var(--warn); color: var(--bg); }
+  .badge-purple { background: var(--purple); color: var(--bg); }
+  .tldr-box {
+    background: linear-gradient(135deg, rgba(79,195,247,0.1), rgba(255,183,77,0.05));
+    border: 2px solid var(--accent);
+    border-radius: 10px;
+    padding: 24px 28px;
+    margin: 24px 0 32px;
+  }
+  .tldr-box h3 {
+    color: var(--accent);
+    margin-top: 0;
+    font-size: 15px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+  .quote-box {
+    background: var(--surface);
+    border-left: 3px solid var(--accent);
+    padding: 16px 22px;
+    margin: 16px 0;
+    font-style: italic;
+    color: var(--text);
+    border-radius: 0 6px 6px 0;
+  }
+  .quote-box .src {
+    display: block;
+    margin-top: 8px;
+    font-style: normal;
+    font-size: 12px;
+    color: var(--text-dim);
+  }
+  .honest-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--purple);
+    border-radius: 8px;
+    padding: 22px 26px;
+    margin: 24px 0;
+  }
+  .honest-box h3 {
+    color: var(--purple);
+    margin-top: 0;
+    margin-bottom: 14px;
+  }
+  .honest-box ol { margin-left: 20px; }
+  .honest-box ol li { margin-bottom: 12px; }
+  .punchline-box {
+    background: linear-gradient(135deg, rgba(79,195,247,0.08), rgba(179,157,219,0.05));
+    border: 2px solid rgba(79,195,247,0.3);
+    border-radius: 10px;
+    padding: 28px;
+    margin: 32px 0;
+    text-align: center;
+  }
+  .punchline-box h3 {
+    color: var(--accent);
+    font-size: 18px;
+    margin-top: 0;
+    margin-bottom: 14px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+  .punchline-box p {
+    font-size: 15.5px;
+    line-height: 1.8;
+    max-width: 760px;
+    margin: 0 auto 10px;
+    color: var(--text);
+  }
+  .watchlist {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 18px 24px;
+    margin: 20px 0;
+  }
+  .watchlist ul { margin-left: 20px; }
+  .watchlist ul li { margin-bottom: 8px; font-size: 14px; }
+  .sources { font-size: 12.5px; color: var(--text-dim); }
+  .sources a { color: var(--accent); text-decoration: none; }
+  .sources a:hover { text-decoration: underline; }
+  .footer {
+    border-top: 1px solid var(--border);
+    margin-top: 50px;
+    padding-top: 20px;
+    color: var(--text-dim);
+    font-size: 12px;
+    text-align: center;
+  }
+  .delta-callout {
+    background: var(--surface2);
+    border-left: 3px solid var(--accent);
+    border-radius: 0 8px 8px 0;
+    padding: 14px 20px;
+    margin: 16px 0 20px;
+    font-size: 13.5px;
+    color: var(--text);
+  }
+  .delta-callout .label {
+    display: block;
+    font-size: 10.5px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .caveat {
+    font-size: 12px;
+    color: var(--warn);
+    font-style: italic;
+  }
+  .pos { color: var(--accent2); font-weight: 700; }
+  .neg { color: var(--danger); font-weight: 700; }
+  .flat { color: var(--text-dim); font-weight: 700; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="day-tag">Monday Reopen — AI Stocks Rally on No Confirmed Catalyst While Financing-Fragility Headlines Pile Up</div>
+  <h1>Daily News Brief — December 14, 2026</h1>
+  <div class="subtitle">Morning Brief · Day 290, Monday</div>
+  <div class="subtitle-sub">Run: ~06:30 PT · 290th consecutive zero-position day · Lutnick's Senate hearing &amp; Micron earnings T-3 days · AI analyst source: research/2026/2026-12-14-update.md (first new report since Dec 11)</div>
+</div>
+
+<div class="container">
+
+<div class="tldr-box">
+<h3>TL;DR — What changed and why it matters</h3>
+<ul>
+<li><strong>A genuine, unresolved split as the week reopens.</strong> Evercore cut NVIDIA's price target to $151 from $184 citing named Nscale/Firmus financing failures, TeraWulf is marketing a ~$5B bond larger than its own market cap, and Blackstone/Coatue walked away from leading Lambda's pre-IPO round — yet CRWV (+6.77%), NBIS (+5.59%), and MU (+5.78%) are rallying hard this morning with no confirmed catalyst. Don't resolve this tension prematurely; watch which side wins over the next few sessions.</li>
+<li><strong>Polymarket's AI-bubble-burst contract continued easing to 47.5% Yes</strong> (from Sunday's 49.3%) — a fourth straight session of decline from Dec 10's 67.6-68% peak, moving opposite to the week's fundamental financing news.</li>
+<li><strong>Bitcoin reversed hard, -2.44% to $46,757.50</strong>, the one major asset trading down this morning even as equities rallied — a cross-asset divergence worth watching.</li>
+<li><strong>Anthropic's first post-IPO lockup tranche opens tomorrow (Dec 15, 6am ET)</strong> — the first real test of early-investor/employee selling demand, distinct from the IPO book itself.</li>
+<li><strong>Iran/geopolitics genuinely quiet</strong> — no new conscription-bill or Hormuz developments; the two tracked Polymarket contracts didn't even re-price overnight (stale, not freshly flat).</li>
+</ul>
+</div>
+
+<h2>Iran / Middle East Geopolitics</h2>
+<div class="delta-callout">
+<span class="label">Delta since Sunday morning</span>
+No material change. Both tracked Polymarket contracts re-confirmed but not freshly re-priced.
+</div>
+<p>A search this morning for new reporting on Agudat Yisrael's position on the Haredi-conscription bill, or any fresh Strait of Hormuz incident, found nothing dated December 14. The one related item located — a Times of Israel liveblog entry headlined "meeting of UTJ rabbis on Eisenkot's conscription legislation ends, no immediate word on decision" — is dated <strong>December 6</strong>, not today, and is already superseded by what this file has logged since (Degel HaTorah's rabbinic leadership giving a green light, Agudat Yisrael not signing off). Treat it as background catch-up, not a new development.</p>
+<p>Polymarket re-confirms both tracked contracts flat: <strong>US invades Iran before 2027 at 2% Yes</strong> ($83.69M volume) and <strong>Strait of Hormuz traffic normal by Dec 31 at &lt;1% Yes</strong> ($19.17M volume) — but neither contract's dateModified stamp advanced past Saturday, meaning these are confirmed-stale reads, not a fresh overnight repricing.</p>
+<p class="caveat">This is a genuinely quiet beat today, not an under-searched one — but the stale Polymarket timestamps are a real, if minor, gap worth closing with a cleaner same-day fetch tomorrow.</p>
+
+<h2>Markets / Macro</h2>
+<div class="delta-callout">
+<span class="label">Delta since Sunday morning</span>
+Equities and QQQ rally hard, VIX falls further; Bitcoin reverses sharply lower; AI-bubble contract continues its unwind.
+</div>
+<table>
+<tr><th>Indicator</th><th>Level</th><th>Note</th></tr>
+<tr><td>SPY</td><td class="pos">$709.15 (+0.55%)</td><td>live IBKR premarket, ~06:24 PT / 9:24 ET</td></tr>
+<tr><td>QQQ</td><td class="pos">$647.34 (+1.06%)</td><td>leading the rally; tech/AI-heavy</td></tr>
+<tr><td>VIX</td><td class="pos">$22.50 (-3.23%)</td><td>continued vol collapse from Friday's close</td></tr>
+<tr><td>GLD</td><td class="neg">$337.17 (-1.06%)</td><td>pulling back as risk appetite returns</td></tr>
+<tr><td>USO</td><td class="pos">$130.40 (+1.19%)</td><td>oil-proxy higher</td></tr>
+<tr><td>Bitcoin</td><td class="neg">$46,757.50 (-2.44%)</td><td>reversing Sunday's bounce to $48,002 — the one major asset trading down this morning</td></tr>
+<tr><td>AI-bubble contract (Dec 31, 2026)</td><td class="neg">47.5% Yes</td><td>down from Sunday's 49.3% — fourth straight session of decline from the Dec 10 peak</td></tr>
+</table>
+<p>The equity/vol tape is unambiguously risk-on this morning — but it sits in direct tension with three AI-infrastructure-financing-fragility stories that broke in the same 24-48 hour window (full detail in AI Ecosystem below): Evercore's granular NVDA price-target cut naming specific neocloud financing failures, TeraWulf's oversized bond marketing, and Blackstone/Coatue's exit from Lambda's pre-IPO round. None of that bearish news shows up in today's price action. Either the market has already priced the financing-fragility thread in, or today's rally is unrelated and the bear case simply hasn't been tested yet — this file is not going to force a resolution onto that question before more sessions clarify it.</p>
+<p class="caveat">Bitcoin's reversal (-2.44%) moving opposite to the equity rally is itself a data point worth watching — a genuine cross-asset divergence, not yet explained.</p>
+
+<h2>AI Ecosystem</h2>
+<div class="delta-callout">
+<span class="label">Delta since Sunday morning</span>
+First new upstream report since Thursday Dec 11 — catching up four days of research in one pass. Material financing-fragility cluster.
+</div>
+<p><strong>Three AI-infrastructure-financing stories landed in the same window, per the upstream analyst's Dec 14 report:</strong> Evercore ISI cut NVIDIA's price target to <strong>$151 from $184</strong> (In Line/Hold maintained), naming Nscale's unfinanced 1.37GW project and Firmus's stalled build (after a failed IPO) specifically, and cutting modeled 2028 neocloud revenue to $64B from a prior $177B — seven banks have now cut NVDA targets this week per Coinotag. TeraWulf is reportedly marketing a <strong>~$5B bond</strong> (up from the ~$3.5B figure logged in August) for its Anthropic-leased Hawesville, Kentucky campus — a raise larger than TeraWulf's own ~$4.6B market cap; Reuters said it could not independently verify the FT's reporting, and the exact size is unsettled across sources ($3.5-5.25B). Blackstone and Coatue have <strong>walked away from leading Lambda's up-to-$4B pre-IPO round</strong> at a $14.5B pre-money valuation — a different Lambda exposure than its $34.9B Anthropic services contract (terminable on a site-lease slip, logged Nov 18), meaning the same counterparty is now showing stress on both its customer-contract and its own equity-financing legs.</p>
+<p>None of these three moves an existing prediction probability or the computational-abundance thesis's 40/35/25 demand-regime weights; logged as disconfirming evidence on the financing-fragility sub-thesis. <strong>Notably, this file's own IBKR check found the opposite of what this cluster would predict</strong> — CRWV, NBIS, and MU are among this morning's biggest gainers with no confirmed same-day catalyst (see Portfolio Tickers).</p>
+<p>Other items: bipartisan Senate pressure on Commerce Secretary Lutnick over NVIDIA export-license enforcement continues ahead of his confirmed <strong>December 17</strong> hearing — a continuation of the governance saga, not a new escalation. <strong>Anthropic's first post-IPO lockup tranche opens tomorrow, December 15</strong> (~300-315M shares, sources disagree on the exact count) — the first real-world test of early-investor/employee selling demand; Citigroup set an $185 price target, the highest among underwriters. New Polymarket B200 and B300 compute-rental contracts for December 2026 now exist (a separate market family from the AI-bubble-burst contract tracked below) — Ornn index readings of $8.46/GPU-hr and $10.59/GPU-hr respectively.</p>
+
+<h2>Portfolio Tickers</h2>
+<div class="delta-callout">
+<span class="label">Delta since Sunday morning</span>
+Sharp rally across the AI-adjacent complex, no confirmed same-day catalyst for any individual name.
+</div>
+<table>
+<tr><th>Ticker</th><th>Level</th><th>Why</th></tr>
+<tr><td>NVDA</td><td class="flat">$127.71 (+0.14%)</td><td>essentially flat despite Evercore's cut to $151 and seven banks trimming targets this week</td></tr>
+<tr><td>MU</td><td class="pos">$800.51 (+5.78%)</td><td>large, unexplained jump — no dated catalyst found; fiscal Q1 earnings land Dec 17</td></tr>
+<tr><td>CRWV</td><td class="pos">$43.51 (+6.77%)</td><td>rallying despite today's Lambda/TeraWulf financing-fragility headlines; no confirmed catalyst</td></tr>
+<tr><td>NBIS</td><td class="pos">$89.00 (+5.59%)</td><td>same pattern as CRWV — no confirmed catalyst</td></tr>
+<tr><td>AMD</td><td class="pos">$433.50 (+3.15%)</td><td>no company-specific news found</td></tr>
+<tr><td>AMZN</td><td class="pos">$255.33 (+1.16%)</td><td>no company-specific news found</td></tr>
+<tr><td>TSM (ADR)</td><td class="pos">$332.53 (+0.47%)</td><td>no company-specific news found</td></tr>
+<tr><td>XLE</td><td class="pos">$59.02 (+0.34%)</td><td>tracking USO's +1.19%</td></tr>
+</table>
+<p>290th consecutive zero-position day. This is the cleanest same-day split this file has logged between bearish fundamental financing news and bullish price action — a rally with no confirmed cause is not a reason to chase, and 290 sessions at zero positions still looks right pending clarity on which side (the financing fragility or the price action) is the leading signal.</p>
+
+<h2>Private Credit</h2>
+<div class="delta-callout">
+<span class="label">Delta since Sunday morning</span>
+OWL/APO/ARCC confirmed via IBKR, mixed and decoupled from the broader complex's rally; KKR exit report now sourced more specifically, still undated.
+</div>
+<p>Live IBKR reads as the week reopens: <strong>OWL $8.91 (-0.11%), APO $110.23 (-0.56%), ARCC $18.73 (+1.52%)</strong> — a mixed, modest session that is not tracking the sharp rally underway in the core AI-adjacent complex this morning (CRWV +6.77%, NBIS +5.59%, MU +5.78%). The KKR global-head-of-private-credit-exit report is now sourced to GlobalCapital specifically, framed around KKR separately filing paperwork for a third "Lending Partners" direct-lending fund — a firmer source than the undated secondary reports this file has carried since Dec 11, but the article is paywalled and still shows no publication date.</p>
+<p>Cross-beat context: today's Evercore/TeraWulf/Lambda financing-fragility cluster (AI Ecosystem above) is exactly the kind of AI-financing stress this sector is exposed to via CoreWeave/Nscale-adjacent credit, while the Polymarket AI-bubble-burst contract continued easing to 47.5% Yes — a modestly positive signal in tension with today's bearish financing headlines, not yet resolved either way.</p>
+
+<h2>Polymarket Calibration</h2>
+<div class="delta-callout">
+<span class="label">Delta since Sunday morning</span>
+AI-bubble contract's unwind continues; Iran-beat contracts re-confirmed but stale.
+</div>
+<table>
+<tr><th>Market</th><th>Sunday AM</th><th>This morning</th><th>Delta</th><th>Confidence</th></tr>
+<tr><td>AI bubble burst by Dec 31, 2026</td><td class="flat">49.3%</td><td class="neg">47.5%</td><td>-1.8pp</td><td>High — direct fetch</td></tr>
+<tr><td>AI bubble burst by June 30, 2027</td><td class="flat">76%</td><td class="flat">78%</td><td>+2pp (noise)</td><td>High — direct fetch</td></tr>
+<tr><td>US invades Iran before 2027</td><td class="flat">2%</td><td class="flat">2%</td><td>Flat (stale)</td><td>Re-confirmed, not freshly re-priced</td></tr>
+<tr><td>Hormuz traffic normal by Dec 31</td><td class="flat">&lt;1%</td><td class="flat">&lt;1%</td><td>Flat (stale)</td><td>Re-confirmed, not freshly re-priced</td></tr>
+</table>
+<p><strong>Read:</strong> the AI-bubble contract's continued unwind — now a fourth straight session of decline from Dec 10's 67.6-68% peak, toward the 33.9-34% pre-spike baseline — moved the same direction as this morning's equity rally and the opposite direction from today's Evercore/TeraWulf/Lambda financing-fragility cluster. Per Andres's standing rule to weight Polymarket over pundit/analyst takes, this is worth taking seriously rather than dismissing as noise — but it's also a live, unresolved test of that rule, since the fundamental news genuinely worsened today. The Fed-path and Huang-removal contracts remain a standing fetch gap across many sessions now.</p>
+
+<div class="punchline-box">
+<h3>Bottom Line / Portfolio Implication</h3>
+<p>Today's real story isn't any single headline — it's the gap between two signals that should usually move together and didn't. Evercore's granular NVDA cut, TeraWulf's oversized bond ask, and Blackstone/Coatue's Lambda exit are three concrete, named-counterparty data points that the AI-infrastructure financing environment is getting harder, not easier. At the same time, the equity tape (QQQ +1.06%, CRWV +6.77%, NBIS +5.59%, MU +5.78%) and Polymarket's AI-bubble contract (down to 47.5%) both read as risk-on. One of these is going to be wrong, or at least premature, and this file isn't going to guess which before more sessions confirm it. The honest takeaway for the portfolio: nothing here argues for entering the AI-adjacent complex on today's strength — an unexplained rally sitting on top of deteriorating financing fundamentals is a reason for more caution, not less, and 290 consecutive zero-position days stands. Tomorrow's Anthropic lockup-tranche opening is the next concrete test of whether AI-equity demand is as resilient as today's price action suggests.</p>
+</div>
+
+<div class="watchlist">
+<strong>Watchlist for tomorrow's (evening) run:</strong>
+<ul>
+<li>Does today's unexplained AI-stack rally hold through the close, extend, or reverse once the Evercore/TeraWulf/Lambda headlines are fully digested?</li>
+<li>Anthropic's first post-IPO lockup tranche opens tomorrow morning (6:00am ET) — the first real test of early-investor/employee selling demand.</li>
+<li>Whether the AI-bubble Polymarket contract keeps unwinding toward 33.9-34% or stabilizes near today's 47.5%.</li>
+<li>A same-day, non-stale fetch on the Iran-invasion and Hormuz Polymarket contracts.</li>
+<li>Any dated confirmation of the KKR private-credit-exit report.</li>
+<li>Lutnick's Senate Banking hearing and Micron's fiscal Q1 earnings both land December 17 — two days out.</li>
+</ul>
+</div>
+
+<div class="footer sources">
+<strong>Sources:</strong>
+<p>
+<a href="https://finance.yahoo.com/markets/stocks/articles/evercore-lowers-nvidia-price-target-105753913.html">Yahoo Finance, Evercore cuts NVIDIA price target</a> ·
+<a href="https://www.tipranks.com/news/nvidia-price-target-cut-to-151-by-top-rated-analyst-on-neocloud-funding-risks">TipRanks, NVIDIA price target cut on neocloud funding risks</a> ·
+<a href="https://dealroom.co/news/178900-terawulf-plans-5b-bond-for-anthropic-site-backed-by-google-rent-guarante/">Dealroom, TeraWulf plans $5B bond for Anthropic site</a> ·
+<a href="https://dealroom.co/news/180084-blackstone-and-coatue-walk-away-from-lambda-s-4b-pre-ipo-round/">Dealroom, Blackstone and Coatue walk away from Lambda's pre-IPO round</a> ·
+<a href="https://www.anthropic.com/news/risk-report-updates">Anthropic, risk report updates</a> ·
+<a href="https://www.bostonglobe.com/2026/12/06/nation/gop-lutnick-china-chip-exports/">Boston Globe, GOP pressure on Lutnick over China chip exports</a> ·
+<a href="https://www.timesofisrael.com/liveblog_entry/meeting-of-utj-rabbis-on-eisenkots-conscription-legislation-ends-no-immediate-word-on-decision/">Times of Israel, UTJ rabbis meeting on conscription legislation</a> ·
+<a href="https://polymarket.com/event/ai-bubble-burst-by">Polymarket, AI bubble burst by</a> ·
+<a href="https://polymarket.com/event/will-the-us-invade-iran-before-2027">Polymarket, US invades Iran before 2027</a> ·
+<a href="https://polymarket.com/event/strait-of-hormuz-traffic-returns-to-normal-by-december-31">Polymarket, Hormuz traffic normal by Dec 31</a> ·
+<a href="https://www.globalcapital.com/article/28msrwf3i64sdcbmba9i4/levfin/levfin-people-and-markets/kkrs-global-head-of-private-debt-exits">GlobalCapital, KKR's global head of private debt exits</a>
+</p>
+<p style="margin-top:16px;">Generated by Andres's unattended daily news analyst. Live market data via IBKR (premarket snapshot ~06:24 PT / 9:24 ET). Internal state files cross-referenced and revised this morning: state/iran.md, state/markets.md, state/ai.md, state/portfolio-context.md, state/private-credit.md, state/polymarket.md.</p>
+</div>
+
+</div>
+</body>
+</html>
