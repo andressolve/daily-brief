@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daily News Brief — December 16, 2026 (Morning)</title>
+<style>
+  :root {
+    --bg: #0b0e14;
+    --surface: #121820;
+    --surface2: #1a2230;
+    --border: #243044;
+    --text: #c8d3e0;
+    --text-dim: #6b7d93;
+    --heading: #e8edf3;
+    --accent: #4fc3f7;
+    --accent2: #81c784;
+    --warn: #ffb74d;
+    --danger: #ef5350;
+    --gold: #ffd54f;
+    --purple: #b39ddb;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'SF Pro Text', -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    font-size: 15px;
+  }
+  .header {
+    background: linear-gradient(135deg, #1a0a0a 0%, #2a0a1a 50%, #0a1a2e 100%);
+    border-bottom: 1px solid var(--danger);
+    padding: 50px 40px 40px;
+    text-align: center;
+  }
+  .header .day-tag {
+    display: inline-block;
+    background: rgba(239,83,80,0.2);
+    border: 1px solid rgba(239,83,80,0.4);
+    color: var(--danger);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 4px 14px;
+    border-radius: 4px;
+    margin-bottom: 16px;
+  }
+  .header h1 {
+    font-size: 34px;
+    font-weight: 700;
+    color: var(--heading);
+    letter-spacing: -0.5px;
+    margin-bottom: 6px;
+  }
+  .header .subtitle {
+    font-size: 18px;
+    color: var(--warn);
+    font-weight: 400;
+  }
+  .header .subtitle-sub {
+    font-size: 13px;
+    color: var(--text-dim);
+    margin-top: 10px;
+    max-width: 720px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .container {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 40px;
+  }
+  h2 {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--heading);
+    margin: 48px 0 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+  }
+  h2:first-child { margin-top: 0; }
+  h3 {
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--accent);
+    margin: 28px 0 12px;
+  }
+  p { margin-bottom: 14px; }
+  strong { color: var(--heading); }
+  em { color: var(--accent); font-style: italic; }
+  ul, ol { margin: 0 0 14px 22px; }
+  li { margin-bottom: 6px; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+    margin: 16px 0;
+  }
+  table th {
+    text-align: left;
+    padding: 10px 14px;
+    background: var(--surface2);
+    color: var(--text-dim);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 600;
+    border-bottom: 1px solid var(--border);
+  }
+  table td {
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  table tr:last-child td { border-bottom: none; }
+  table td:first-child {
+    font-weight: 700;
+    color: var(--heading);
+  }
+  .badge {
+    display: inline-block;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    padding: 2px 7px;
+    border-radius: 3px;
+    margin-left: 6px;
+    vertical-align: middle;
+    text-transform: uppercase;
+  }
+  .badge-red { background: var(--danger); color: #fff; }
+  .badge-green { background: var(--accent2); color: var(--bg); }
+  .badge-blue { background: var(--accent); color: var(--bg); }
+  .badge-yellow { background: var(--warn); color: var(--bg); }
+  .badge-purple { background: var(--purple); color: var(--bg); }
+  .tldr-box {
+    background: linear-gradient(135deg, rgba(239,83,80,0.1), rgba(255,183,77,0.05));
+    border: 2px solid var(--danger);
+    border-radius: 10px;
+    padding: 24px 28px;
+    margin: 24px 0 32px;
+  }
+  .tldr-box h3 {
+    color: var(--danger);
+    margin-top: 0;
+    font-size: 15px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+  .delta-callout {
+    background: var(--surface2);
+    border-left: 3px solid var(--accent);
+    border-radius: 0 6px 6px 0;
+    padding: 12px 18px;
+    margin: 16px 0 20px;
+    font-size: 13.5px;
+    color: var(--text-dim);
+  }
+  .delta-callout strong { color: var(--accent); }
+  .faction-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+    margin: 20px 0;
+  }
+  .faction-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 22px 26px;
+    border-left: 4px solid var(--border);
+  }
+  .faction-card.f-irgc { border-left-color: var(--danger); }
+  .faction-card.f-hawk { border-left-color: var(--warn); }
+  .faction-card.f-civ { border-left-color: var(--accent); }
+  .faction-card.f-ref { border-left-color: var(--accent2); }
+  .faction-card.f-cler { border-left-color: var(--purple); }
+  .faction-card h4 {
+    font-size: 16px;
+    color: var(--heading);
+    margin-bottom: 4px;
+  }
+  .faction-card .lead {
+    font-size: 12px;
+    color: var(--text-dim);
+    margin-bottom: 14px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .scenario-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 14px;
+    margin: 20px 0;
+  }
+  .scenario-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 18px 20px;
+  }
+  .scenario-card .pct {
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--accent);
+    font-variant-numeric: tabular-nums;
+  }
+  .scenario-card h4 {
+    font-size: 14px;
+    color: var(--heading);
+    margin: 4px 0 10px;
+  }
+  .scenario-card p {
+    font-size: 13px;
+    color: var(--text);
+    margin: 0;
+  }
+  .scenario-card.red .pct { color: var(--danger); }
+  .scenario-card.yellow .pct { color: var(--warn); }
+  .scenario-card.green .pct { color: var(--accent2); }
+  .scenario-card.purple .pct { color: var(--purple); }
+  .quote-box {
+    background: var(--surface);
+    border-left: 3px solid var(--accent);
+    padding: 16px 22px;
+    margin: 16px 0;
+    font-style: italic;
+    color: var(--text);
+    border-radius: 0 6px 6px 0;
+  }
+  .quote-box .src {
+    display: block;
+    margin-top: 8px;
+    font-style: normal;
+    font-size: 12px;
+    color: var(--text-dim);
+  }
+  .honest-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--purple);
+    border-radius: 8px;
+    padding: 22px 26px;
+    margin: 24px 0;
+  }
+  .honest-box h3 {
+    color: var(--purple);
+    margin-top: 0;
+    margin-bottom: 14px;
+  }
+  .honest-box ol { margin-left: 20px; }
+  .honest-box ol li { margin-bottom: 12px; }
+  .punchline-box {
+    background: linear-gradient(135deg, rgba(239,83,80,0.08), rgba(79,195,247,0.05));
+    border: 2px solid rgba(239,83,80,0.3);
+    border-radius: 10px;
+    padding: 28px;
+    margin: 32px 0;
+    text-align: center;
+  }
+  .punchline-box h3 {
+    color: var(--danger);
+    font-size: 18px;
+    margin-top: 0;
+    margin-bottom: 14px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+  .punchline-box p {
+    font-size: 15.5px;
+    line-height: 1.8;
+    max-width: 760px;
+    margin: 0 auto 10px;
+    color: var(--text);
+  }
+  .watchlist {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 18px 24px;
+    margin: 20px 0;
+  }
+  .watchlist ul { margin-left: 20px; }
+  .watchlist ul li { margin-bottom: 8px; font-size: 14px; }
+  .sources { font-size: 12.5px; color: var(--text-dim); }
+  .sources a { color: var(--accent); text-decoration: none; }
+  .sources a:hover { text-decoration: underline; }
+  .footer {
+    border-top: 1px solid var(--border);
+    margin-top: 50px;
+    padding-top: 20px;
+    color: var(--text-dim);
+    font-size: 12px;
+    text-align: center;
+  }
+  .up { color: var(--accent2); }
+  .down { color: var(--danger); }
+  .flat { color: var(--text-dim); }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="day-tag">Morning Brief · Day 292</div>
+  <h1>Daily News Brief — December 16, 2026</h1>
+  <div class="subtitle">The tape round-tripped overnight — a broad AI-stack rally shrugs off two more NVIDIA headlines and a new frontier-AI lawsuit</div>
+  <div class="subtitle-sub">Run: ~07:20 PT &middot; 292nd consecutive zero-position day &middot; Lutnick hearing &amp; Micron earnings both T-1 day (Dec 17)</div>
+</div>
+
+<div class="container">
+
+<!-- ====================== TL;DR ====================== -->
+<div class="tldr-box">
+  <h3>TL;DR — What changed overnight</h3>
+  <ul>
+    <li><strong>The tape round-tripped.</strong> Yesterday's risk-off close (SPY -1.59%, NVDA -4.79%) reversed into a broad AI-stack rally this morning: SPY +0.16%, QQQ +0.92%, VIX -3.07%. NVDA, AMD, MU, TSM, CRWV and ANT are all up, several sharply.</li>
+    <li><strong>NVIDIA's governance saga added two more threads, and the market shrugged.</strong> Reuters/NYT reported Huang admitted additional foreign-national affairs to Congress; WSJ reported the New York AG has subpoenaed NVIDIA (a second state probe after California's). NVDA is rallying, not selling off, on both.</li>
+    <li><strong>A genuinely new legal escalation:</strong> four state attorneys general (Rhode Island, New Mexico, Kentucky, New Hampshire) sued OpenAI, Anthropic, Google, Meta, SpaceX and four Chinese AI labs seeking to halt frontier-model releases. New prediction logged at 12% odds any injunction is actually granted.</li>
+    <li><strong>Private credit is the one name not participating.</strong> OWL, APO and ARCC are all red again this morning even as the broader complex rallies hard — a clean decoupling in the opposite direction, now a three-session pattern.</li>
+    <li><strong>The most consequential open gap: Polymarket's AI-bubble-burst contracts couldn't be confirmed via direct fetch again this morning.</strong> Last night's secondary-sourced, unconfirmed 86%/95% read is now two days stale — exactly the data point that would matter most on a rally morning like today.</li>
+  </ul>
+</div>
+
+<!-- ====================== IRAN ====================== -->
+<h2>Iran / Middle East Geopolitics</h2>
+<div class="delta-callout"><strong>Delta since last night:</strong> None. A fifth-plus consecutive confirmed-quiet check.</div>
+<p>A dedicated search this morning for new reporting on the Haredi-conscription bill (whether Agudat Yisrael's rabbinic leadership has followed Degel HaTorah's green light, or a floor vote has been scheduled) and for any fresh Hormuz/Gulf incident again found nothing dated December 16. A direct fetch of Polymarket's "US invades Iran before 2027" contract succeeded this morning — a small capability win — confirming <strong>2% Yes, $83.67M volume</strong>, though the page's own <code>dateModified</code> stamp shows it was not freshly re-priced since Dec 15. The Strait-of-Hormuz-traffic-normal-by-Dec-31 contract page again returned only client-side navigation with no usable probability — the same standing rendering gap.</p>
+<p>Today's dominant cross-beat story (the AI-stack rally and NVIDIA's twin governance threads, below) has no identified Iran/Gulf dimension.</p>
+<div class="watchlist">
+  <ul>
+    <li>Whether Agudat Yisrael's rabbinic leadership follows Degel HaTorah's green light on the conscription framework</li>
+    <li>A floor vote on the conscription bill</li>
+    <li>Any new Hormuz incident</li>
+    <li>A working fetch method for the Strait-of-Hormuz Polymarket contract — unresolved across many consecutive runs</li>
+  </ul>
+</div>
+
+<!-- ====================== MARKETS ====================== -->
+<h2>Markets / Macro</h2>
+<div class="delta-callout"><strong>Delta since last night:</strong> Full reversal — yesterday's risk-off close gave way to a broad AI-stack rally.</div>
+<p>Live IBKR reads (change vs. yesterday's close, ~07:02 PT): <strong>SPY $689.65 (<span class="up">+0.16%</span>)</strong>, <strong>QQQ $632.27 (<span class="up">+0.92%</span>)</strong>, <strong>VIX $24.62 (<span class="down">-3.07%</span></strong> from yesterday's $25.40 close<strong>)</strong> &mdash; calming, continuing this week's whipsaw pattern rather than settling in either direction. <strong>GLD $333.30 (<span class="down">-1.72%</span>)</strong>, <strong>USO $130.46 (<span class="up">+2.41%</span>)</strong> &mdash; oil notably bid while gold sells off; no dated catalyst found for either move specifically. <strong>IBIT $24.49 (<span class="down">-4.60%</span>)</strong> &mdash; Bitcoin's proxy extending its losing streak further, now a fifth-plus weak session.</p>
+<p>The rally is concentrated in the named AI-adjacent complex: per the AI-ecosystem analyst's Dec 16 report, NVDA, AVGO, TSM, MU, ANET, CRWV, NBIS and ASML are all up premarket/live. Financial media (unconfirmed against a primary transcript) ties this in part to Trump's continued public defense of Jensen Huang amid the congressional export-control probe, and to anticipation of Thursday's Micron earnings. This lands the same morning two new NVIDIA governance threads broke &mdash; see AI Ecosystem below &mdash; and the market is rallying through both, not selling the news.</p>
+<div class="watchlist">
+  <ul>
+    <li>Whether today's rally holds through the close, or round-trips again the way the tape has repeatedly this week</li>
+    <li>A working direct-fetch method for the AI-bubble-burst Polymarket contracts</li>
+    <li>Lutnick's Senate Banking hearing and Micron's fiscal Q1 earnings, both Dec 17 &mdash; one day out</li>
+  </ul>
+</div>
+
+<!-- ====================== AI ECOSYSTEM ====================== -->
+<h2>AI Ecosystem</h2>
+<div class="delta-callout"><strong>Delta since last night:</strong> New upstream report reviewed in full. Two new NVIDIA governance threads, plus a genuinely new multi-state lawsuit against the frontier labs.</div>
+<p><strong>AI analyst source reviewed: <code>research/2026/2026-12-16-update.md</code></strong> (report date 2026-12-16, "as of" 06:10 PT / 09:10 ET) &mdash; today's scheduled weekday report, on time, read in full.</p>
+<p><strong>Reuters and the New York Times reported that Jensen Huang admitted additional foreign-national affairs to Congress</strong> &mdash; a woman in Taiwan and at least one other &mdash; beyond the two previously disclosed, during closed-door testimony to the House Foreign Affairs Committee and the House Select Committee on the CCP. NVIDIA says Huang's testimony (no affairs with foreign nationals after 2023) is accurate, which implicitly dates the newly disclosed relationships to before 2023. <strong>Separately, the Wall Street Journal reported the New York Attorney General has subpoenaed NVIDIA</strong> over Huang's affairs and Megaspeed dealings, examining whether the board and executives knew &mdash; a second state-AG probe, after California opened its own in November. The upstream analyst holds P056 (NVIDIA S&amp;P downgrade-risk, inside the CreditWatch window) at 70% with a context note on both items &mdash; treating them as an extension of an already-priced-in pattern, not a new risk category.</p>
+<p><strong>A genuinely new escalation: four state attorneys general &mdash; Rhode Island's Peter Neronha, New Mexico's Raúl Torrez (both Democrats), Kentucky's Russell Coleman and New Hampshire's John Formella (both Republicans) &mdash; sued OpenAI, Anthropic, Google, Meta, SpaceX, and Chinese firms Alibaba, DeepSeek, Moonshot AI and Z.ai in federal court</strong>, seeking a preliminary injunction against releasing new "high-risk" models until the companies demonstrate safety. This is distinct from November's nonprofit-led suit and the earlier state child-safety suits against OpenAI alone &mdash; the first state-AG action explicitly targeting frontier training/release on catastrophic-risk grounds, notably excluding Microsoft and Amazon as defendants. The AGs' joint statement: "AI companies should not be their own safety inspectors." <strong>New prediction P062 logged: 12% subjective odds</strong> that any federal court actually grants an injunction or TRO against any named defendant by 2027-06-30, reflecting courts' historical reluctance to grant sweeping injunctive relief against ongoing product development absent imminent, concrete harm.</p>
+<p>No change to the computational-abundance thesis's 40/35/25 demand-regime weights. Nebius's OpenRouter-channel volume moved -3.1% week-over-week (Dec 15 complete day), reversing the prior day's +7.2% reading &mdash; oscillating around flat over four readings rather than showing a durable direction.</p>
+
+<!-- ====================== PORTFOLIO ====================== -->
+<h2>Portfolio Tickers</h2>
+<div class="delta-callout"><strong>Delta since last night:</strong> Broad rally across the named complex; AMZN is the lone red name.</div>
+<table>
+  <tr><th>Ticker</th><th>Live</th><th>Change vs. yesterday's close</th><th>What's new</th></tr>
+  <tr><td>NVDA</td><td>$121.42</td><td class="up">+1.85%</td><td>Rallying despite two fresh governance headlines (Huang affairs, NY AG subpoena) &mdash; the market is treating both as background noise for now.</td></tr>
+  <tr><td>AMD</td><td>$434.35</td><td class="up">+4.46%</td><td>No company-specific catalyst identified; tracking the broader complex.</td></tr>
+  <tr><td>MU</td><td>$789.44</td><td class="up">+6.21%</td><td>Biggest mover in the complex, two sessions ahead of Dec 17 fiscal Q1 earnings.</td></tr>
+  <tr><td>TSM (ADR)</td><td>$327.90</td><td class="up">+3.30%</td><td>Tracking the broader chip-complex rally.</td></tr>
+  <tr><td>CRWV</td><td>$43.88</td><td class="up">+6.40%</td><td>No company-specific catalyst identified.</td></tr>
+  <tr><td>NBIS</td><td>$87.00</td><td class="up">+1.67%</td><td>Wire reports of a Baird price-target cut on 2027 funding concerns remain <strong>unconfirmed</strong> against Baird's own note.</td></tr>
+  <tr><td>AMZN</td><td>$246.10</td><td class="down">-1.90%</td><td>The one named ticker in the red &mdash; still digesting its role as NVIDIA's 364-day payment-terms counterparty.</td></tr>
+  <tr><td>XLE</td><td>$56.90</td><td class="flat">-0.11%</td><td>Essentially flat despite USO's +2.41% move &mdash; an unexplained dislocation worth watching.</td></tr>
+  <tr><td>ANT (Anthropic)</td><td>$132.36</td><td class="up">+2.43%</td><td>A third straight positive session since the lockup tranche opened &mdash; now a real pattern, not a single-day read.</td></tr>
+</table>
+<p><strong>Read:</strong> 292 sessions at zero positions continues. A rally that shrugs off two governance headlines and a new frontier-AI lawsuit is itself informative &mdash; the market is pricing all three as background noise for now, which argues for watching the next incremental disclosure (tomorrow's Lutnick hearing) rather than reacting to today's print.</p>
+
+<!-- ====================== PRIVATE CREDIT ====================== -->
+<h2>Private Credit</h2>
+<div class="delta-callout"><strong>Delta since last night:</strong> All three names red again, decoupling from the broader rally for a third straight session.</div>
+<p>Live reads (change vs. yesterday's close): <strong>OWL $8.28 (<span class="down">-1.78%</span>)</strong>, <strong>APO $104.32 (<span class="down">-1.52%</span>)</strong>, <strong>ARCC $17.53 (<span class="down">-0.40%</span>)</strong> &mdash; the cleanest decoupling this file has logged yet: the broader AI/equity tape is rallying hard and this trio is moving the opposite direction, not just lagging it. No new dated Blue Owl, Apollo, Ares Capital, or KKR company-specific news found this morning.</p>
+<p><strong>Read:</strong> this is the strongest evidence yet that the private-credit complex is being priced on its own financing-fragility exposure (Nscale/CoreWeave-adjacent credit, Blue Owl's redemption-structure change) rather than as a beta play on the broader AI trade.</p>
+
+<!-- ====================== POLYMARKET ====================== -->
+<h2>Polymarket Calibration</h2>
+<div class="delta-callout"><strong>Delta since last night:</strong> Invasion contract confirmed via direct fetch (unchanged); AI-bubble-burst contracts unreadable for a second straight run.</div>
+<table>
+  <tr><th>Market</th><th>Last confirmed level</th><th>This morning</th><th>Status</th></tr>
+  <tr><td>AI bubble burst by Dec 31, 2026</td><td>77-79% Yes (Dec 15 AM, direct fetch)</td><td class="flat">~86% Yes (reported, unconfirmed)</td><td>Unreadable again &mdash; 2nd straight run</td></tr>
+  <tr><td>AI bubble burst by June 30, 2027</td><td>90-91% Yes (Dec 15 AM, direct fetch)</td><td class="flat">~95% Yes (reported, unconfirmed)</td><td>Unreadable again &mdash; 2nd straight run</td></tr>
+  <tr><td>US invades Iran before 2027</td><td class="flat">2% Yes</td><td class="flat">2% Yes (confirmed, direct fetch)</td><td>Unchanged</td></tr>
+  <tr><td>Strait of Hormuz traffic normal by Dec 31</td><td class="flat">&lt;1% Yes</td><td class="flat">No reading (rendering gap)</td><td>Stale, extending</td></tr>
+</table>
+<p>A direct fetch of the invasion contract succeeded this morning, confirming 2% Yes ($83.67M volume) &mdash; unchanged, but a genuine primary-source read, not an inference. Both AI-bubble-burst event pages returned only JS-rendered navigation with no probability data, on both the specific event-slug URL and the broader markets landing page &mdash; a second consecutive run without a usable number. Last night's secondary-sourced, unconfirmed 86%/95% levels should <strong>not</strong> be treated as today's number. Per Andres's standing rule that Polymarket wins over pundit takes, this gap is costliest on exactly a day like today: a broad AI-stack rally is the session where confirming whether that reported spike held or reverted would be the single most valuable data point in this brief.</p>
+
+<!-- ====================== PUNCHLINE ====================== -->
+<div class="punchline-box">
+  <h3>Bottom Line / Portfolio Implication</h3>
+  <p>Today is a reversal of direction, not a resolution of anything. The same NVIDIA governance overhang that deepened yesterday's selloff (China export halt, Amazon payment terms) is still open, has now grown two more threads (additional admitted affairs, a second state-AG subpoena), and the market is rallying through all of it anyway &mdash; alongside a new multi-state lawsuit aimed at the entire frontier-AI sector. That is not evidence the risks have resolved; it is evidence the market is currently discounting incremental bad news on an already-known thread, which makes tomorrow's Lutnick hearing a more meaningful test than today's price action. The one name that isn't rallying &mdash; private credit (OWL/APO/ARCC), red for a third straight session while the broader complex rips &mdash; is the more interesting signal: it suggests sophisticated money is still pricing financing-fragility risk in that specific corner of the market independently of the broader AI-stack mood. The costliest gap today is informational, not fundamental: without a confirmed Polymarket AI-bubble read, there's no way to know whether sophisticated money's own bubble-burst pricing moved with today's rally or against it. Nothing here argues for revisiting 292 sessions at zero positions.</p>
+</div>
+
+<!-- ====================== SOURCES ====================== -->
+<h2>Sources</h2>
+<div class="sources">
+  <p><strong>NVIDIA governance:</strong></p>
+  <ul>
+    <li><a href="https://finance.yahoo.com/news/nvidia-ceo-huang-disclosed-more-004536234.html">Reuters/NYT via Yahoo Finance — NVIDIA CEO Huang disclosed more foreign-national affairs to Congress</a></li>
+  </ul>
+  <p><strong>Frontier-AI lawsuit:</strong></p>
+  <ul>
+    <li><a href="https://www.cnbc.com/2026/12/16/four-states-sue-anthropic-openai-meta-spacex-over-safety-concerns.html">CNBC — Four states sue Anthropic, OpenAI, Meta, SpaceX over safety concerns</a></li>
+  </ul>
+  <p><strong>Polymarket:</strong></p>
+  <ul>
+    <li><a href="https://polymarket.com/event/will-the-us-invade-iran-before-2027">Polymarket — Will the US invade Iran before 2027?</a> (direct fetch, confirmed 2% Yes this morning)</li>
+  </ul>
+  <p><strong>Upstream AI research:</strong> internal — <code>ai-ecosystem-analyst/research/2026/2026-12-16-update.md</code> (not externally linkable).</p>
+  <p><strong>Market data:</strong> Live IBKR snapshots, ~07:02 PT / 10:02 ET.</p>
+</div>
+
+<div class="footer">
+  Daily news brief compiled December 16, 2026, ~07:20 PT &middot; Morning brief &middot; Next run: evening wrap, December 16, 2026 (weekday)
+</div>
+
+</div>
+
+</body>
+</html>
