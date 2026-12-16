@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daily News Brief — December 15, 2026 (Evening Wrap)</title>
+<style>
+  :root {
+    --bg: #0b0e14;
+    --surface: #121820;
+    --surface2: #1a2230;
+    --border: #243044;
+    --text: #c8d3e0;
+    --text-dim: #6b7d93;
+    --heading: #e8edf3;
+    --accent: #4fc3f7;
+    --accent2: #81c784;
+    --warn: #ffb74d;
+    --danger: #ef5350;
+    --gold: #ffd54f;
+    --purple: #b39ddb;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'SF Pro Text', -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    font-size: 15px;
+  }
+  .header {
+    background: linear-gradient(135deg, #1a0a0a 0%, #2a0a1a 50%, #0a1a2e 100%);
+    border-bottom: 1px solid var(--danger);
+    padding: 50px 40px 40px;
+    text-align: center;
+  }
+  .header .day-tag {
+    display: inline-block;
+    background: rgba(239,83,80,0.2);
+    border: 1px solid rgba(239,83,80,0.4);
+    color: var(--danger);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 4px 14px;
+    border-radius: 4px;
+    margin-bottom: 16px;
+  }
+  .header h1 {
+    font-size: 34px;
+    font-weight: 700;
+    color: var(--heading);
+    letter-spacing: -0.5px;
+    margin-bottom: 6px;
+  }
+  .header .subtitle {
+    font-size: 18px;
+    color: var(--warn);
+    font-weight: 400;
+  }
+  .header .subtitle-sub {
+    font-size: 13px;
+    color: var(--text-dim);
+    margin-top: 10px;
+    max-width: 720px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .container {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 40px;
+  }
+  h2 {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--heading);
+    margin: 48px 0 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+  }
+  h2:first-child { margin-top: 0; }
+  h3 {
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--accent);
+    margin: 28px 0 12px;
+  }
+  p { margin-bottom: 14px; }
+  strong { color: var(--heading); }
+  em { color: var(--accent); font-style: italic; }
+  ul, ol { margin: 0 0 14px 22px; }
+  li { margin-bottom: 6px; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+    margin: 16px 0;
+  }
+  table th {
+    text-align: left;
+    padding: 10px 14px;
+    background: var(--surface2);
+    color: var(--text-dim);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 600;
+    border-bottom: 1px solid var(--border);
+  }
+  table td {
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  table tr:last-child td { border-bottom: none; }
+  table td:first-child {
+    font-weight: 700;
+    color: var(--heading);
+  }
+  .badge {
+    display: inline-block;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    padding: 2px 7px;
+    border-radius: 3px;
+    margin-left: 6px;
+    vertical-align: middle;
+    text-transform: uppercase;
+  }
+  .badge-red { background: var(--danger); color: #fff; }
+  .badge-green { background: var(--accent2); color: var(--bg); }
+  .badge-blue { background: var(--accent); color: var(--bg); }
+  .badge-yellow { background: var(--warn); color: var(--bg); }
+  .badge-purple { background: var(--purple); color: var(--bg); }
+  .tldr-box {
+    background: linear-gradient(135deg, rgba(239,83,80,0.1), rgba(255,183,77,0.05));
+    border: 2px solid var(--danger);
+    border-radius: 10px;
+    padding: 24px 28px;
+    margin: 24px 0 32px;
+  }
+  .tldr-box h3 {
+    color: var(--danger);
+    margin-top: 0;
+    font-size: 15px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+  .delta-callout {
+    background: var(--surface2);
+    border-left: 3px solid var(--accent);
+    border-radius: 0 6px 6px 0;
+    padding: 12px 18px;
+    margin: 16px 0 20px;
+    font-size: 13.5px;
+    color: var(--text-dim);
+  }
+  .delta-callout strong { color: var(--accent); }
+  .faction-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+    margin: 20px 0;
+  }
+  .faction-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 22px 26px;
+    border-left: 4px solid var(--border);
+  }
+  .faction-card.f-irgc { border-left-color: var(--danger); }
+  .faction-card.f-hawk { border-left-color: var(--warn); }
+  .faction-card.f-civ { border-left-color: var(--accent); }
+  .faction-card.f-ref { border-left-color: var(--accent2); }
+  .faction-card.f-cler { border-left-color: var(--purple); }
+  .faction-card h4 {
+    font-size: 16px;
+    color: var(--heading);
+    margin-bottom: 4px;
+  }
+  .faction-card .lead {
+    font-size: 12px;
+    color: var(--text-dim);
+    margin-bottom: 14px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .scenario-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 14px;
+    margin: 20px 0;
+  }
+  .scenario-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 18px 20px;
+  }
+  .scenario-card .pct {
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--accent);
+    font-variant-numeric: tabular-nums;
+  }
+  .scenario-card h4 {
+    font-size: 14px;
+    color: var(--heading);
+    margin: 4px 0 10px;
+  }
+  .scenario-card p {
+    font-size: 13px;
+    color: var(--text);
+    margin: 0;
+  }
+  .scenario-card.red .pct { color: var(--danger); }
+  .scenario-card.yellow .pct { color: var(--warn); }
+  .scenario-card.green .pct { color: var(--accent2); }
+  .scenario-card.purple .pct { color: var(--purple); }
+  .quote-box {
+    background: var(--surface);
+    border-left: 3px solid var(--accent);
+    padding: 16px 22px;
+    margin: 16px 0;
+    font-style: italic;
+    color: var(--text);
+    border-radius: 0 6px 6px 0;
+  }
+  .quote-box .src {
+    display: block;
+    margin-top: 8px;
+    font-style: normal;
+    font-size: 12px;
+    color: var(--text-dim);
+  }
+  .honest-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--purple);
+    border-radius: 8px;
+    padding: 22px 26px;
+    margin: 24px 0;
+  }
+  .honest-box h3 {
+    color: var(--purple);
+    margin-top: 0;
+    margin-bottom: 14px;
+  }
+  .honest-box ol { margin-left: 20px; }
+  .honest-box ol li { margin-bottom: 12px; }
+  .punchline-box {
+    background: linear-gradient(135deg, rgba(239,83,80,0.08), rgba(79,195,247,0.05));
+    border: 2px solid rgba(239,83,80,0.3);
+    border-radius: 10px;
+    padding: 28px;
+    margin: 32px 0;
+    text-align: center;
+  }
+  .punchline-box h3 {
+    color: var(--danger);
+    font-size: 18px;
+    margin-top: 0;
+    margin-bottom: 14px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+  .punchline-box p {
+    font-size: 15.5px;
+    line-height: 1.8;
+    max-width: 760px;
+    margin: 0 auto 10px;
+    color: var(--text);
+  }
+  .watchlist {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 18px 24px;
+    margin: 20px 0;
+  }
+  .watchlist ul { margin-left: 20px; }
+  .watchlist ul li { margin-bottom: 8px; font-size: 14px; }
+  .sources { font-size: 12.5px; color: var(--text-dim); }
+  .sources a { color: var(--accent); text-decoration: none; }
+  .sources a:hover { text-decoration: underline; }
+  .footer {
+    border-top: 1px solid var(--border);
+    margin-top: 50px;
+    padding-top: 20px;
+    color: var(--text-dim);
+    font-size: 12px;
+    text-align: center;
+  }
+  .up { color: var(--accent2); }
+  .down { color: var(--danger); }
+  .flat { color: var(--text-dim); }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="day-tag">Evening Wrap · Day 291</div>
+  <h1>Daily News Brief — December 15, 2026</h1>
+  <div class="subtitle">The equity tape caught down to Polymarket, the same way it did Monday</div>
+  <div class="subtitle-sub">Run: ~16:45 PT &middot; 291st consecutive zero-position day &middot; Lutnick hearing &amp; Micron earnings both T-1 day (Dec 17)</div>
+</div>
+
+<div class="container">
+
+<!-- ====================== TL;DR ====================== -->
+<div class="tldr-box">
+  <h3>TL;DR — What changed since this morning</h3>
+  <ul>
+    <li><strong>This morning's divergence resolved bearish — a repeat of Monday's pattern.</strong> Polymarket's AI-bubble-burst contract had jumped to 77-91% Yes while the equity tape stayed calm (SPY +0.10%, QQQ +0.44%). By the close, the tape caught down hard: SPY -1.59%, QQQ -1.32%, VIX +3.21% (reversing this morning's calm).</li>
+    <li><strong>NVDA fell to a new cycle low, -4.79% to $117.70.</strong> The China export-compliant chip halt and the Amazon/Meta payment-terms story both deepened into the close; secondary coverage independently confirms NVDA touched a 52-week low today.</li>
+    <li><strong>Anthropic's lockup-day rally didn't fade — it extended.</strong> ANT closed +5.67% (vs. this morning's +4.51%), the cleanest divergence on today's board.</li>
+    <li><strong>Private credit (OWL/APO/ARCC) closed red across the board</strong> — a second straight session tracking the broader complex rather than showing the decoupling this file logged repeatedly in early December.</li>
+    <li><strong>No direct Polymarket fetch available tonight.</strong> Secondary sourcing suggests the AI-bubble contract extended further (toward 86%/95%), but this file can't confirm it via its own primary method until tomorrow.</li>
+  </ul>
+</div>
+
+<!-- ====================== MORNING -> EVENING ====================== -->
+<h2>Morning &rarr; Evening: What Moved</h2>
+<table>
+  <tr><th>Ticker / Index</th><th>Morning</th><th>Close</th><th>What happened</th></tr>
+  <tr><td>SPY</td><td class="up">+0.10%</td><td class="down">-1.59%</td><td>Open $701.26 &rarr; close $686.31. Caught down to the AI-bubble repricing by the close.</td></tr>
+  <tr><td>QQQ</td><td class="up">+0.44%</td><td class="down">-1.32%</td><td>Open $637.43 &rarr; close $623.47.</td></tr>
+  <tr><td>VIX</td><td class="down">-2.84%</td><td class="up">+3.21%</td><td>$23.91 intraday &rarr; $25.40 close (vs. Monday's $24.61). Fear came back, not further calm.</td></tr>
+  <tr><td>NVDA</td><td class="down">-0.55%</td><td class="down">-4.79%</td><td>Open $123.18 &rarr; close $117.70, a new cycle low. Both overnight stories (China halt, Amazon/Meta terms) fully priced in by the close.</td></tr>
+  <tr><td>AMZN</td><td class="up">+0.82%</td><td class="down">-1.46%</td><td>Open $257.88 &rarr; close $249.57. This morning the market wasn't punishing Amazon for being NVIDIA's named counterparty; by the close it was.</td></tr>
+  <tr><td>ANT (Anthropic)</td><td class="up">+4.51%</td><td class="up">+5.67%</td><td>Open $126.38 &rarr; close $130.20. Lockup-day rally extended, didn't fade.</td></tr>
+  <tr><td>OWL / APO / ARCC</td><td class="flat">mixed</td><td class="down">-1.97% / -0.54% / -2.05%</td><td>All three closed red, tracking the broader risk-off rather than decoupling.</td></tr>
+  <tr><td>IBIT (BTC proxy)</td><td class="down">-2.97%</td><td class="down">-4.98%</td><td>Open $25.58 &rarr; close $24.99. Extending its losing streak to a fourth-plus straight weak session.</td></tr>
+</table>
+
+<!-- ====================== IRAN ====================== -->
+<h2>Iran / Middle East Geopolitics</h2>
+<div class="delta-callout"><strong>Delta since this morning:</strong> None. A second confirmed-quiet check today.</div>
+<p>A targeted evening search again found nothing dated December 15 on the Haredi-conscription bill or any Hormuz/Gulf incident. Polymarket's two tracked contracts could not be re-fetched tonight — no direct-fetch tool was available this run, and a search for a same-day reading found nothing dated today either, extending the standing staleness gap on this specific pair across a fourth-plus consecutive run. Today's dominant cross-beat story (the broad AI-adjacent risk-off close, below) has no identified Iran/Gulf dimension.</p>
+<div class="watchlist">
+  <ul>
+    <li>Whether Agudat Yisrael's rabbinic leadership follows Degel HaTorah's green light on the conscription framework</li>
+    <li>A floor vote on the conscription bill</li>
+    <li>Any new Hormuz incident</li>
+    <li>A genuinely same-day Polymarket fetch on both tracked contracts — now a standing, multi-session gap</li>
+  </ul>
+</div>
+
+<!-- ====================== MARKETS ====================== -->
+<h2>Markets / Macro</h2>
+<div class="delta-callout"><strong>Delta since this morning:</strong> The equity tape caught down to Polymarket's repricing — the same pattern as Monday.</div>
+<p>Live IBKR reads (full-day change vs. yesterday's close): <strong>SPY $686.31 (<span class="down">-1.59%</span></strong>, open $701.26<strong>)</strong>, <strong>QQQ $623.47 (<span class="down">-1.32%</span></strong>, open $637.43<strong>)</strong>, <strong>VIX $25.40 (<span class="up">+3.21%</span></strong> from Monday's $24.61 close &mdash; reversing this morning's -2.84% calming read<strong>)</strong>, <strong>GLD $337.85 (<span class="up">+0.74%</span>)</strong>, <strong>USO $127.44 (<span class="down">-1.64%</span>)</strong>, <strong>IBIT $24.99 (<span class="down">-4.98%</span>)</strong> &mdash; Bitcoin's proxy extending its losing streak to a fourth-plus straight weak session.</p>
+<p><strong>NVDA closed at $117.70, down 4.79% from yesterday and down from this morning's $123.18 open</strong> &mdash; a new cycle low. Secondary coverage (TradingView/Stocktwits, ChipDispatch, CTOL Digital, Simply Wall St &mdash; all dated today) independently confirms NVDA touched a 52-week low today, citing both the China export-chip halt and the Amazon/Meta payment-terms story. One source's exact closing print ($120.32, -2.67%) differs modestly from this file's live IBKR read but agrees on direction and magnitude.</p>
+<p><strong>A direct Polymarket fetch was not available this run.</strong> One secondary source (dated today) reports the AI-bubble-burst Dec-31-2026 contract surging toward 86% Yes and the June-30-2027 bucket toward 95% &mdash; directionally consistent with, and modestly above, this morning's directly-fetched 77-91% read, but unconfirmed by this file's own primary-source method tonight.</p>
+<div class="watchlist">
+  <ul>
+    <li>A direct Polymarket fetch tomorrow morning to confirm tonight's reported 86%/95% levels</li>
+    <li>Whether tomorrow's session extends or reverses today's close</li>
+    <li>Lutnick's Senate Banking hearing and Micron's fiscal Q1 earnings, both Dec 17 &mdash; one day out</li>
+  </ul>
+</div>
+
+<!-- ====================== AI ECOSYSTEM ====================== -->
+<h2>AI Ecosystem</h2>
+<div class="delta-callout"><strong>Delta since this morning:</strong> No newer upstream report (weekdays-only cadence, already reviewed). NVDA's two overnight stories were confirmed in price today; ANT's lockup rally extended.</div>
+<p>No newer AI-ecosystem-analyst report exists this evening &mdash; the producer runs once daily on weekdays at 06:00 local. The last-reviewed source remains <code>research/2026/2026-12-15-update.md</code> (report date 2026-12-15, "as of" 06:10 PT), already read in full this morning. This is the expected mid-day state, not a gap; next scheduled report is tomorrow, Wednesday, December 16.</p>
+<p>Both NVIDIA stories flagged this morning &mdash; the China export-compliant chip halt and the Amazon/Meta payment-terms disclosure &mdash; showed up hard in today's close. NVDA touched a 52-week low, confirmed independently by multiple outlets dated today. <strong>Anthropic's lockup-day rally extended further through the session: ANT closed +5.67% (open $126.38, close $130.20)</strong> &mdash; two readings now, both positive, on the first day its ~303M-share lockup tranche was tradable. A secondary source reports the Polymarket AI-bubble-burst contract continuing to climb toward 86%/95%, though unconfirmed by direct fetch tonight. No change to the computational-abundance thesis's 40/35/25 demand-regime weights; today's close is a price-action confirmation of notes already logged this morning, not a new independent data point.</p>
+
+<!-- ====================== PORTFOLIO ====================== -->
+<h2>Portfolio Tickers</h2>
+<div class="delta-callout"><strong>Delta since this morning:</strong> NVDA's decline deepened sharply; AMZN flipped from unpunished to down; CRWV and AMD bucked the complex.</div>
+<table>
+  <tr><th>Ticker</th><th>Close</th><th>Full-day change</th><th>What's new</th></tr>
+  <tr><td>NVDA</td><td>$117.70</td><td class="down">-4.79%</td><td>New cycle low; both overnight stories fully priced in; secondary coverage confirms a 52-week low touched today.</td></tr>
+  <tr><td>AMZN</td><td>$249.57</td><td class="down">-1.46%</td><td>Reversed from this morning's +0.82% &mdash; now being punished as NVIDIA's named payment-terms counterparty.</td></tr>
+  <tr><td>MU</td><td>$737.80</td><td class="flat">-0.25%</td><td>Fell hard off its $760.00 open to roughly flat; two days ahead of Dec 17 earnings.</td></tr>
+  <tr><td>CRWV</td><td>$40.56</td><td class="up">+2.55%</td><td>Bucked the broader complex; no identified company-specific catalyst.</td></tr>
+  <tr><td>NBIS</td><td>$84.00</td><td class="flat">-0.47%</td><td>Roughly flat.</td></tr>
+  <tr><td>TSM (ADR)</td><td>$315.00</td><td class="down">-2.54%</td><td>Tracking the broader chip-complex weakness.</td></tr>
+  <tr><td>AMD</td><td>$410.69</td><td class="up">+0.54%</td><td>Bucked the broader complex alongside CRWV.</td></tr>
+  <tr><td>XLE</td><td>$56.96</td><td class="down">-2.26%</td><td>Tracking USO's decline.</td></tr>
+  <tr><td>ANT (Anthropic)</td><td>$130.20</td><td class="up">+5.67%</td><td>Lockup-day rally extended further through the session &mdash; the cleanest divergence on today's board.</td></tr>
+</table>
+<p><strong>Read:</strong> 291 sessions at zero positions closes as a clean vindication &mdash; today's close is a sharper, more complete version of the two-headline NVDA story this morning flagged as "showing up in price." Nothing here argues for revisiting the stance.</p>
+
+<!-- ====================== PRIVATE CREDIT ====================== -->
+<h2>Private Credit</h2>
+<div class="delta-callout"><strong>Delta since this morning:</strong> All three names closed red; APO's morning bounce didn't hold; ARCC's decoupling pattern didn't reassert itself.</div>
+<p>Live reads (full-day change vs. yesterday's close): <strong>OWL $8.45 (<span class="down">-1.97%</span></strong>, open $8.60<strong>)</strong>, <strong>APO $105.92 (<span class="down">-0.54%</span></strong>, open $107.15, reversing this morning's +0.30% bounce<strong>)</strong>, <strong>ARCC $17.69 (<span class="down">-2.05%</span></strong>, open $18.06 &mdash; the hardest percentage decline of the three tonight<strong>)</strong>. This tracks today's broader AI-adjacent risk-off close more tightly than this morning's mixed read suggested it would. No new dated KKR confirmation found tonight.</p>
+<p><strong>Read:</strong> two straight sessions now where OWL/APO/ARCC moved together with the broader complex rather than showing the decoupling this file logged repeatedly in early December &mdash; worth treating as the more current pattern until a session shows otherwise.</p>
+
+<!-- ====================== POLYMARKET ====================== -->
+<h2>Polymarket Calibration</h2>
+<div class="delta-callout"><strong>Delta since this morning:</strong> No direct fetch available tonight; secondary sourcing suggests the AI-bubble contract extended further.</div>
+<table>
+  <tr><th>Market</th><th>This morning (confirmed)</th><th>Tonight (secondary, unconfirmed)</th><th>Delta</th></tr>
+  <tr><td>AI bubble burst by Dec 31, 2026</td><td>77-79% Yes</td><td class="down">~86% Yes (reported)</td><td>Possible further climb</td></tr>
+  <tr><td>AI bubble burst by June 30, 2027</td><td>90-91% Yes</td><td class="down">~95% Yes (reported)</td><td>Possible further climb</td></tr>
+  <tr><td>US invades Iran before 2027</td><td class="flat">2% Yes</td><td class="flat">No reading found</td><td>Stale, extending</td></tr>
+  <tr><td>Strait of Hormuz traffic normal by Dec 31</td><td class="flat">&lt;1% Yes</td><td class="flat">No reading found</td><td>Stale, extending</td></tr>
+</table>
+<p>One secondary source (dated today) reports the Dec-31-2026 AI-bubble-burst bucket surging toward 86% Yes and the June-30-2027 bucket toward 95% &mdash; directionally consistent with, and modestly above, this morning's directly-fetched 77-91% read. Other secondary outlets still show a stale, already-superseded 60-64% figure from Monday evening; don't confuse the two. Today's broad risk-off close is consistent with, and would plausibly explain, a continued repricing rather than a reversion. Per Andres's standing rule that Polymarket wins over pundit takes, if tomorrow's direct fetch confirms tonight's reported levels, it means today's selloff and the bubble-contract repricing moved together rather than one clearly leading the other.</p>
+
+<!-- ====================== PUNCHLINE ====================== -->
+<div class="punchline-box">
+  <h3>Bottom Line / Portfolio Implication</h3>
+  <p>Today is the second time in three sessions this file has watched an AI-bubble Polymarket repricing move ahead of the equity tape rather than in lockstep with it. This morning's divergence — Polymarket at 77-91% Yes on a bubble burst, SPY and QQQ still green — resolved exactly the way Monday's did: the tape caught down hard by the close. NVDA's two named catalysts (the China chip halt, the Amazon/Meta payment terms) stopped being headlines and became a 4.79% decline and a fresh cycle low. The one genuine counter-signal held up under real pressure: Anthropic's lockup-day rally didn't just survive a broad risk-off session, it extended through it, which is a more meaningful test of post-IPO selling demand than a quiet morning would have been. Nothing here changes the zero-position stance — 291 sessions running — but the pattern is building: two data points of Polymarket leading rather than following the tape is not yet proof, but it's enough to weight that signal more heavily the next time a similar morning divergence shows up.</p>
+</div>
+
+<!-- ====================== SOURCES ====================== -->
+<h2>Sources</h2>
+<div class="sources">
+  <p><strong>AI / NVIDIA:</strong></p>
+  <ul>
+    <li><a href="https://www.tradingview.com/news/stocktwits:76de40d54094b:0-nvidia-reportedly-extends-ai-chip-payment-terms-for-top-customers-stops-sale-of-approved-chips-to-chinese-customers/">TradingView/Stocktwits — NVIDIA extends AI chip payment terms, stops sales to Chinese customers</a></li>
+    <li><a href="https://chipdispatch.com/articles/364-day-payment-terms-nvidia-stretches-credit-for-amazon-meta">Chip Dispatch — 364-day payment terms: NVIDIA stretches credit for Amazon, Meta</a></li>
+    <li><a href="https://www.ctol.digital/news/nvidia-amazon-364-day-payment-terms-stock-volatility-ai-financing-risk/">CTOL Digital — NVIDIA/Amazon 364-day payment terms, stock volatility, AI financing risk</a></li>
+    <li><a href="https://news.jkn.co.kr/editions/english/post/1168589">JKN — NVIDIA touches 52-week low on paused China shipments, stretched payment terms</a></li>
+  </ul>
+  <p><strong>Anthropic lockup:</strong></p>
+  <ul>
+    <li><a href="https://fourweekmba.com/ai-up-to-303m-anthropic-shares-unlock-15-dec-worth-26-9b/">FourWeekMBA — Up to 303M Anthropic shares unlock Dec 15, worth $26.9B</a></li>
+  </ul>
+  <p><strong>Polymarket (secondary, unconfirmed tonight):</strong></p>
+  <ul>
+    <li><a href="https://tyriantrade.com/social/home/post/98fa76a0-3aff-493d-b716-86d7049585bc">Tyrian Trade — Polymarket odds on AI bubble burst surge toward 86% for year-end 2026</a></li>
+  </ul>
+  <p><strong>Market data:</strong> Live IBKR snapshots, ~16:30 PT / 19:30 ET.</p>
+</div>
+
+<div class="footer">
+  Daily news brief compiled December 15, 2026, ~16:45 PT &middot; Evening wrap &middot; Next run: morning, December 16, 2026
+</div>
+
+</div>
+
+</body>
+</html>
