@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daily News Brief — December 17, 2026 (Morning)</title>
+<style>
+  :root {
+    --bg: #0b0e14;
+    --surface: #121820;
+    --surface2: #1a2230;
+    --border: #243044;
+    --text: #c8d3e0;
+    --text-dim: #6b7d93;
+    --heading: #e8edf3;
+    --accent: #4fc3f7;
+    --accent2: #81c784;
+    --warn: #ffb74d;
+    --danger: #ef5350;
+    --gold: #ffd54f;
+    --purple: #b39ddb;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'SF Pro Text', -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    font-size: 15px;
+  }
+  .header {
+    background: linear-gradient(135deg, #0a1a12 0%, #0a1a2e 50%, #1a0a1a 100%);
+    border-bottom: 1px solid var(--accent2);
+    padding: 50px 40px 40px;
+    text-align: center;
+  }
+  .header .day-tag {
+    display: inline-block;
+    background: rgba(129,199,132,0.15);
+    border: 1px solid rgba(129,199,132,0.4);
+    color: var(--accent2);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 4px 14px;
+    border-radius: 4px;
+    margin-bottom: 16px;
+  }
+  .header h1 {
+    font-size: 34px;
+    font-weight: 700;
+    color: var(--heading);
+    letter-spacing: -0.5px;
+    margin-bottom: 6px;
+  }
+  .header .subtitle {
+    font-size: 18px;
+    color: var(--warn);
+    font-weight: 400;
+  }
+  .header .subtitle-sub {
+    font-size: 13px;
+    color: var(--text-dim);
+    margin-top: 10px;
+    max-width: 720px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .container {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 40px;
+  }
+  h2 {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--heading);
+    margin: 48px 0 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+  }
+  h2:first-child { margin-top: 0; }
+  h3 {
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--accent);
+    margin: 28px 0 12px;
+  }
+  p { margin-bottom: 14px; }
+  strong { color: var(--heading); }
+  em { color: var(--accent); font-style: italic; }
+  ul, ol { margin: 0 0 14px 22px; }
+  li { margin-bottom: 6px; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+    margin: 16px 0;
+  }
+  table th {
+    text-align: left;
+    padding: 10px 14px;
+    background: var(--surface2);
+    color: var(--text-dim);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 600;
+    border-bottom: 1px solid var(--border);
+  }
+  table td {
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  table tr:last-child td { border-bottom: none; }
+  table td:first-child {
+    font-weight: 700;
+    color: var(--heading);
+  }
+  .badge {
+    display: inline-block;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    padding: 2px 7px;
+    border-radius: 3px;
+    margin-left: 6px;
+    vertical-align: middle;
+    text-transform: uppercase;
+  }
+  .badge-red { background: var(--danger); color: #fff; }
+  .badge-green { background: var(--accent2); color: var(--bg); }
+  .badge-blue { background: var(--accent); color: var(--bg); }
+  .badge-yellow { background: var(--warn); color: var(--bg); }
+  .badge-purple { background: var(--purple); color: var(--bg); }
+  .tldr-box {
+    background: linear-gradient(135deg, rgba(129,199,132,0.1), rgba(79,195,247,0.05));
+    border: 2px solid var(--accent2);
+    border-radius: 10px;
+    padding: 24px 28px;
+    margin: 24px 0 32px;
+  }
+  .tldr-box h3 {
+    color: var(--accent2);
+    margin-top: 0;
+    font-size: 15px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+  .delta-callout {
+    background: var(--surface2);
+    border-left: 3px solid var(--accent);
+    border-radius: 0 6px 6px 0;
+    padding: 12px 18px;
+    margin: 16px 0 20px;
+    font-size: 13.5px;
+    color: var(--text-dim);
+  }
+  .delta-callout strong { color: var(--accent); }
+  .faction-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+    margin: 20px 0;
+  }
+  .faction-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 22px 26px;
+    border-left: 4px solid var(--border);
+  }
+  .faction-card.f-irgc { border-left-color: var(--danger); }
+  .faction-card.f-hawk { border-left-color: var(--warn); }
+  .faction-card.f-civ { border-left-color: var(--accent); }
+  .faction-card.f-ref { border-left-color: var(--accent2); }
+  .faction-card.f-cler { border-left-color: var(--purple); }
+  .faction-card h4 {
+    font-size: 16px;
+    color: var(--heading);
+    margin-bottom: 4px;
+  }
+  .faction-card .lead {
+    font-size: 12px;
+    color: var(--text-dim);
+    margin-bottom: 14px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .scenario-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 14px;
+    margin: 20px 0;
+  }
+  .scenario-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 18px 20px;
+  }
+  .scenario-card .pct {
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--accent);
+    font-variant-numeric: tabular-nums;
+  }
+  .scenario-card h4 {
+    font-size: 14px;
+    color: var(--heading);
+    margin: 4px 0 10px;
+  }
+  .scenario-card p {
+    font-size: 13px;
+    color: var(--text);
+    margin: 0;
+  }
+  .scenario-card.red .pct { color: var(--danger); }
+  .scenario-card.yellow .pct { color: var(--warn); }
+  .scenario-card.green .pct { color: var(--accent2); }
+  .scenario-card.purple .pct { color: var(--purple); }
+  .quote-box {
+    background: var(--surface);
+    border-left: 3px solid var(--accent);
+    padding: 16px 22px;
+    margin: 16px 0;
+    font-style: italic;
+    color: var(--text);
+    border-radius: 0 6px 6px 0;
+  }
+  .quote-box .src {
+    display: block;
+    margin-top: 8px;
+    font-style: normal;
+    font-size: 12px;
+    color: var(--text-dim);
+  }
+  .honest-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--purple);
+    border-radius: 8px;
+    padding: 22px 26px;
+    margin: 24px 0;
+  }
+  .honest-box h3 {
+    color: var(--purple);
+    margin-top: 0;
+    margin-bottom: 14px;
+  }
+  .honest-box ol { margin-left: 20px; }
+  .honest-box ol li { margin-bottom: 12px; }
+  .punchline-box {
+    background: linear-gradient(135deg, rgba(129,199,132,0.08), rgba(79,195,247,0.05));
+    border: 2px solid rgba(129,199,132,0.3);
+    border-radius: 10px;
+    padding: 28px;
+    margin: 32px 0;
+    text-align: center;
+  }
+  .punchline-box h3 {
+    color: var(--accent2);
+    font-size: 18px;
+    margin-top: 0;
+    margin-bottom: 14px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+  .punchline-box p {
+    font-size: 15.5px;
+    line-height: 1.8;
+    max-width: 760px;
+    margin: 0 auto 10px;
+    color: var(--text);
+  }
+  .watchlist {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 18px 24px;
+    margin: 20px 0;
+  }
+  .watchlist ul { margin-left: 20px; }
+  .watchlist ul li { margin-bottom: 8px; font-size: 14px; }
+  .sources { font-size: 12.5px; color: var(--text-dim); }
+  .sources a { color: var(--accent); text-decoration: none; }
+  .sources a:hover { text-decoration: underline; }
+  .footer {
+    border-top: 1px solid var(--border);
+    margin-top: 50px;
+    padding-top: 20px;
+    color: var(--text-dim);
+    font-size: 12px;
+    text-align: center;
+  }
+  .up { color: var(--accent2); }
+  .down { color: var(--danger); }
+  .flat { color: var(--text-dim); }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="day-tag">Morning Brief · Day 293</div>
+  <h1>Daily News Brief — December 17, 2026</h1>
+  <div class="subtitle">The rally extends to a third straight session — and for once, one name (TSM) has a real reason</div>
+  <div class="subtitle-sub">Run: ~07:45 PT &middot; 293rd consecutive zero-position day &middot; Lutnick hearing &amp; Micron earnings both land later today</div>
+</div>
+
+<div class="container">
+
+<!-- ====================== TL;DR ====================== -->
+<div class="tldr-box">
+  <h3>TL;DR — What changed overnight</h3>
+  <ul>
+    <li><strong>The AI-stack rally extended to a third straight session and intensified further.</strong> Live intraday: NVDA +8.67%, NBIS +11.06%, CRWV +9.63%, AMD +6.72%. VIX broke below 22 (-9.47%) for the first time this week's whipsaw stretch, and Bitcoin's proxy (IBIT) turned green after a long losing streak.</li>
+    <li><strong>For the first time this week, one name has a real, dated catalyst instead of pure beta.</strong> TSMC confirmed a third US fab (Brazos County, Texas, ~$22.6B, 2nm) via SEC Form 6-K — TSM's own stock (+5.14%) is responding to its own news, not just the broader complex.</li>
+    <li><strong>Google agreed to pay the FTC $1B</strong> to settle children's-privacy claims over Gemini, and reversed its policy forcing schools to choose between AI features and standard Search — the first nine-figure-plus federal enforcement penalty on a major AI distributor this cycle, though on privacy grounds, not frontier-model safety.</li>
+    <li><strong>Private credit (OWL/APO/ARCC) rejoined the rally for a second straight session</strong> — confirming last night's late flip from red to green was a real pattern, not a one-off.</li>
+    <li><strong>Today brings the two real tests:</strong> Micron's fiscal Q1 earnings after close, and Lutnick's Senate Banking appearance (format still disputed — closed-door sworn interview vs. the public hearing he's pushed for).</li>
+  </ul>
+</div>
+
+<!-- ====================== SNAPSHOT ====================== -->
+<h2>Overnight &rarr; This Morning: What Moved</h2>
+<table>
+  <tr><th>Asset</th><th>Live intraday change</th><th>Read</th></tr>
+  <tr><td>SPY</td><td class="up">+2.19%</td><td>Third straight up session</td></tr>
+  <tr><td>QQQ</td><td class="up">+3.01%</td><td>Third straight up session</td></tr>
+  <tr><td>VIX</td><td class="down">-9.47%</td><td>Third straight day of vol collapse — first break below 22</td></tr>
+  <tr><td>IBIT (BTC proxy)</td><td class="up">+5.57%</td><td>First clean green session after a long losing streak</td></tr>
+  <tr><td>NVDA</td><td class="up">+8.67%</td><td>Extending past two governance headlines and a new lawsuit</td></tr>
+  <tr><td>AMD</td><td class="up">+6.72%</td><td>Tracking the broader complex</td></tr>
+  <tr><td>MU</td><td class="up">+3.17%</td><td>One session ahead of today's after-close earnings</td></tr>
+  <tr><td>CRWV</td><td class="up">+9.63%</td><td>Tracking the broader complex</td></tr>
+  <tr><td>NBIS</td><td class="up">+11.06%</td><td>Largest single-name move; Baird-cut overhang fully erased</td></tr>
+  <tr><td>TSM (ADR)</td><td class="up">+5.14%</td><td><strong>Company-specific:</strong> tied to the Texas fab confirmation</td></tr>
+  <tr><td>AMZN</td><td class="up">+2.87%</td><td>Named defendant in the state-AG suit; no visible drag</td></tr>
+  <tr><td>OWL / APO / ARCC</td><td class="up">+4.53% / +4.80% / +0.34%</td><td>Second straight session tracking the complex</td></tr>
+</table>
+
+<!-- ====================== IRAN ====================== -->
+<h2>Iran / Middle East Geopolitics</h2>
+<div class="delta-callout"><strong>Delta since last night:</strong> None. A sixth-plus consecutive confirmed-quiet check.</div>
+<p>A dedicated search this morning for Hormuz/Gulf incidents and the Haredi-conscription bill found nothing dated December 17 — the newest results returned were from mid-August 2026 (Iran's exclusion-zone announcement and Oman transit-corridor talks), confirming an absence of fresh reporting rather than a search failure. No Polymarket fetch was attempted given the standing two-method rendering failure confirmed last night. Today's dominant cross-beat story (the AI-stack rally extending to a third session, TSMC's fab confirmation, Google's FTC settlement) has no identified Iran/Gulf dimension.</p>
+<div class="watchlist">
+  <ul>
+    <li>Whether Agudat Yisrael's rabbinic leadership follows Degel HaTorah's green light on the conscription framework</li>
+    <li>A floor vote on the conscription bill</li>
+    <li>Any new Hormuz incident</li>
+    <li>A working fetch method for both tracked Polymarket contracts — now a standing limitation across many runs</li>
+  </ul>
+</div>
+
+<!-- ====================== MARKETS ====================== -->
+<h2>Markets / Macro</h2>
+<div class="delta-callout"><strong>Delta since last night:</strong> The rally extended to a third straight session and intensified further — this time with two genuine dated catalysts layered on top of the still-unexplained broader move.</div>
+<p>Live IBKR intraday reads: <strong>SPY $711.42 (<span class="up">+2.19%</span>)</strong>, <strong>QQQ $658.20 (<span class="up">+3.01%</span>)</strong>, <strong>VIX $21.52 (<span class="down">-9.47%</span></strong>, a third consecutive day of vol collapse, now meaningfully below the ~24-25 range this file tracked most of the week<strong>)</strong>. <strong>GLD $335.54 (<span class="flat">+0.13%</span></strong>, stabilizing after several days of decline<strong>)</strong>, <strong>USO $135.81 (<span class="up">+2.62%</span></strong>, extending a now three-day unexplained bid — still no dated catalyst found<strong>)</strong>, <strong>IBIT $26.14 (<span class="up">+5.57%</span></strong>, the first clean green session for Bitcoin's proxy after the long losing streak this file has tracked since early December<strong>)</strong>.</p>
+<p>Unlike the prior two sessions, today carries two real dated catalysts: <strong>TSMC confirmed a third US fab</strong> (Brazos County, TX, ~$22.6B planned capex, 2nm node) via a Form 6-K filed today, and <strong>Google agreed to pay the FTC $1B</strong> to settle children's-privacy claims over Gemini, reversing its schools AI-or-no-Search policy. Neither is a market-wide catalyst on its own, but TSM's own stock is responding to company-specific news for the first time this week rather than pure beta. <strong>Lutnick's Senate Banking session and Micron's fiscal Q1 earnings both land today</strong> — Lutnick's appearance format remains disputed, and Micron reports after today's close.</p>
+<div class="watchlist">
+  <ul>
+    <li>Today's two hard catalysts (Lutnick, Micron) landing after this morning's snapshot</li>
+    <li>Whether the rally's third-day extension holds through the close or finally round-trips</li>
+    <li>Whether a working Polymarket fetch method ever materializes</li>
+  </ul>
+</div>
+
+<!-- ====================== AI ECOSYSTEM ====================== -->
+<h2>AI Ecosystem</h2>
+<div class="delta-callout"><strong>Delta since last night:</strong> Two genuine dated catalysts — TSMC's new fab and Google's FTC settlement — a rarer, more substantive morning than the unconfirmed rally that dominated the prior two sessions.</div>
+<p>AI analyst source reviewed: <code>research/2026/2026-12-17-update.md</code> (report date 2026-12-17, "as of" 06:10 PT / 09:10 ET) — today's scheduled weekday report, on time, read in full.</p>
+<p><strong>TSMC confirmed a new, third US fab</strong> — Brazos County, Texas, ~$22.6B planned capex, 2nm node — via a Form 6-K, formalizing a tax-incentive filing that surfaced in late November. This is the strongest new physical-layer capacity data point logged in weeks — a genuine incremental capital commitment, not a restatement of the existing $265B Arizona program. Logged as Strong supporting evidence for the computational-abundance thesis.</p>
+<p><strong>Google agreed to pay the FTC $1B</strong> to settle COPPA children's-privacy claims over rolling out Gemini to under-13 users without consent, and will let K-12 schools and individual accounts opt out of AI Overviews, AI Mode, and Lens — reversing its early-November position that opting out of AI also meant losing standard Search, a policy that had drawn criticism from LA, NYC, Chicago, and Boston school districts and former FTC Chair Lina Khan. This is the first nine-figure-plus federal enforcement penalty on a major AI distributor this cycle — but on child-privacy grounds, not frontier-model safety, so it does not bear on P062 (the four-state-AG frontier-release injunction suit, held at 12%).</p>
+<p><strong>Silicon Data / Polymarket divergence sharpened further:</strong> Silicon Data's H100 rental index is flat for a second straight day while Polymarket's own H100 Dec-2026 Ornn index fell to $2.56/GPU-hr, -12.6% past week — a sharp re-acceleration after what had looked like a one-day pause. B200/B300 December contracts remain absent from Polymarket's compute page for a fourth straight day. OpenRouter: Nebius -9.6% WoW, extending a five-reading oscillation with no durable direction yet. No change to P056 (NVDA S&amp;P downgrade risk, held 70%), P062 (held 12%), or the computational-abundance thesis's 40/35/25 demand-regime weights.</p>
+
+<!-- ====================== PORTFOLIO ====================== -->
+<h2>Portfolio Tickers</h2>
+<div class="delta-callout"><strong>Delta since last night:</strong> The rally extends to a third session; TSM is the first name this week to move on its own news rather than pure complex beta.</div>
+<table>
+  <tr><th>Ticker</th><th>Live intraday</th><th>Change</th><th>What's new</th></tr>
+  <tr><td>NVDA</td><td>$133.97</td><td class="up">+8.67%</td><td>Extending past two governance headlines and the new four-state-AG suit.</td></tr>
+  <tr><td>TSM (ADR)</td><td>$350.53</td><td class="up">+5.14%</td><td><strong>Company-specific:</strong> TSMC confirmed a third US fab (Brazos County, TX, ~$22.6B, 2nm) via Form 6-K today.</td></tr>
+  <tr><td>AMD</td><td>$484.99</td><td class="up">+6.72%</td><td>Tracking the broader complex; no company-specific catalyst identified.</td></tr>
+  <tr><td>MU</td><td>$827.20</td><td class="up">+3.17%</td><td>One session ahead of today's after-close fiscal Q1 earnings — raises the bar for a beat.</td></tr>
+  <tr><td>CRWV</td><td>$51.70</td><td class="up">+9.63%</td><td>Tracking the broader complex.</td></tr>
+  <tr><td>NBIS</td><td>$103.73</td><td class="up">+11.06%</td><td>Largest single-name move; fully erases the earlier Baird price-target-cut overhang.</td></tr>
+  <tr><td>AMZN</td><td>$257.47</td><td class="up">+2.87%</td><td>Recovering further despite remaining a named defendant in the new state-AG suit and NVIDIA's payment-terms counterparty story.</td></tr>
+  <tr><td>XLE</td><td>$58.18</td><td class="up">+1.73%</td><td>Still muted against USO's +2.62% — the dislocation persists but has narrowed.</td></tr>
+  <tr><td>OWL</td><td>$8.77</td><td class="up">+4.53%</td><td>Second straight session tracking the complex rather than decoupling.</td></tr>
+  <tr><td>APO</td><td>$111.46</td><td class="up">+4.80%</td><td>Second straight session tracking the complex.</td></tr>
+  <tr><td>ARCC</td><td>$17.70</td><td class="up">+0.34%</td><td>Second straight session tracking the complex.</td></tr>
+</table>
+<p><strong>Read:</strong> 293 sessions at zero positions continues. Today is the third straight day the AI-adjacent complex has extended rather than round-tripped, and the first day with a real, dated, company-specific catalyst (TSM's fab) layered on top of the still-unexplained broader move.</p>
+
+<!-- ====================== PRIVATE CREDIT ====================== -->
+<h2>Private Credit</h2>
+<div class="delta-callout"><strong>Delta since last night:</strong> OWL/APO/ARCC are green again — a second consecutive session tracking the broader complex rather than decoupling from it.</div>
+<p>Live reads: <strong>OWL $8.77 (<span class="up">+4.53%</span>)</strong>, <strong>APO $111.46 (<span class="up">+4.80%</span>)</strong>, <strong>ARCC $17.70 (<span class="up">+0.34%</span>)</strong> — confirming last night's close-of-session flip from red to green was not a one-off. No new dated Blue Owl, Apollo, Ares Capital, or KKR company-specific news found this morning; a targeted search returned only already-logged background items with no new December dates attached.</p>
+<p><strong>Read:</strong> two consecutive sessions of co-movement with the broader complex is now a real pattern, not a single data point — this beat should weight "tracks the complex" at least as heavily as "decouples" going forward until a session shows otherwise.</p>
+
+<!-- ====================== POLYMARKET ====================== -->
+<h2>Polymarket Calibration</h2>
+<div class="delta-callout"><strong>Delta since last night:</strong> No material update. A generic web-search workaround for current odds also failed to produce a trustworthy number.</div>
+<table>
+  <tr><th>Market</th><th>Last confirmed level</th><th>This morning</th><th>Status</th></tr>
+  <tr><td>AI bubble burst by Dec 31, 2026</td><td>77-79% Yes (Dec 15 AM, direct fetch)</td><td class="flat">No reliable reading</td><td>Two days stale; search workaround failed</td></tr>
+  <tr><td>AI bubble burst by June 30, 2027</td><td>90-91% Yes (Dec 15 AM, direct fetch)</td><td class="flat">No reliable reading</td><td>Two days stale; search workaround failed</td></tr>
+  <tr><td>US invades Iran before 2027</td><td class="flat">2% Yes (Dec 16 AM, confirmed)</td><td class="flat">Not re-attempted</td><td>Standing fetch gap</td></tr>
+  <tr><td>Strait of Hormuz traffic normal by Dec 31</td><td class="flat">&lt;1% Yes</td><td class="flat">Not re-attempted</td><td>Standing gap, extending</td></tr>
+</table>
+<p>No direct-fetch attempt was made this morning given the two-method rendering failure confirmed last night; a broader web search for current AI-bubble-burst odds was tried instead, but surfaced only conflicting, mostly undated secondary figures — ranging from roughly 10-11% to 86%, likely describing different contracts (2026 year-end vs. June 2027) on different dates — none usable as today's calibrated number. Per Andres's standing rule that Polymarket wins over pundit takes, that rule cannot be applied today either: the available readings are too inconsistent to trust. This is the single most consequential open gap carried forward again.</p>
+
+<!-- ====================== PUNCHLINE ====================== -->
+<div class="punchline-box">
+  <h3>Bottom Line / Portfolio Implication</h3>
+  <p>Three straight sessions of extension rather than reversal is itself the story this morning — whatever has been driving the AI-adjacent rally (still only the unconfirmed Trump/Huang-defense and Micron-anticipation framing) has proven more durable than this file's week of whipsaws. The one genuine upgrade in evidentiary quality: TSMC's confirmed Texas fab gives TSM's own +5.14% move a real, dated cause, rather than pure complex beta — worth noting as the first company-specific signal this week amid an otherwise unexplained rally. Private credit's second straight session of co-movement with the complex is a real pattern now, not noise. The costliest gap remains unchanged and unresolved: without a working Polymarket read on the AI-bubble contract, there is still no way to know whether sophisticated money's own bubble-burst pricing is moving with this rally or against it. Today's two hard catalysts — Micron's earnings and Lutnick's hearing — matter more than this morning's print. Nothing here argues for revisiting 293 sessions at zero positions.</p>
+</div>
+
+<!-- ====================== SOURCES ====================== -->
+<h2>Sources</h2>
+<div class="sources">
+  <p><strong>TSMC's new Texas fab:</strong></p>
+  <ul>
+    <li><a href="https://www.sec.gov/Archives/edgar/data/0001046179/000104617926000878/a20261217.htm">SEC Form 6-K — TSMC Brazos County, Texas fab confirmation</a></li>
+  </ul>
+  <p><strong>Google's FTC settlement:</strong></p>
+  <ul>
+    <li><a href="https://www.cnbc.com/2026/12/16/google-to-pay-1-billion-let-schools-opt-out-of-ai-mode-in-ftc-settlement.html">CNBC — Google to pay $1 billion, let schools opt out of AI Mode in FTC settlement</a></li>
+    <li><a href="https://www.cbsnews.com/news/google-ftc-settlement-1-billion-kids-privacy-schools-ai-search/">CBS News — Google FTC settlement over kids' privacy, schools, AI search</a></li>
+  </ul>
+  <p><strong>Lutnick hearing (today, Dec 17):</strong></p>
+  <ul>
+    <li><a href="https://thenextweb.com/news/lutnick-nvidia-senate-banking-17-december-sworn-interview">The Next Web — Lutnick to face senators under oath on Nvidia, Dec 17</a></li>
+    <li><a href="https://letsdatascience.com/news/senate-banking-committee-votes-to-subpoena-lutnick-over-nvid-a4e6502b">Senate Banking Committee votes to subpoena Lutnick over Nvidia hearing</a></li>
+  </ul>
+  <p><strong>Iran / Hormuz (background, no new dated coverage found):</strong></p>
+  <ul>
+    <li><a href="https://pbs.org/newshour/world/iran-warns-oil-tankers-to-use-approved-routes-in-strait-of-hormuz-or-face-a-forceful-response">PBS NewsHour — Iran warns oil tankers on approved Hormuz routes (most recent dated coverage found, mid-August 2026)</a></li>
+  </ul>
+  <p><strong>Upstream AI research:</strong> internal — <code>ai-ecosystem-analyst/research/2026/2026-12-17-update.md</code> (not externally linkable).</p>
+  <p><strong>Market data:</strong> Live IBKR intraday snapshot, December 17, 2026.</p>
+</div>
+
+<div class="footer">
+  Daily news brief compiled December 17, 2026, ~07:45 PT &middot; Morning brief &middot; Next run: evening wrap, December 17, 2026
+</div>
+
+</div>
+
+</body>
+</html>
