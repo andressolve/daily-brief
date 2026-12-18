@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daily News Brief — December 18, 2026 (Morning)</title>
+<style>
+  :root {
+    --bg: #0b0e14;
+    --surface: #121820;
+    --surface2: #1a2230;
+    --border: #243044;
+    --text: #c8d3e0;
+    --text-dim: #6b7d93;
+    --heading: #e8edf3;
+    --accent: #4fc3f7;
+    --accent2: #81c784;
+    --warn: #ffb74d;
+    --danger: #ef5350;
+    --gold: #ffd54f;
+    --purple: #b39ddb;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'SF Pro Text', -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    font-size: 15px;
+  }
+  .header {
+    background: linear-gradient(135deg, #1a0a0a 0%, #0a1a2e 50%, #0a1a12 100%);
+    border-bottom: 1px solid var(--danger);
+    padding: 50px 40px 40px;
+    text-align: center;
+  }
+  .header .day-tag {
+    display: inline-block;
+    background: rgba(239,83,80,0.15);
+    border: 1px solid rgba(239,83,80,0.4);
+    color: var(--danger);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 4px 14px;
+    border-radius: 4px;
+    margin-bottom: 16px;
+  }
+  .header h1 {
+    font-size: 34px;
+    font-weight: 700;
+    color: var(--heading);
+    letter-spacing: -0.5px;
+    margin-bottom: 6px;
+  }
+  .header .subtitle {
+    font-size: 18px;
+    color: var(--warn);
+    font-weight: 400;
+  }
+  .header .subtitle-sub {
+    font-size: 13px;
+    color: var(--text-dim);
+    margin-top: 10px;
+    max-width: 720px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .container {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 40px;
+  }
+  h2 {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--heading);
+    margin: 48px 0 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+  }
+  h2:first-child { margin-top: 0; }
+  h3 {
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--accent);
+    margin: 28px 0 12px;
+  }
+  p { margin-bottom: 14px; }
+  strong { color: var(--heading); }
+  em { color: var(--accent); font-style: italic; }
+  ul, ol { margin: 0 0 14px 22px; }
+  li { margin-bottom: 6px; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+    margin: 16px 0;
+  }
+  table th {
+    text-align: left;
+    padding: 10px 14px;
+    background: var(--surface2);
+    color: var(--text-dim);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 600;
+    border-bottom: 1px solid var(--border);
+  }
+  table td {
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  table tr:last-child td { border-bottom: none; }
+  table td:first-child {
+    font-weight: 700;
+    color: var(--heading);
+  }
+  .badge {
+    display: inline-block;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    padding: 2px 7px;
+    border-radius: 3px;
+    margin-left: 6px;
+    vertical-align: middle;
+    text-transform: uppercase;
+  }
+  .badge-red { background: var(--danger); color: #fff; }
+  .badge-green { background: var(--accent2); color: var(--bg); }
+  .badge-blue { background: var(--accent); color: var(--bg); }
+  .badge-yellow { background: var(--warn); color: var(--bg); }
+  .badge-purple { background: var(--purple); color: var(--bg); }
+  .tldr-box {
+    background: linear-gradient(135deg, rgba(239,83,80,0.1), rgba(79,195,247,0.05));
+    border: 2px solid var(--danger);
+    border-radius: 10px;
+    padding: 24px 28px;
+    margin: 24px 0 32px;
+  }
+  .tldr-box h3 {
+    color: var(--danger);
+    margin-top: 0;
+    font-size: 15px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+  .delta-callout {
+    background: var(--surface2);
+    border-left: 3px solid var(--accent);
+    border-radius: 0 6px 6px 0;
+    padding: 12px 18px;
+    margin: 16px 0 20px;
+    font-size: 13.5px;
+    color: var(--text-dim);
+  }
+  .delta-callout strong { color: var(--accent); }
+  .correction-box {
+    background: rgba(239,83,80,0.08);
+    border: 2px solid var(--danger);
+    border-radius: 10px;
+    padding: 22px 26px;
+    margin: 20px 0;
+  }
+  .correction-box h3 {
+    color: var(--danger);
+    margin-top: 0;
+    font-size: 14px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  .movers-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 22px 26px;
+    margin: 20px 0;
+  }
+  .quote-box {
+    background: var(--surface);
+    border-left: 3px solid var(--accent);
+    padding: 16px 22px;
+    margin: 16px 0;
+    font-style: italic;
+    color: var(--text);
+    border-radius: 0 6px 6px 0;
+  }
+  .quote-box .src {
+    display: block;
+    margin-top: 8px;
+    font-style: normal;
+    font-size: 12px;
+    color: var(--text-dim);
+  }
+  .honest-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--purple);
+    border-radius: 8px;
+    padding: 22px 26px;
+    margin: 24px 0;
+  }
+  .honest-box h3 {
+    color: var(--purple);
+    margin-top: 0;
+    margin-bottom: 14px;
+  }
+  .honest-box ol { margin-left: 20px; }
+  .honest-box ol li { margin-bottom: 12px; }
+  .punchline-box {
+    background: linear-gradient(135deg, rgba(129,199,132,0.08), rgba(79,195,247,0.05));
+    border: 2px solid rgba(129,199,132,0.3);
+    border-radius: 10px;
+    padding: 28px;
+    margin: 32px 0;
+    text-align: center;
+  }
+  .punchline-box h3 {
+    color: var(--accent2);
+    font-size: 18px;
+    margin-top: 0;
+    margin-bottom: 14px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+  .punchline-box p {
+    font-size: 15.5px;
+    line-height: 1.8;
+    max-width: 760px;
+    margin: 0 auto 10px;
+    color: var(--text);
+  }
+  .watchlist {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 18px 24px;
+    margin: 20px 0;
+  }
+  .watchlist ul { margin-left: 20px; }
+  .watchlist ul li { margin-bottom: 8px; font-size: 14px; }
+  .sources { font-size: 12.5px; color: var(--text-dim); }
+  .sources a { color: var(--accent); text-decoration: none; }
+  .sources a:hover { text-decoration: underline; }
+  .footer {
+    border-top: 1px solid var(--border);
+    margin-top: 50px;
+    padding-top: 20px;
+    color: var(--text-dim);
+    font-size: 12px;
+    text-align: center;
+  }
+  .up { color: var(--accent2); }
+  .down { color: var(--danger); }
+  .flat { color: var(--text-dim); }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="day-tag">Morning Brief · Day 294</div>
+  <h1>Daily News Brief — December 18, 2026</h1>
+  <div class="subtitle">The tape is splitting: Micron's reversal drags the Nasdaq while private credit decouples the other way</div>
+  <div class="subtitle-sub">Run: ~07:15 PT &middot; 294th consecutive zero-position day &middot; Nasdaq-100 reconstitution confirmed for Monday (CoreWeave out, Anthropic in) &middot; VIX breaks below 20 for the first time this stretch</div>
+</div>
+
+<div class="container">
+
+<!-- ====================== TL;DR ====================== -->
+<div class="tldr-box">
+  <h3>TL;DR — What changed overnight</h3>
+  <ul>
+    <li><strong>Micron's after-hours reversal is confirmed, and it's dragging the Nasdaq specifically.</strong> A genuine record quarter (revenue $63.61B, non-GAAP EPS $39.93, a $36B buyback raise) only modestly cleared a consensus the stock had already priced in a bigger beat against — MU -6.79% premarket. SPY is green (+0.18%), QQQ is red (-0.24%): this is a split tape, not a uniform move.</li>
+    <li><strong>Private credit just broke its own pattern — in the interesting direction.</strong> OWL, APO, and ARCC are all green this morning (+2.12%, +1.10%, +0.79%) even as the broader AI stack gives back part of Thursday's rally. The file had called "tracks the complex" the settled base case as of last night; today is the first real divergence test, and it went the other way.</li>
+    <li><strong>Lutnick's Senate testimony is known now, and it's mixed.</strong> He said he doesn't think Jensen Huang knew Megaspeed was smuggling chips — mildly exculpatory for Huang personally — while predicting Megaspeed executive Alice Huang would be indicted "very soon," a claim AG Blanche reportedly distanced himself from. New exposure shifted toward Lutnick and Megaspeed, not resolved for NVIDIA's board.</li>
+    <li><strong>The Nasdaq-100 reconstitution is now confirmed, not speculation.</strong> CoreWeave exits (down ~63% from its June entry), Anthropic enters, Nebius keeps its spot — effective before Monday's open. Mechanical index-fund flow, not a fundamental signal, but worth watching into the close.</li>
+    <li><strong>Iran's Hormuz campaign holds at Dec 17's elevated intensity rather than escalating further</strong> — but broader searching surfaced two previously-missed threads: an unconfirmed Rezaei claim of a back-channel approach citing VP Vance, and a Dec 11 Iranian ban on ships that visited Israeli ports transiting Hormuz. Polymarket's fresh invasion-odds read ticked down to ~1% Yes.</li>
+  </ul>
+</div>
+
+<!-- ====================== EVENING -> MORNING ====================== -->
+<h2>Evening &rarr; Morning: What Moved</h2>
+<div class="movers-box">
+  <table>
+    <tr><th>Asset</th><th>Last night</th><th>This morning</th><th>Read</th></tr>
+    <tr><td>NVDA</td><td class="up">+9.4%</td><td class="down">-1.37%</td><td>Partial giveback of the 4-session rally, no new catalyst beyond Micron read-through</td></tr>
+    <tr><td>MU</td><td class="down">-0.67% (regular session, pre-AH)</td><td class="down">-6.79%</td><td>After-hours reversal now fully visible and confirmed</td></tr>
+    <tr><td>VIX</td><td class="down">-14.26% ($20.38)</td><td class="down">-3.09% ($19.75)</td><td>First sub-20 print this stretch, 5th straight day of vol collapse</td></tr>
+    <tr><td>QQQ</td><td class="up">+3.55%</td><td class="down">-0.24%</td><td>Micron-driven Nasdaq drag</td></tr>
+    <tr><td>SPY</td><td class="up">+2.80%</td><td class="up">+0.18%</td><td>Holding green — the split-tape signal</td></tr>
+    <tr><td>OWL / APO / ARCC</td><td class="up">+6.79% / +6.55% / +0.4%</td><td class="up">+2.12% / +1.10% / +0.79%</td><td>Green against a red Nasdaq — the decoupling test, inverted</td></tr>
+    <tr><td>USO</td><td class="up">+2.63%</td><td class="up">+0.64%</td><td>Holding Thursday's Hormuz-driven gain, not extending</td></tr>
+    <tr><td>GLD</td><td class="up">+0.77%</td><td class="down">-1.93%</td><td>Sharpest gold drop in recent tracking, no catalyst found</td></tr>
+  </table>
+</div>
+
+<!-- ====================== IRAN ====================== -->
+<h2>Iran / Middle East Geopolitics</h2>
+<div class="delta-callout"><strong>Delta since last night:</strong> No new escalation — the campaign holds at Dec 17's intensity — but two previously-missed threads surfaced on broader search.</div>
+<p>Following last night's correction (the file had materially under-tracked an intensifying Hormuz campaign for roughly a week), a broader search this morning found no new Hormuz incident beyond what was already logged — the campaign appears to be holding at an elevated baseline rather than accelerating further. Two genuinely new, previously-unlogged threads did surface: <strong>Rezaei claims unspecified intermediaries approached Tehran with messages purportedly from US Vice President JD Vance</strong> — Iran is treating this as a mixed or conflicting signal, and no US-side confirmation has been found. Separately, <strong>Iran imposed a 24-month ban, dated December 11, on ships that had visited Israeli ports from transiting the Strait of Hormuz</strong> — a dated development this file's narrower prior searches missed entirely, consistent with the same search-method failure diagnosed last night.</p>
+<p>No floor-vote movement on the Agudat Yisrael/Degel HaTorah Haredi-conscription split. On Polymarket: the Strait-of-Hormuz-traffic-normal-by-Dec-31 contract re-confirms at roughly 1% Yes or below, unchanged. The US-invades-Iran-before-2027 contract could not be cleanly re-read from this beat's own search — results ranged wildly from 12% to 29.5% across secondary mirrors — but a genuinely fresh direct fetch logged separately in the Polymarket section below puts it at <strong>~1% Yes, down from 2%</strong>; treat that direct-fetch number as the more reliable one.</p>
+<div class="watchlist">
+  <ul>
+    <li>Any US-side confirmation or denial of the claimed Vance back-channel approach</li>
+    <li>Any CENTCOM/UKMTO statement on the Hormuz campaign's current state</li>
+    <li>Whether Rezaei's threat against US vessels/bases is acted on</li>
+    <li>Agudat Yisrael's rabbinic leadership on the conscription bill</li>
+  </ul>
+</div>
+
+<!-- ====================== MARKETS ====================== -->
+<h2>Markets / Macro</h2>
+<div class="delta-callout"><strong>Delta since last night:</strong> VIX breaks below 20, but the tape underneath is splitting — broad market calm, Nasdaq specifically dragged by Micron.</div>
+<p>Live IBKR reads: <strong>SPY $718.09 (<span class="up">+0.18%</span>)</strong>, <strong>QQQ $665.80 (<span class="down">-0.24%</span>)</strong>, <strong>VIX $19.75 (<span class="down">-3.09%</span>)</strong> — the first sub-20 print this four-session stretch, a fifth straight day of vol collapse — <strong>GLD $332.65 (<span class="down">-1.93%</span>)</strong>, the sharpest gold drop in recent tracking with no catalyst identified, <strong>USO $136.89 (<span class="up">+0.64%</span>)</strong>, holding Thursday's Hormuz-driven gain rather than extending or fading, and <strong>IBIT $25.33 (<span class="down">-2.76%</span>)</strong>, giving back most of Thursday's bounce.</p>
+<p>No Fed-specific policy news was found dated today. The one explained mover in this morning's tape is Micron's confirmed post-earnings reversal (AI Ecosystem section below), which is concentrated in the Nasdaq rather than the broader market — a more legible, split pattern than a uniform move in either direction.</p>
+<div class="watchlist">
+  <ul>
+    <li>Whether Micron's drag on the Nasdaq broadens into the rest of the chip complex through the session</li>
+    <li>Whether gold's drop gets a same-day catalyst identified</li>
+    <li>Whether oil's Hormuz-driven bid extends or fades today</li>
+  </ul>
+</div>
+
+<!-- ====================== AI ECOSYSTEM ====================== -->
+<h2>AI Ecosystem</h2>
+<div class="delta-callout"><strong>Delta since last night:</strong> Both of last night's open questions resolved — Micron's reversal is confirmed and larger than reports suggested, and Lutnick's testimony is now known.</div>
+<p><strong>Micron's record quarter — revenue $63.61B, non-GAAP EPS $39.93, a $36B buyback-authorization increase — only modestly cleared consensus against a stock that had already run up 7.24% Thursday pricing in a bigger raise.</strong> MU is -6.79% premarket at $801.40. Secondary reporting (not yet verified against Micron's own primary release) attributes management caution to two years of expected memory-demand pressure tied specifically to export controls and China weakness — paired with already-known reporting that Chinese cloud buyers are cutting 2027 orders and that Samsung/SK Hynix/Micron are trimming capex. This is logged as a new Moderate disconfirming entry for the memory-demand regime in the computational-abundance tracker — it does not contradict the record absolute print or the buyback increase, and no open prediction tests Micron's figures directly.</p>
+<p><strong>Lutnick's December 17 Senate Banking testimony is now known, and on Huang's personal conduct specifically it leans mildly exculpatory, not damaging.</strong> Lutnick said he does not think Jensen Huang knew Megaspeed was smuggling chips, while separately predicting Megaspeed executive Alice Huang would be indicted "very soon" — a claim Attorney General Todd Blanche reportedly distanced himself from. Multiple outlets tie NVDA's continued Thursday rally to the read that the testimony reduces Huang's own legal exposure even as it raises fresh exposure for Lutnick and for Megaspeed's Alice Huang specifically.</p>
+<p><strong>Correction flag, unresolved:</strong> the December 16 four-state AI-safety lawsuit (P062) may name Microsoft as a defendant after all — two outlets list Microsoft among defendants, and secondary sources disagree on the total defendant count (nine vs. sixteen). P062 held at 12%, unaffected, since the injunction trigger doesn't depend on the exact defendant list. P056 (NVIDIA S&amp;P downgrade risk) held at 70% with a context note on the testimony.</p>
+<div class="watchlist">
+  <ul>
+    <li>Whether Micron's selloff broadens into the rest of the chip/memory complex through the session</li>
+    <li>Primary-source verification of Micron's export-control/China demand-caution commentary</li>
+    <li>Resolution of the P062 defendant-count discrepancy against the primary complaint text</li>
+  </ul>
+</div>
+
+<!-- ====================== PORTFOLIO ====================== -->
+<h2>Portfolio Tickers</h2>
+<div class="delta-callout"><strong>Delta since last night:</strong> Nasdaq-100 reconstitution confirmed for Monday; Micron's reversal is the one explained mover in an otherwise broad, modest premarket giveback.</div>
+<table>
+  <tr><th>Ticker</th><th>Premarket</th><th>Change</th><th>What's new</th></tr>
+  <tr><td>NVDA</td><td>$135.88</td><td class="down">-1.37%</td><td>Partial giveback of the 4-session rally; no catalyst beyond Micron read-through.</td></tr>
+  <tr><td>MU</td><td>$801.40</td><td class="down">-6.79%</td><td>Confirmed after-hours reversal despite a record beat — see AI Ecosystem section.</td></tr>
+  <tr><td>CRWV</td><td>$50.21</td><td class="down">-2.71%</td><td>Exits the Nasdaq-100 effective before Monday's open (confirmed, not at-risk speculation).</td></tr>
+  <tr><td>NBIS</td><td>$99.65</td><td class="down">-2.63%</td><td>Retains its Nasdaq-100 spot through the reconstitution.</td></tr>
+  <tr><td>TSM (ADR)</td><td>$349.86</td><td class="down">-2.02%</td><td>Tracking the broader giveback; no new company-specific news.</td></tr>
+  <tr><td>AMZN</td><td>$259.24</td><td class="flat">-0.07%</td><td>Essentially flat.</td></tr>
+  <tr><td>AMD</td><td>&mdash;</td><td class="flat">n/a</td><td>No fresh premarket print or company-specific news found — likely a search-index gap, not confirmed quiet.</td></tr>
+  <tr><td>XLE</td><td>&mdash;</td><td class="flat">n/a</td><td>No fresh premarket print or company-specific news found — likely a search-index gap, not confirmed quiet.</td></tr>
+  <tr><td>OWL</td><td>$9.15</td><td class="up">+2.12%</td><td>Green against a red Nasdaq — see Private Credit section.</td></tr>
+  <tr><td>APO</td><td>$114.59</td><td class="up">+1.10%</td><td>Green against a red Nasdaq — see Private Credit section.</td></tr>
+  <tr><td>ARCC</td><td>$17.82</td><td class="up">+0.79%</td><td>Green against a red Nasdaq — see Private Credit section.</td></tr>
+</table>
+<p><strong>Read:</strong> 294 sessions at zero positions continues. The Nasdaq-100 reconstitution (CoreWeave out, Anthropic in, Nebius retained) is now confirmed rather than speculative — mechanical index-fund flow around Monday's open, not a fundamental catalyst, but worth watching for forced-selling pressure on CRWV into the change.</p>
+
+<!-- ====================== PRIVATE CREDIT ====================== -->
+<h2>Private Credit</h2>
+<div class="delta-callout"><strong>Delta since last night:</strong> The "tracks the complex" pattern just broke — in the interesting direction. All three names are green against a red Nasdaq.</div>
+<p>Live reads: <strong>OWL $9.15 (<span class="up">+2.12%</span>)</strong>, <strong>APO $114.59 (<span class="up">+1.10%</span>)</strong>, <strong>ARCC $17.82 (<span class="up">+0.79%</span>)</strong> — all green this morning even as the broader AI-stack complex gives back part of Thursday's rally on Micron's reversal. Last night's file called three straight sessions of co-movement with the complex the settled base case, with the real test being "a genuinely volatile down session." Today isn't that test exactly — it's a modest, Nasdaq-specific pullback, not a broad risk-off day — but it's the first session where this trio moved opposite the complex's direction rather than with it.</p>
+<p>No new dated Blue Owl, Apollo, Ares Capital, or KKR company-specific news found. The only available context remains already-known, stale background: Blue Owl Technology Income Corp. (~39% of shares sought for redemption), Blue Owl Credit Income Corp. (~16.8%), Apollo Debt Solutions BDC (14.7%, down from 16.8% in Q2), and Ares Strategic Income Fund (13.1%, down from 14.4%) — all Q3-dated redemption figures, not new. The KKR global-head-of-private-credit-exit report remains unconfirmed.</p>
+<p><strong>Read:</strong> worth tracking whether today's green print holds through the close or reverts the way several prior "decoupling" reads have — this file has a documented history of morning patterns not surviving a full session.</p>
+
+<!-- ====================== POLYMARKET ====================== -->
+<h2>Polymarket Calibration</h2>
+<div class="delta-callout"><strong>Delta since last night:</strong> A genuinely fresh invasion-odds reading ticks down to ~1% Yes; the AI-bubble-burst contracts have broken in a new way, not just gone stale.</div>
+<table>
+  <tr><th>Market</th><th>Prior reading</th><th>This morning</th><th>Status</th></tr>
+  <tr><td>US invades Iran before 2027</td><td class="flat">2% Yes (stale, pre-escalation)</td><td class="down">~1% Yes, $83.87M vol</td><td><strong>Fresh</strong> — dateModified 2026-12-18T11:00 UTC</td></tr>
+  <tr><td>Strait of Hormuz traffic normal by Dec 31</td><td class="flat">&lt;1% Yes</td><td class="flat">&lt;1% Yes, $19.24M vol</td><td>Fresh-ish — dateModified yesterday evening</td></tr>
+  <tr><td>AI bubble burst by Dec 31, 2026</td><td class="flat">77-79% Yes (Dec 15, stale)</td><td class="flat">Unreadable</td><td><strong>New failure mode</strong> — page shows "100.0%" with no Yes/No label</td></tr>
+  <tr><td>AI bubble burst by June 30, 2027</td><td class="flat">90-91% Yes (Dec 15, stale)</td><td class="flat">Unreadable</td><td><strong>New failure mode</strong> — same contradictory render</td></tr>
+</table>
+<p>The invasion contract's fresh downtick to ~1% Yes — right after last night's correction about an intensifying Hormuz campaign and Rezaei's threat against US Navy vessels — is a real, dated signal that sophisticated money is not pricing escalation into actual invasion risk, even as the underlying campaign holds at an elevated baseline. The AI-bubble-burst contracts remain this file's longest-running data gap: the page now renders "100.0%" for both buckets with no Yes/No label and a FAQ that claims the market is simultaneously resolved and still open — a genuinely new, contradictory failure mode layered on top of the long-standing client-side-rendering gap, worth trying a different URL/slug next run rather than repeating the same fetch.</p>
+
+<!-- ====================== PUNCHLINE ====================== -->
+<div class="punchline-box">
+  <h3>Bottom Line / Portfolio Implication</h3>
+  <p>This morning's tape is more informative for being split than it would be if everything moved together. Micron's genuine record quarter getting a muted-to-negative verdict because the stock had already priced in more is a reminder that in this complex, the bar for "good enough" keeps rising faster than the fundamentals — a dynamic worth watching across NVDA, AVGO, and TSM's own upcoming prints, not just MU's. Private credit trading green against a red Nasdaq this morning is the first real divergence test this file has had in the direction that would matter if it holds: it would argue OWL/APO/ARCC carry some genuine idiosyncratic value rather than pure AI-complex beta, though one premarket session proves nothing on its own. On Iran, Polymarket's fresh ~1% invasion-odds print is the more trustworthy signal over this file's own conflicting secondary searches — sophisticated money still isn't pricing a wider war, even with the campaign holding at an elevated baseline and an unconfirmed Rezaei claim of a Vance back-channel in play. Nothing here argues for revisiting 294 sessions at zero positions; Monday's Nasdaq-100 reconstitution (CoreWeave out, Anthropic in) is the next mechanical catalyst worth watching into the close, not a fundamental one.</p>
+</div>
+
+<!-- ====================== SOURCES ====================== -->
+<h2>Sources</h2>
+<div class="sources">
+  <p><strong>Iran / Hormuz:</strong></p>
+  <ul>
+    <li><a href="https://www.yahoo.com/news/articles/iranian-official-threatens-strait-hormuz-173847232.html">Yahoo News — Iranian official claims back-channel messages citing VP Vance</a></li>
+    <li><a href="https://www.aljazeera.com/news/2026/12/11/irans-24-month-hormuz-ban-on-ships-visiting-israeli-ports-what-we-know">Al Jazeera — Iran's 24-month Hormuz ban on ships visiting Israeli ports, Dec 11</a></li>
+  </ul>
+  <p><strong>Micron fiscal Q1 FY2027 earnings:</strong></p>
+  <ul>
+    <li><a href="https://www.stocktitan.net/sec-filings/MU/8-k-micron-technology-inc-reports-material-event-e3d63875dd18.html">StockTitan — Micron 8-K, fiscal Q1 FY2027 results</a></li>
+  </ul>
+  <p><strong>Lutnick Senate Banking testimony, Dec 17:</strong></p>
+  <ul>
+    <li><a href="https://www.pbs.org/newshour/politics/live-updates-commerce-secretary-lutnick-testifies-in-senate-hearing-on-ai-chips-and-china">PBS NewsHour — live updates, Lutnick testimony</a></li>
+    <li><a href="https://www.cnbc.com/2026/12/17/howard-lutnick-testimony-live-updates.html">CNBC — Lutnick testimony live updates</a></li>
+  </ul>
+  <p><strong>Nasdaq-100 reconstitution:</strong></p>
+  <ul>
+    <li><a href="https://stockanalysis.com/news/nasdaq-100-reconstitution-2026-coreweave-out/">stockanalysis.com — CoreWeave out, Anthropic in, Nebius retained</a></li>
+  </ul>
+  <p><strong>Upstream AI research:</strong> internal — <code>ai-ecosystem-analyst/research/2026/2026-12-18-update.md</code> (not externally linkable).</p>
+  <p><strong>Market data:</strong> Live IBKR snapshot, December 18, 2026, ~07:10-07:15 PT.</p>
+</div>
+
+<div class="footer">
+  Daily news brief compiled December 18, 2026, ~07:15 PT &middot; Morning brief &middot; Next run: evening wrap, December 18, 2026
+</div>
+
+</div>
+
+</body>
+</html>
