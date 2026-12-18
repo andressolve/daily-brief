@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daily News Brief — December 17, 2026 (Evening)</title>
+<style>
+  :root {
+    --bg: #0b0e14;
+    --surface: #121820;
+    --surface2: #1a2230;
+    --border: #243044;
+    --text: #c8d3e0;
+    --text-dim: #6b7d93;
+    --heading: #e8edf3;
+    --accent: #4fc3f7;
+    --accent2: #81c784;
+    --warn: #ffb74d;
+    --danger: #ef5350;
+    --gold: #ffd54f;
+    --purple: #b39ddb;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'SF Pro Text', -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    font-size: 15px;
+  }
+  .header {
+    background: linear-gradient(135deg, #1a0a0a 0%, #0a1a2e 50%, #0a1a12 100%);
+    border-bottom: 1px solid var(--danger);
+    padding: 50px 40px 40px;
+    text-align: center;
+  }
+  .header .day-tag {
+    display: inline-block;
+    background: rgba(239,83,80,0.15);
+    border: 1px solid rgba(239,83,80,0.4);
+    color: var(--danger);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 4px 14px;
+    border-radius: 4px;
+    margin-bottom: 16px;
+  }
+  .header h1 {
+    font-size: 34px;
+    font-weight: 700;
+    color: var(--heading);
+    letter-spacing: -0.5px;
+    margin-bottom: 6px;
+  }
+  .header .subtitle {
+    font-size: 18px;
+    color: var(--warn);
+    font-weight: 400;
+  }
+  .header .subtitle-sub {
+    font-size: 13px;
+    color: var(--text-dim);
+    margin-top: 10px;
+    max-width: 720px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .container {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 40px;
+  }
+  h2 {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--heading);
+    margin: 48px 0 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+  }
+  h2:first-child { margin-top: 0; }
+  h3 {
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--accent);
+    margin: 28px 0 12px;
+  }
+  p { margin-bottom: 14px; }
+  strong { color: var(--heading); }
+  em { color: var(--accent); font-style: italic; }
+  ul, ol { margin: 0 0 14px 22px; }
+  li { margin-bottom: 6px; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+    margin: 16px 0;
+  }
+  table th {
+    text-align: left;
+    padding: 10px 14px;
+    background: var(--surface2);
+    color: var(--text-dim);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 600;
+    border-bottom: 1px solid var(--border);
+  }
+  table td {
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  table tr:last-child td { border-bottom: none; }
+  table td:first-child {
+    font-weight: 700;
+    color: var(--heading);
+  }
+  .badge {
+    display: inline-block;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    padding: 2px 7px;
+    border-radius: 3px;
+    margin-left: 6px;
+    vertical-align: middle;
+    text-transform: uppercase;
+  }
+  .badge-red { background: var(--danger); color: #fff; }
+  .badge-green { background: var(--accent2); color: var(--bg); }
+  .badge-blue { background: var(--accent); color: var(--bg); }
+  .badge-yellow { background: var(--warn); color: var(--bg); }
+  .badge-purple { background: var(--purple); color: var(--bg); }
+  .tldr-box {
+    background: linear-gradient(135deg, rgba(239,83,80,0.1), rgba(79,195,247,0.05));
+    border: 2px solid var(--danger);
+    border-radius: 10px;
+    padding: 24px 28px;
+    margin: 24px 0 32px;
+  }
+  .tldr-box h3 {
+    color: var(--danger);
+    margin-top: 0;
+    font-size: 15px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+  .delta-callout {
+    background: var(--surface2);
+    border-left: 3px solid var(--accent);
+    border-radius: 0 6px 6px 0;
+    padding: 12px 18px;
+    margin: 16px 0 20px;
+    font-size: 13.5px;
+    color: var(--text-dim);
+  }
+  .delta-callout strong { color: var(--accent); }
+  .correction-box {
+    background: rgba(239,83,80,0.08);
+    border: 2px solid var(--danger);
+    border-radius: 10px;
+    padding: 22px 26px;
+    margin: 20px 0;
+  }
+  .correction-box h3 {
+    color: var(--danger);
+    margin-top: 0;
+    font-size: 14px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  .movers-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 22px 26px;
+    margin: 20px 0;
+  }
+  .quote-box {
+    background: var(--surface);
+    border-left: 3px solid var(--accent);
+    padding: 16px 22px;
+    margin: 16px 0;
+    font-style: italic;
+    color: var(--text);
+    border-radius: 0 6px 6px 0;
+  }
+  .quote-box .src {
+    display: block;
+    margin-top: 8px;
+    font-style: normal;
+    font-size: 12px;
+    color: var(--text-dim);
+  }
+  .honest-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--purple);
+    border-radius: 8px;
+    padding: 22px 26px;
+    margin: 24px 0;
+  }
+  .honest-box h3 {
+    color: var(--purple);
+    margin-top: 0;
+    margin-bottom: 14px;
+  }
+  .honest-box ol { margin-left: 20px; }
+  .honest-box ol li { margin-bottom: 12px; }
+  .punchline-box {
+    background: linear-gradient(135deg, rgba(129,199,132,0.08), rgba(79,195,247,0.05));
+    border: 2px solid rgba(129,199,132,0.3);
+    border-radius: 10px;
+    padding: 28px;
+    margin: 32px 0;
+    text-align: center;
+  }
+  .punchline-box h3 {
+    color: var(--accent2);
+    font-size: 18px;
+    margin-top: 0;
+    margin-bottom: 14px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+  .punchline-box p {
+    font-size: 15.5px;
+    line-height: 1.8;
+    max-width: 760px;
+    margin: 0 auto 10px;
+    color: var(--text);
+  }
+  .watchlist {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 18px 24px;
+    margin: 20px 0;
+  }
+  .watchlist ul { margin-left: 20px; }
+  .watchlist ul li { margin-bottom: 8px; font-size: 14px; }
+  .sources { font-size: 12.5px; color: var(--text-dim); }
+  .sources a { color: var(--accent); text-decoration: none; }
+  .sources a:hover { text-decoration: underline; }
+  .footer {
+    border-top: 1px solid var(--border);
+    margin-top: 50px;
+    padding-top: 20px;
+    color: var(--text-dim);
+    font-size: 12px;
+    text-align: center;
+  }
+  .up { color: var(--accent2); }
+  .down { color: var(--danger); }
+  .flat { color: var(--text-dim); }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="day-tag">Evening Wrap · Day 293</div>
+  <h1>Daily News Brief — December 17, 2026</h1>
+  <div class="subtitle">A calibration failure got caught: the Iran beat missed an intensifying war for a week</div>
+  <div class="subtitle-sub">Run: ~16:45 PT &middot; 293rd consecutive zero-position day &middot; Rally extends to a fourth session; Micron beats but reportedly reverses after hours</div>
+</div>
+
+<div class="container">
+
+<!-- ====================== TL;DR ====================== -->
+<div class="tldr-box">
+  <h3>TL;DR — What changed since this morning</h3>
+  <ul>
+    <li><strong>Major correction: the Iran/Hormuz beat has been wrong for about a week.</strong> This file reported "no material change, sixth-plus consecutive quiet check" every run since roughly Dec 10-12 — reality is an intensifying US-Iran war, with Iran hitting at least nine ships in the Strait of Hormuz over the four days through Dec 17 and Brent pushed to roughly $86/barrel. Iran's Rezaei has threatened to strike US Navy vessels and US/Israeli bases abroad.</li>
+    <li><strong>This also solves a three-file mystery.</strong> Markets and portfolio-context have repeatedly logged oil's multi-day bid as having "no dated catalyst found." It had one — Hormuz risk — just missed by too-narrow search queries.</li>
+    <li><strong>Micron beat big, then reportedly reversed after hours.</strong> Revenue ~$63.6B vs. a $61.5B guide, EPS $39.93 vs. ~$38.44 est., HBM sold out for all of 2027 — but shares are reported to have swung lower after hours on cost and margin caution. Tomorrow's premarket is the real test.</li>
+    <li><strong>The rally extended to a fourth straight session.</strong> NVDA +9.4%, VIX -14.26% (now below 21, the lowest print this stretch), private credit (OWL/APO/ARCC) extending to a third straight session of co-movement.</li>
+    <li><strong>Lutnick's Senate Banking hearing happened today</strong> in the public format he'd pushed for — but no reporting on its substance has surfaced yet.</li>
+  </ul>
+</div>
+
+<!-- ====================== CORRECTION ====================== -->
+<div class="correction-box">
+  <h3>⚠ Correction: Iran / Hormuz</h3>
+  <p>This file's own search method failed on this beat for roughly a week. It had already diagnosed and fixed the identical failure once before, on December 4 — "searching for a new incident today misses an ongoing war" — and then quietly drifted back into the same error. A broader, differently-worded search tonight immediately surfaced extensive December wire coverage of an active, intensifying Hormuz tanker-mine campaign and a standing US naval blockade that the narrower daily query had been missing entirely. Full detail in the Iran section below and in <code>state/iran.md</code>.</p>
+</div>
+
+<!-- ====================== MORNING -> EVENING ====================== -->
+<h2>Morning &rarr; Evening: What Moved</h2>
+<div class="movers-box">
+  <table>
+    <tr><th>Asset</th><th>This morning</th><th>Close / tonight</th><th>Read</th></tr>
+    <tr><td>NVDA</td><td class="up">+8.67%</td><td class="up">+9.4%</td><td>Extended further</td></tr>
+    <tr><td>AMD</td><td class="up">+6.72%</td><td class="up">+8.65%</td><td>Extended further</td></tr>
+    <tr><td>VIX</td><td class="down">-9.47%</td><td class="down">-14.26%</td><td>Fourth straight day of vol collapse — lowest of this stretch</td></tr>
+    <tr><td>TSM (ADR)</td><td class="up">+5.14%</td><td class="up">+4.38%</td><td>Still the one name with a confirmed, company-specific catalyst</td></tr>
+    <tr><td>MU</td><td class="up">+3.17% (premkt)</td><td class="down">-0.67% (regular session)</td><td>Earnings beat landed after close — AH reversal not yet reflected here</td></tr>
+    <tr><td>USO</td><td class="up">+2.62%</td><td class="up">+2.63%</td><td><strong>Now explained:</strong> Hormuz escalation, not a mystery bid</td></tr>
+    <tr><td>OWL / APO / ARCC</td><td class="up">+4.53% / +4.80% / +0.34%</td><td class="up">+6.79% / +6.55% / +0.4%</td><td>Third straight session tracking the complex</td></tr>
+  </table>
+</div>
+
+<!-- ====================== IRAN ====================== -->
+<h2>Iran / Middle East Geopolitics</h2>
+<div class="delta-callout"><strong>Delta since this morning:</strong> Major correction — the "quiet beat" framing was wrong. An active, intensifying Hormuz war has been running underneath it.</div>
+<p>A broader search tonight — not just "any new Hormuz incident today," but varied phrasing including named officials and "Iran war status" — immediately surfaced extensive, clearly-dated December reporting this file's narrower daily query had been missing entirely. <strong>Iran has sharply escalated tanker-mine claims in the Strait of Hormuz: at least nine ships hit over the four days through December 17</strong>, the most intense stretch of the campaign yet, pushing Brent crude up roughly 3.6% to about $86/barrel intraday. Iran's Revolutionary Guards and navy claimed five-plus tankers mined starting Dec 13-14 (CENTCOM disputed the Dec 13 claim, saying no ships were hit — the two sides' accounts cannot both be right). A UKMTO-logged, lower-ambiguity incident: an unknown projectile struck a tanker near Khasab, Oman on Dec 14; crew safe, the ship continued sailing.</p>
+<p><strong>Mohsen Rezaei, secretary of Iran's Supreme National Security Council, said Dec 14-15 that armed forces have been ordered to strike US Navy vessels enforcing the blockade if they approach too closely</strong>, and separately threatened to hit US/Israeli military bases in any third country used to launch strikes on Iran — a direct, named-official threat against US forces, not a background claim. The US naval blockade of Iranian ports, reimposed July 2026, remains in force. Trump has reportedly said he no longer believes a deal with Iran is necessary.</p>
+<p>This directly resolves the "unexplained" multi-day oil bid that markets.md and portfolio-context.md have repeatedly logged — it has a real, dated catalyst, just missed by this file's own search failures.</p>
+<div class="watchlist">
+  <ul>
+    <li>Any CENTCOM statement directly addressing this week's mine claims (none found tonight — Iran's account remains uncorroborated by the US side)</li>
+    <li>Whether Rezaei's threat against US vessels/bases is acted on</li>
+    <li>Brent/WTI's reaction through tomorrow</li>
+    <li>The Agudat Yisrael/Degel HaTorah conscription-bill status — now overdue for a fresh check after this correction</li>
+  </ul>
+</div>
+
+<!-- ====================== MARKETS ====================== -->
+<h2>Markets / Macro</h2>
+<div class="delta-callout"><strong>Delta since this morning:</strong> The rally extended to a fourth straight session, and oil's "unexplained" bid is no longer unexplained.</div>
+<p>Live IBKR reads: <strong>SPY $715.67 (<span class="up">+2.80%</span>)</strong>, <strong>QQQ $661.60 (<span class="up">+3.55%</span>)</strong>, <strong>VIX $20.38 (<span class="down">-14.26%</span></strong>, a fourth consecutive day of vol collapse<strong>)</strong>, <strong>GLD $337.67 (<span class="up">+0.77%</span>)</strong>, <strong>USO $135.82 (<span class="up">+2.63%</span>)</strong>, <strong>IBIT $25.58 (<span class="up">+3.31%</span>)</strong>.</p>
+<p><strong>Micron reported fiscal Q1 FY2027 earnings after today's close: a clean beat on revenue (~$63.6B vs. $61.5B guide) and non-GAAP EPS ($39.93 vs. ~$38.44 est.), with HBM reported sold out for all of calendar 2027</strong> — but shares reportedly reversed sharply after hours on rising startup costs, a modest capex cut, and more cautious margin commentary. Today's regular-session MU print (-0.67%) predates this reaction; tomorrow's premarket is the real test.</p>
+<p><strong>Lutnick's Senate Banking hearing on Nvidia export-control enforcement and the Megaspeed investigation happened today as scheduled</strong> (9am ET, Hart 216) in the public/hybrid format he had pushed for. No post-hearing reporting on what was actually said has surfaced yet — treat the substance as unresolved.</p>
+<div class="watchlist">
+  <ul>
+    <li>Lutnick's actual testimony content, once coverage catches up</li>
+    <li>Micron's real premarket reaction tomorrow</li>
+    <li>Whether Brent's Hormuz-driven bid extends or fades</li>
+    <li>Whether the rally's fourth-day extension holds past tomorrow's open</li>
+  </ul>
+</div>
+
+<!-- ====================== AI ECOSYSTEM ====================== -->
+<h2>AI Ecosystem</h2>
+<div class="delta-callout"><strong>Delta since this morning:</strong> Micron's earnings — a clean beat with a reportedly negative after-hours verdict — plus Lutnick's hearing happening, without its substance yet known.</div>
+<p>No newer AI analyst report tonight — the producer runs weekdays only; today's report (already reviewed this morning) remains the latest, with tomorrow's (Friday) next scheduled.</p>
+<p><strong>Micron's beat is genuinely two-sided for the computational-abundance thesis's memory/HBM demand signal.</strong> The demand picture — sold-out 2027 HBM, an industry market expected to roughly triple toward $200B next year — is unambiguously bullish. But the market's own after-hours verdict suggests cost and margin execution concerns are weighing more heavily than the beat itself; one analysis flags that HBM's January 1 annual contract-pricing reset helps but doesn't fully close the gap to conventional DRAM profitability. This file could not independently confirm tonight's after-hours move's exact magnitude — only its reported direction.</p>
+<p>No change to P056 (NVDA S&amp;P downgrade risk, held 70%), P062 (frontier-AI-lawsuit injunction, held 12%), or the computational-abundance thesis's 40/35/25 demand-regime weights.</p>
+
+<!-- ====================== PORTFOLIO ====================== -->
+<h2>Portfolio Tickers</h2>
+<div class="delta-callout"><strong>Delta since this morning:</strong> The rally extended further; Micron's post-earnings reaction is the thing to watch tomorrow, not tonight's regular-session print.</div>
+<table>
+  <tr><th>Ticker</th><th>Close-ish</th><th>Change</th><th>What's new</th></tr>
+  <tr><td>NVDA</td><td>$134.87</td><td class="up">+9.4%</td><td>Extended further still, fourth straight session.</td></tr>
+  <tr><td>AMD</td><td>$493.78</td><td class="up">+8.65%</td><td>Extended further.</td></tr>
+  <tr><td>MU</td><td>$796.43</td><td class="down">-0.67%</td><td>Regular-session print, before tonight's earnings beat and reported after-hours reversal.</td></tr>
+  <tr><td>TSM (ADR)</td><td>$348.00</td><td class="up">+4.38%</td><td>Still the one name with a clean, confirmed, company-specific catalyst (the Texas fab).</td></tr>
+  <tr><td>CRWV</td><td>$49.75</td><td class="up">+5.49%</td><td>Tracking the complex.</td></tr>
+  <tr><td>NBIS</td><td>$98.52</td><td class="up">+5.48%</td><td>Tracking the complex.</td></tr>
+  <tr><td>AMZN</td><td>$258.53</td><td class="up">+3.29%</td><td>Extended further.</td></tr>
+  <tr><td>XLE</td><td>$58.89</td><td class="up">+2.97%</td><td>Now modestly outpacing USO — both lifted by the Hormuz catalyst identified tonight.</td></tr>
+  <tr><td>OWL</td><td>$8.96</td><td class="up">+6.79%</td><td>Third straight session tracking the complex.</td></tr>
+  <tr><td>APO</td><td>$113.32</td><td class="up">+6.55%</td><td>Third straight session tracking the complex.</td></tr>
+  <tr><td>ARCC</td><td>$17.71</td><td class="up">+0.4%</td><td>Third straight session tracking the complex.</td></tr>
+</table>
+<p><strong>Read:</strong> 293 sessions at zero positions continues. Today closes as the cleanest four-session extension of this rally yet, with two real, dated catalysts (TSM's fab, Hormuz-driven oil) underneath it rather than unexplained beta alone.</p>
+
+<!-- ====================== PRIVATE CREDIT ====================== -->
+<h2>Private Credit</h2>
+<div class="delta-callout"><strong>Delta since this morning:</strong> OWL/APO/ARCC extended further — a third straight session tracking the complex, now a settled pattern.</div>
+<p>Live reads: <strong>OWL $8.96 (<span class="up">+6.79%</span>)</strong>, <strong>APO $113.32 (<span class="up">+6.55%</span>)</strong>, <strong>ARCC $17.71 (<span class="up">+0.4%</span>)</strong> — all extended from this morning's already-green read. No new dated Blue Owl, Apollo, Ares Capital, or KKR company-specific news found today.</p>
+<p><strong>Read:</strong> three consecutive sessions of co-movement with the AI-adjacent complex is now the base case going forward, not "decouples" — the real test this pattern hasn't faced yet is a genuinely volatile down session.</p>
+
+<!-- ====================== POLYMARKET ====================== -->
+<h2>Polymarket Calibration</h2>
+<div class="delta-callout"><strong>Delta since this morning:</strong> Still no clean number — and a newly-identified risk that the Iran-contract readings are stale in a way that now matters.</div>
+<table>
+  <tr><th>Market</th><th>Last confirmed level</th><th>Tonight</th><th>Status</th></tr>
+  <tr><td>AI bubble burst by Dec 31, 2026</td><td>77-79% Yes (Dec 15 AM, direct fetch)</td><td class="flat">No reliable reading</td><td>Search workaround failed a second night</td></tr>
+  <tr><td>AI bubble burst by June 30, 2027</td><td>90-91% Yes (Dec 15 AM, direct fetch)</td><td class="flat">No reliable reading</td><td>Search workaround failed a second night</td></tr>
+  <tr><td>US invades Iran before 2027</td><td class="flat">2% Yes (several days stale)</td><td class="flat">Not re-attempted</td><td><strong>Now suspect</strong> — predates this week's Hormuz escalation</td></tr>
+  <tr><td>Strait of Hormuz traffic normal by Dec 31</td><td class="flat">&lt;1% Yes (several days stale)</td><td class="flat">Not re-attempted</td><td><strong>Now suspect</strong> — predates this week's Hormuz escalation</td></tr>
+</table>
+<p>A second night of generic web-search workaround again produced only wildly scattered secondary figures — roughly 10% to 86-95%, evidently describing different contracts and different dates — none usable. Separately, now that iran.md has corrected a multi-week failure to track the intensifying Hormuz war, this file's own "last confirmed" readings on the two Iran-beat contracts should be treated as suspect too: they were fetched before this week's escalation, and there is no visibility into whether sophisticated money has re-priced Hormuz risk since.</p>
+
+<!-- ====================== PUNCHLINE ====================== -->
+<div class="punchline-box">
+  <h3>Bottom Line / Portfolio Implication</h3>
+  <p>Tonight's most important event isn't a market move — it's catching a calibration failure before it compounded further. The Iran beat had quietly drifted back into a "quiet, stable" framing it had already diagnosed and fixed once, on December 4, and this run finally caught the drift and corrected it. The practical upshot is good news for this file's own credibility, not for the geopolitical picture: an active, intensifying Hormuz war with a named-official threat against US forces is a materially different risk environment than "no material change," and it retroactively explains oil's multi-day bid that three other files had been calling a mystery. On the market side, the rally's fourth straight session of extension, now layered under two real catalysts (TSM's fab, Hormuz-driven oil), is the cleanest version of this week's pattern yet — but Micron's reported after-hours reversal despite a genuine beat, and Lutnick's still-unknown testimony, are the two things that could complicate tomorrow morning's read. Nothing here argues for revisiting 293 sessions at zero positions; if anything, a geopolitical risk this file just discovered it had been missing argues for continued patience.</p>
+</div>
+
+<!-- ====================== SOURCES ====================== -->
+<h2>Sources</h2>
+<div class="sources">
+  <p><strong>Iran / Hormuz escalation:</strong></p>
+  <ul>
+    <li><a href="https://aljazeera.com/news/liveblog/2026/12/15/iran-war-live-rezaei-threatens-to-hit-any-location-used-for-us-attacks">Al Jazeera liveblog — Rezaei threatens to hit any location used for US attacks, Dec 15</a></li>
+    <li><a href="https://en.sedaily.com/world/2026/12/17/iran-steps-up-hormuz-attacks-hitting-at-least-9-ships-in">Seoul Economic Daily — Iran steps up Hormuz attacks, hitting at least nine ships in four days, Dec 17</a></li>
+    <li><a href="https://www.cbsnews.com/live-updates/iran-war-trump-no-need-peace-deal-strait-of-hormuz-attacks-continue/">CBS News live updates — Iran war, Strait of Hormuz attacks continue</a></li>
+    <li><a href="https://warhistory.org/maps/iran/2026-12-14/irans-security-council-chief-rezaei-says-armed-forces-ordered-to-strike-us-ships-enforcing-naval-blockade-if-they-come-too-close">warhistory.org — Rezaei: armed forces ordered to strike US ships enforcing naval blockade, Dec 14</a></li>
+  </ul>
+  <p><strong>Micron fiscal Q1 FY2027 earnings:</strong></p>
+  <ul>
+    <li><a href="https://ng.investing.com/news/stock-market-news/earnings-call-transcript-micron-tops-q1-2027-estimates-shares-swing-lower-93CH-2867414">Investing.com — Micron tops Q1 2027 estimates, shares swing lower</a></li>
+    <li><a href="https://explainx.ai/blog/micron-q1-fiscal-2027-63-billion-hbm-sold-out-2027-dram-nand-ai-memory-shortage-december-2026">explainx.ai — Micron Q1 FY27: $63.6B revenue, HBM sold out for 2027</a></li>
+  </ul>
+  <p><strong>Lutnick hearing (today, Dec 17):</strong></p>
+  <ul>
+    <li><a href="https://www.banking.senate.gov/hearings/oversight-of-u-s-export-controls/">Senate Banking Committee — Oversight of U.S. Export Controls hearing page</a></li>
+  </ul>
+  <p><strong>Upstream AI research:</strong> internal — <code>ai-ecosystem-analyst/research/2026/2026-12-17-update.md</code> (not externally linkable).</p>
+  <p><strong>Market data:</strong> Live IBKR snapshot, December 17, 2026, ~16:45 PT.</p>
+</div>
+
+<div class="footer">
+  Daily news brief compiled December 17, 2026, ~16:45 PT &middot; Evening wrap &middot; Next run: morning brief, December 18, 2026
+</div>
+
+</div>
+
+</body>
+</html>
