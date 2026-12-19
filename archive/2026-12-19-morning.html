@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daily News Brief — December 19, 2026 (Morning)</title>
+<style>
+  :root {
+    --bg: #0b0e14;
+    --surface: #121820;
+    --surface2: #1a2230;
+    --border: #243044;
+    --text: #c8d3e0;
+    --text-dim: #6b7d93;
+    --heading: #e8edf3;
+    --accent: #4fc3f7;
+    --accent2: #81c784;
+    --warn: #ffb74d;
+    --danger: #ef5350;
+    --gold: #ffd54f;
+    --purple: #b39ddb;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'SF Pro Text', -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    font-size: 15px;
+  }
+  .header {
+    background: linear-gradient(135deg, #1a0a0a 0%, #0a1a2e 50%, #0a1a12 100%);
+    border-bottom: 1px solid var(--danger);
+    padding: 50px 40px 40px;
+    text-align: center;
+  }
+  .header .day-tag {
+    display: inline-block;
+    background: rgba(239,83,80,0.15);
+    border: 1px solid rgba(239,83,80,0.4);
+    color: var(--danger);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 4px 14px;
+    border-radius: 4px;
+    margin-bottom: 16px;
+  }
+  .header h1 {
+    font-size: 34px;
+    font-weight: 700;
+    color: var(--heading);
+    letter-spacing: -0.5px;
+    margin-bottom: 6px;
+  }
+  .header .subtitle {
+    font-size: 18px;
+    color: var(--warn);
+    font-weight: 400;
+  }
+  .header .subtitle-sub {
+    font-size: 13px;
+    color: var(--text-dim);
+    margin-top: 10px;
+    max-width: 720px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .container {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 40px;
+  }
+  h2 {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--heading);
+    margin: 48px 0 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+  }
+  h2:first-child { margin-top: 0; }
+  h3 {
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--accent);
+    margin: 28px 0 12px;
+  }
+  p { margin-bottom: 14px; }
+  strong { color: var(--heading); }
+  em { color: var(--accent); font-style: italic; }
+  ul, ol { margin: 0 0 14px 22px; }
+  li { margin-bottom: 6px; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+    margin: 16px 0;
+  }
+  table th {
+    text-align: left;
+    padding: 10px 14px;
+    background: var(--surface2);
+    color: var(--text-dim);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 600;
+    border-bottom: 1px solid var(--border);
+  }
+  table td {
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  table tr:last-child td { border-bottom: none; }
+  table td:first-child {
+    font-weight: 700;
+    color: var(--heading);
+  }
+  .badge {
+    display: inline-block;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    padding: 2px 7px;
+    border-radius: 3px;
+    margin-left: 6px;
+    vertical-align: middle;
+    text-transform: uppercase;
+  }
+  .badge-red { background: var(--danger); color: #fff; }
+  .badge-green { background: var(--accent2); color: var(--bg); }
+  .badge-blue { background: var(--accent); color: var(--bg); }
+  .badge-yellow { background: var(--warn); color: var(--bg); }
+  .badge-purple { background: var(--purple); color: var(--bg); }
+  .tldr-box {
+    background: linear-gradient(135deg, rgba(239,83,80,0.1), rgba(79,195,247,0.05));
+    border: 2px solid var(--danger);
+    border-radius: 10px;
+    padding: 24px 28px;
+    margin: 24px 0 32px;
+  }
+  .tldr-box h3 {
+    color: var(--danger);
+    margin-top: 0;
+    font-size: 15px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+  .delta-callout {
+    background: var(--surface2);
+    border-left: 3px solid var(--accent);
+    border-radius: 0 6px 6px 0;
+    padding: 12px 18px;
+    margin: 16px 0 20px;
+    font-size: 13.5px;
+    color: var(--text-dim);
+  }
+  .delta-callout strong { color: var(--accent); }
+  .correction-box {
+    background: rgba(239,83,80,0.08);
+    border: 2px solid var(--danger);
+    border-radius: 10px;
+    padding: 22px 26px;
+    margin: 20px 0;
+  }
+  .correction-box h3 {
+    color: var(--danger);
+    margin-top: 0;
+    font-size: 14px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  .movers-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 22px 26px;
+    margin: 20px 0;
+  }
+  .quote-box {
+    background: var(--surface);
+    border-left: 3px solid var(--accent);
+    padding: 16px 22px;
+    margin: 16px 0;
+    font-style: italic;
+    color: var(--text);
+    border-radius: 0 6px 6px 0;
+  }
+  .quote-box .src {
+    display: block;
+    margin-top: 8px;
+    font-style: normal;
+    font-size: 12px;
+    color: var(--text-dim);
+  }
+  .honest-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--purple);
+    border-radius: 8px;
+    padding: 22px 26px;
+    margin: 24px 0;
+  }
+  .honest-box h3 {
+    color: var(--purple);
+    margin-top: 0;
+    margin-bottom: 14px;
+  }
+  .honest-box ol { margin-left: 20px; }
+  .honest-box ol li { margin-bottom: 12px; }
+  .punchline-box {
+    background: linear-gradient(135deg, rgba(129,199,132,0.08), rgba(79,195,247,0.05));
+    border: 2px solid rgba(129,199,132,0.3);
+    border-radius: 10px;
+    padding: 28px;
+    margin: 32px 0;
+    text-align: center;
+  }
+  .punchline-box h3 {
+    color: var(--accent2);
+    font-size: 18px;
+    margin-top: 0;
+    margin-bottom: 14px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+  .punchline-box p {
+    font-size: 15.5px;
+    line-height: 1.8;
+    max-width: 760px;
+    margin: 0 auto 10px;
+    color: var(--text);
+  }
+  .watchlist {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 18px 24px;
+    margin: 20px 0;
+  }
+  .watchlist ul { margin-left: 20px; }
+  .watchlist ul li { margin-bottom: 8px; font-size: 14px; }
+  .sources { font-size: 12.5px; color: var(--text-dim); }
+  .sources a { color: var(--accent); text-decoration: none; }
+  .sources a:hover { text-decoration: underline; }
+  .footer {
+    border-top: 1px solid var(--border);
+    margin-top: 50px;
+    padding-top: 20px;
+    color: var(--text-dim);
+    font-size: 12px;
+    text-align: center;
+  }
+  .up { color: var(--accent2); }
+  .down { color: var(--danger); }
+  .flat { color: var(--text-dim); }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="day-tag">Weekend Brief &middot; Day 295</div>
+  <h1>Daily News Brief — December 19, 2026</h1>
+  <div class="subtitle">A quiet weekend on price action, but the Haredi-conscription fight just escalated to actual arrests</div>
+  <div class="subtitle-sub">Run: ~07:30 PT &middot; Saturday, lighter weekend run &middot; markets closed, no cash session &middot; geopolitics is the priority beat</div>
+</div>
+
+<div class="container">
+
+<!-- ====================== TL;DR ====================== -->
+<div class="tldr-box">
+  <h3>TL;DR — What changed and why it matters</h3>
+  <ul>
+    <li><strong>Agudat Yisrael's conscription standoff just got real.</strong> This file had been tracking a slow rabbinic deliberation inside UTJ; it turns out the Eisenkot government's first Haredi draft-dodger arrest already happened (~Dec 14), and Agudat Yisrael chairman Yitzhak Goldknopf is quoted threatening the party will leave the coalition over it. A government that already lost Bennett and four of its own members on its first confidence vote now faces its first real post-formation test.</li>
+    <li><strong>Thursday's "unexplained" NVDA/AMD rally wasn't unexplained — it happened live, on camera, during Lutnick's Senate testimony.</strong> NVDA jumped more than 10% intraday specifically during the hearing, AMD +9%, Intel +8%. This closes a two-session gap this brief and the upstream AI analyst both carried as "no confirmed catalyst."</li>
+    <li><strong>No new Hormuz incident found.</strong> Friday night's six-tanker escalation appears to be holding at that intensity, not extending further, as of this morning's search.</li>
+    <li><strong>Polymarket's invasion-odds contract got a genuinely fresh, same-day fetch two mornings running — a real capability win.</strong> It ticked to <1% Yes, still not pricing Friday's escalation as raising invasion risk.</li>
+    <li><strong>No equity session today.</strong> Friday's close stands; Monday's reopen (plus Sunday night's Asia session) is the next real test of whether Micron's weakness stabilizes and whether the Nasdaq-100 reconstitution produces residual flow.</li>
+  </ul>
+</div>
+
+<!-- ====================== IRAN ====================== -->
+<h2>Iran / Middle East Geopolitics</h2>
+<div class="delta-callout"><strong>Delta since Friday evening:</strong> No new Hormuz incident, but a genuine catch-up item on the Haredi-conscription fight — enforcement arrived before a rabbinic sign-off or floor vote.</div>
+<p>A broad search this morning found no new Hormuz incident or CENTCOM/UKMTO statement dated Dec 18-19 — Friday night's six-tanker escalation (the IRGC's "new phase of managing and controlling maritime traffic") appears to be holding at that intensity rather than extending further, though this file cannot rule out a gap in wire coverage over the weekend. No US-side confirmation or denial of Rezaei's claimed back-channel to VP Vance was found.</p>
+<p><strong>The genuinely new item is on the domestic conscription fight this file has tracked as a standing watch item since early December.</strong> The Eisenkot government recorded its first Haredi draft-dodger arrest since taking office — reported by the Jerusalem Post and Ynet in live coverage dated around Dec 14, missed by this file's prior runs. Agudat Yisrael chairman and Housing Minister Yitzhak Goldknopf called the arrest "a disgrace" and demanded Netanyahu intervene; Haredi political leaders are quoted warning the ultra-Orthodox parties will "up and leave" the government if arrests continue. This is a materially different resolution path than the one this file had been watching for (whether Agudat Yisrael's rabbinic leadership follows Degel HaTorah's green light on the negotiated framework) — instead, real-world enforcement arrived first, and it is straining the coalition rather than resolving the standoff.</p>
+<div class="quote-box">
+  Agudat Yisrael's Yitzhak Goldknopf, on the first draft-dodger arrest under the Eisenkot government: "a disgrace."
+  <span class="src">— Jerusalem Post / Ynet live coverage, ~Dec 14, 2026</span>
+</div>
+<p><strong>Read:</strong> this is a materially higher-stakes version of the coalition-fragility bear case this file flagged Dec 12 — a minority government that already lost Bennett and four of its own members on its first confidence vote has little room to absorb Agudat Yisrael actually walking. Polymarket's invasion-odds contract, re-fetched fresh this morning, still shows no sign of the market treating the Hormuz campaign as raising wider-war risk (see Polymarket section).</p>
+<div class="watchlist">
+  <ul>
+    <li>Whether further Haredi draft-dodger arrests follow, and whether Agudat Yisrael follows through on leaving the coalition</li>
+    <li>Any CENTCOM/UKMTO statement on the six-tanker claim</li>
+    <li>The claimed Rezaei/Vance back-channel — still no US-side confirmation or denial</li>
+  </ul>
+</div>
+
+<!-- ====================== MARKETS ====================== -->
+<h2>Markets / Macro</h2>
+<div class="delta-callout"><strong>Delta since Friday evening:</strong> No cash session (weekend); Friday's close stands. Retroactive clarification on Thursday's rally.</div>
+<p>No confirmed same-day oil, gold, BTC, or VIX print was found this morning — a genuine weekend data gap, not a "no change" finding. Friday's close stands as the last confirmed read pending Monday's reopen: <strong>SPY $728.37 (<span class="up">+1.61%</span>)</strong>, <strong>QQQ $679.10 (<span class="up">+1.75%</span>)</strong>, <strong>VIX $17.39 (<span class="down">-14.67%</span>)</strong>, <strong>GLD $335.08 (<span class="down">-1.21%</span>)</strong>, <strong>USO $136.85 (<span class="up">+0.61%</span>)</strong>, <strong>IBIT $25.95 (<span class="down">-0.38%</span>)</strong>.</p>
+<p><strong>Worth logging: Thursday Dec 17's rally, which this brief carried for two sessions as having "no confirmed same-day catalyst," in fact had a precise one.</strong> Multiple outlets (ITV, WGBH, OPB) report NVDA jumped more than 10% intraday specifically during Commerce Secretary Lutnick's Senate Banking testimony, with AMD up 9% and Intel up 8% in the same window — the market was reacting to the hearing live, not drifting up on vague anticipation. Lutnick's testimony was combative on enforcement generally but mildly exculpatory for Jensen Huang personally (see AI Ecosystem section). Separately, Lutnick dismissed senators' questions about his own family's firm, Cantor Fitzgerald, potentially profiting from NVIDIA's China chip sales as "fake news" — a new governance-adjacent thread this brief hadn't logged.</p>
+<div class="watchlist">
+  <ul>
+    <li>Monday's open and Sunday night's Asia session (SK Hynix, Samsung, TSMC) for any read-through</li>
+    <li>Whether Micron's decline stabilizes over the weekend or extends into next week</li>
+    <li>Any residual Nasdaq-100 reconstitution flow at Monday's open (CoreWeave out, Anthropic in)</li>
+  </ul>
+</div>
+
+<!-- ====================== AI ECOSYSTEM ====================== -->
+<h2>AI Ecosystem</h2>
+<div class="delta-callout"><strong>Delta since Friday evening:</strong> No newer upstream report (expected — weekdays-only); the Lutnick-hearing catalyst gap closes.</div>
+<p>No newer report from the upstream AI-ecosystem analyst — the producer runs weekdays only at 06:00 PT, and Friday Dec 18 was the most recent scheduled run. <strong>AI analyst source reviewed: <code>research/2026/2026-12-18-update.md</code></strong> (report date 2026-12-18, "As of" 06:05 PT/09:05 ET) — already read in full Friday morning, no newer report to catch up on. Next scheduled report: Monday, Dec 21.</p>
+<p>Per direct review of Dec 17 Senate Banking hearing coverage (ITV, WGBH, OPB) — reported after the upstream analyst's own Dec 17 cutoff, so reviewed independently here: Lutnick was combative on enforcement generally (he said blocking Megaspeed from buying Nvidia chips wasn't his job, and blamed other agencies for the delay) but, as already logged, mildly exculpatory for Jensen Huang personally. The committee has requested public testimony from Nvidia board members — one report names a board chair as "Harvey C. Jones," which could not be independently corroborated this run and conflicts with this file's prior understanding of NVIDIA's board structure; treat that name as unverified. No new reporting found on any indictment of Megaspeed's Alice Huang specifically — the one indictment this file can confirm (unsealed Dec 8, naming Chinese electronics executive Shuwei "Sam" Shao) predates and is distinct from Lutnick's Dec 17 "indicted very soon" prediction, and AG Blanche's office has separately said it has no evidence Huang broke the law. No change to P056 (NVIDIA S&P downgrade-risk, held 70%) or P062 (frontier-AI-lawsuit injunction, held 12%). No change to the computational-abundance thesis's 40/35/25 demand-regime weights.</p>
+<div class="watchlist">
+  <ul>
+    <li>Monday's scheduled upstream report for the next genuine AI-beat delta</li>
+    <li>Confirmation or correction of the reported Nvidia board-chair name</li>
+    <li>Whether any indictment of Alice Huang actually materializes</li>
+  </ul>
+</div>
+
+<!-- ====================== PORTFOLIO ====================== -->
+<h2>Portfolio Tickers</h2>
+<div class="delta-callout"><strong>Delta since Friday evening:</strong> No session; retroactive clarification applies to Thursday's NVDA/AMD prints specifically.</div>
+<table>
+  <tr><th>Ticker</th><th>Friday close</th><th>Change</th><th>What's new</th></tr>
+  <tr><td>NVDA</td><td>$141.38</td><td class="up">+2.62%</td><td>No weekend news. Thursday's prior +9.4% session now has a confirmed, precise catalyst (the Lutnick hearing itself).</td></tr>
+  <tr><td>MU</td><td>$803.63</td><td class="down">-6.53%</td><td>No weekend news. Whether the post-earnings reversal stabilizes is Monday's open question.</td></tr>
+  <tr><td>CRWV</td><td>$56.10</td><td class="up">+8.70%</td><td>No weekend news. Nasdaq-100 reconstitution (CoreWeave out) takes effect before Monday's open.</td></tr>
+  <tr><td>NBIS</td><td>$106.00</td><td class="up">+3.58%</td><td>No weekend news. Retains its Nasdaq-100 spot.</td></tr>
+  <tr><td>TSM (ADR)</td><td>$356.75</td><td class="flat">-0.09%</td><td>No weekend news.</td></tr>
+  <tr><td>AMZN</td><td>$265.95</td><td class="up">+2.51%</td><td>No weekend news.</td></tr>
+  <tr><td>AMD</td><td>$514.01</td><td class="up">+1.35%</td><td>No weekend news. Also rallied >9% intraday during Thursday's Lutnick hearing specifically.</td></tr>
+  <tr><td>XLE</td><td>$60.09</td><td class="up">+2.39%</td><td>No weekend news.</td></tr>
+  <tr><td>OWL / APO / ARCC</td><td>$9.19 / $113.96 / $17.94</td><td class="up">+2.57% / +0.55% / +1.47%</td><td>No weekend news — see Private Credit section.</td></tr>
+</table>
+<p><strong>Read:</strong> 294 consecutive zero-position trading days holds as of Friday's close; no session today to extend or test that count. No new company-specific news found this weekend for any tracked name. Standing watch: Monday's open level for CRWV, whether MU's decline stabilizes, and Sunday night's Asia session for TSMC/SK Hynix/Samsung.</p>
+
+<!-- ====================== PRIVATE CREDIT ====================== -->
+<h2>Private Credit</h2>
+<div class="delta-callout"><strong>Delta since Friday evening:</strong> No material change.</div>
+<p>No new dated Blue Owl, Apollo, Ares Capital, or KKR company-specific news found this weekend. A search for December 2026 private-credit redemption news surfaced only already-known background — Blackstone's own ~$75B private credit fund's latest tender offer dipped to ~9% of shares sought, from ~10% the prior quarter, per early-December reporting — not specific to any of the four tracked names here and not a fresh data point for this file. The KKR global-head-of-private-credit-exit report remains unconfirmed to any specific date.</p>
+<p><strong>Read:</strong> standing watch unchanged — a genuinely volatile down session is still the real test of whether OWL/APO/ARCC track the broader AI complex or decouple from it, and a dated KKR confirmation remains outstanding.</p>
+
+<!-- ====================== POLYMARKET ====================== -->
+<h2>Polymarket Calibration</h2>
+<div class="delta-callout"><strong>Delta since Friday evening:</strong> A genuinely fresh fetch, two mornings running — a real capability win on the Iran-adjacent contracts.</div>
+<table>
+  <tr><th>Market</th><th>Friday (confirmed)</th><th>This morning</th><th>Status</th></tr>
+  <tr><td>US invades Iran before 2027</td><td class="down">~1% Yes, $84.38M vol</td><td class="down">&lt;1% Yes, $84.38M vol</td><td>Fresh fetch, ~3am PT today — essentially flat</td></tr>
+  <tr><td>Strait of Hormuz traffic normal by Dec 31</td><td class="flat">&lt;1% Yes, $19.24M vol</td><td class="flat">&lt;1% Yes, $19.25M vol</td><td>Fresh as of yesterday evening — unchanged</td></tr>
+  <tr><td>AI bubble burst (both buckets)</td><td class="flat">Unreadable — contradictory figures</td><td class="flat">Still unreadable, now 3 days stale</td><td>Standing capability gap continues</td></tr>
+</table>
+<p>The invasion-odds contract got a genuinely same-day fetch two mornings running (dateModified ~3am PT today, $84.38M volume) — still not pricing Friday night's six-tanker Hormuz escalation as raising invasion risk. The Hormuz-traffic-normal contract is fresh as of yesterday evening and unchanged. The AI-bubble-burst contract remains this file's longest-standing open problem: both buckets display an internally inconsistent "100.0%" with no Yes/No label, the same failure mode first logged Dec 18, now compounding three days of staleness on top of being unreadable.</p>
+
+<!-- ====================== PUNCHLINE ====================== -->
+<div class="punchline-box">
+  <h3>Bottom Line / Portfolio Implication</h3>
+  <p>Today's real news isn't in the market data — there isn't any, it's a weekend — it's in two gaps this brief closed by searching broader rather than narrower, the same lesson Iran's Hormuz-correction forced on Dec 17. Thursday's NVDA/AMD rally had an actual, confirmed trigger (the Lutnick hearing itself, watched live), not vague anticipation, which matters for how to read the next governance headline: this market is trading the Lutnick/Megaspeed/Huang saga in real time, not slowly digesting it. And the Haredi-conscription fight, which this file had filed under "quiet rabbinic deliberation," has already escalated to an actual arrest and a threat to leave the coalition — a real test for a government that start with zero margin for error. Neither changes the portfolio stance: 294 sessions at zero positions continues, with Monday's open (Micron's stabilization, the Nasdaq-100 reconstitution, any Asia-session read-through) as the next concrete catalyst to watch rather than today's quiet tape.</p>
+</div>
+
+<!-- ====================== SOURCES ====================== -->
+<h2>Sources</h2>
+<div class="sources">
+  <p><strong>Iran / Haredi conscription:</strong></p>
+  <ul>
+    <li><a href="https://www.jpost.com/israel-election-2026/2026-12-14/live-updates-918085">Jerusalem Post — Live Updates: Goldknopf decries first draft evasion arrest since swearing-in</a></li>
+    <li><a href="https://www.ynetnews.com/article/bk3mx82l7g">Ynetnews — First Haredi draft dodger arrested under Eisenkot government, drawing ultra-Orthodox ire</a></li>
+  </ul>
+  <p><strong>Polymarket (direct fetch, Dec 19 ~07:00 PT):</strong></p>
+  <ul>
+    <li><a href="https://polymarket.com/event/will-the-us-invade-iran-before-2027">Polymarket — Will the US invade Iran before 2027?</a></li>
+    <li><a href="https://polymarket.com/event/strait-of-hormuz-traffic-returns-to-normal-by-december-31">Polymarket — Strait of Hormuz traffic returns to normal by December 31?</a></li>
+  </ul>
+  <p><strong>Lutnick Senate Banking hearing, Dec 17 (reviewed for market-reaction detail not in the upstream AI report):</strong></p>
+  <ul>
+    <li><a href="https://www.itv.com/news/2026-12-17/lutnick-shifts-blame-over-nvidia-ai-chip-sales-at-senate-hearing">ITV News — Lutnick shifts blame over Nvidia AI chip sales in combative Senate hearing</a></li>
+    <li><a href="https://www.wgbh.org/news/politics/2026-12-17/lutnick-testifies-before-congress-says-alice-huang-will-soon-be-indicted">WGBH — Lutnick testifies before Congress, says Alice Huang will soon be indicted</a></li>
+  </ul>
+  <p><strong>Upstream AI research:</strong> internal — <code>ai-ecosystem-analyst/research/2026/2026-12-18-update.md</code> (not externally linkable, no newer report this weekend).</p>
+  <p><strong>Market data:</strong> Live IBKR snapshot, December 18, 2026 close, ~17:00 PT (carried forward; no weekend session).</p>
+</div>
+
+<div class="footer">
+  Daily news brief compiled December 19, 2026, ~07:30 PT &middot; Morning brief (weekend, lighter run) &middot; Next run: evening wrap is weekdays-only; next scheduled run is Monday, December 21, 2026
+</div>
+
+</div>
+
+</body>
+</html>
