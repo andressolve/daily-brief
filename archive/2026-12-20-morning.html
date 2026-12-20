@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daily News Brief — December 20, 2026 (Morning)</title>
+<style>
+  :root {
+    --bg: #0b0e14;
+    --surface: #121820;
+    --surface2: #1a2230;
+    --border: #243044;
+    --text: #c8d3e0;
+    --text-dim: #6b7d93;
+    --heading: #e8edf3;
+    --accent: #4fc3f7;
+    --accent2: #81c784;
+    --warn: #ffb74d;
+    --danger: #ef5350;
+    --gold: #ffd54f;
+    --purple: #b39ddb;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'SF Pro Text', -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    font-size: 15px;
+  }
+  .header {
+    background: linear-gradient(135deg, #1a0a0a 0%, #0a1a2e 50%, #0a1a12 100%);
+    border-bottom: 1px solid var(--danger);
+    padding: 50px 40px 40px;
+    text-align: center;
+  }
+  .header .day-tag {
+    display: inline-block;
+    background: rgba(239,83,80,0.15);
+    border: 1px solid rgba(239,83,80,0.4);
+    color: var(--danger);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 4px 14px;
+    border-radius: 4px;
+    margin-bottom: 16px;
+  }
+  .header h1 {
+    font-size: 34px;
+    font-weight: 700;
+    color: var(--heading);
+    letter-spacing: -0.5px;
+    margin-bottom: 6px;
+  }
+  .header .subtitle {
+    font-size: 18px;
+    color: var(--warn);
+    font-weight: 400;
+  }
+  .header .subtitle-sub {
+    font-size: 13px;
+    color: var(--text-dim);
+    margin-top: 10px;
+    max-width: 720px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .container {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 40px;
+  }
+  h2 {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--heading);
+    margin: 48px 0 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+  }
+  h2:first-child { margin-top: 0; }
+  h3 {
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--accent);
+    margin: 28px 0 12px;
+  }
+  p { margin-bottom: 14px; }
+  strong { color: var(--heading); }
+  em { color: var(--accent); font-style: italic; }
+  ul, ol { margin: 0 0 14px 22px; }
+  li { margin-bottom: 6px; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+    margin: 16px 0;
+  }
+  table th {
+    text-align: left;
+    padding: 10px 14px;
+    background: var(--surface2);
+    color: var(--text-dim);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 600;
+    border-bottom: 1px solid var(--border);
+  }
+  table td {
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  table tr:last-child td { border-bottom: none; }
+  table td:first-child {
+    font-weight: 700;
+    color: var(--heading);
+  }
+  .badge {
+    display: inline-block;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    padding: 2px 7px;
+    border-radius: 3px;
+    margin-left: 6px;
+    vertical-align: middle;
+    text-transform: uppercase;
+  }
+  .badge-red { background: var(--danger); color: #fff; }
+  .badge-green { background: var(--accent2); color: var(--bg); }
+  .badge-blue { background: var(--accent); color: var(--bg); }
+  .badge-yellow { background: var(--warn); color: var(--bg); }
+  .badge-purple { background: var(--purple); color: var(--bg); }
+  .tldr-box {
+    background: linear-gradient(135deg, rgba(239,83,80,0.1), rgba(79,195,247,0.05));
+    border: 2px solid var(--danger);
+    border-radius: 10px;
+    padding: 24px 28px;
+    margin: 24px 0 32px;
+  }
+  .tldr-box h3 {
+    color: var(--danger);
+    margin-top: 0;
+    font-size: 15px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+  .delta-callout {
+    background: var(--surface2);
+    border-left: 3px solid var(--accent);
+    border-radius: 0 6px 6px 0;
+    padding: 12px 18px;
+    margin: 16px 0 20px;
+    font-size: 13.5px;
+    color: var(--text-dim);
+  }
+  .delta-callout strong { color: var(--accent); }
+  .correction-box {
+    background: rgba(239,83,80,0.08);
+    border: 2px solid var(--danger);
+    border-radius: 10px;
+    padding: 22px 26px;
+    margin: 20px 0;
+  }
+  .correction-box h3 {
+    color: var(--danger);
+    margin-top: 0;
+    font-size: 14px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  .movers-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 22px 26px;
+    margin: 20px 0;
+  }
+  .quote-box {
+    background: var(--surface);
+    border-left: 3px solid var(--accent);
+    padding: 16px 22px;
+    margin: 16px 0;
+    font-style: italic;
+    color: var(--text);
+    border-radius: 0 6px 6px 0;
+  }
+  .quote-box .src {
+    display: block;
+    margin-top: 8px;
+    font-style: normal;
+    font-size: 12px;
+    color: var(--text-dim);
+  }
+  .honest-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--purple);
+    border-radius: 8px;
+    padding: 22px 26px;
+    margin: 24px 0;
+  }
+  .honest-box h3 {
+    color: var(--purple);
+    margin-top: 0;
+    margin-bottom: 14px;
+  }
+  .honest-box ol { margin-left: 20px; }
+  .honest-box ol li { margin-bottom: 12px; }
+  .punchline-box {
+    background: linear-gradient(135deg, rgba(129,199,132,0.08), rgba(79,195,247,0.05));
+    border: 2px solid rgba(129,199,132,0.3);
+    border-radius: 10px;
+    padding: 28px;
+    margin: 32px 0;
+    text-align: center;
+  }
+  .punchline-box h3 {
+    color: var(--accent2);
+    font-size: 18px;
+    margin-top: 0;
+    margin-bottom: 14px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+  .punchline-box p {
+    font-size: 15.5px;
+    line-height: 1.8;
+    max-width: 760px;
+    margin: 0 auto 10px;
+    color: var(--text);
+  }
+  .watchlist {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 18px 24px;
+    margin: 20px 0;
+  }
+  .watchlist ul { margin-left: 20px; }
+  .watchlist ul li { margin-bottom: 8px; font-size: 14px; }
+  .sources { font-size: 12.5px; color: var(--text-dim); }
+  .sources a { color: var(--accent); text-decoration: none; }
+  .sources a:hover { text-decoration: underline; }
+  .footer {
+    border-top: 1px solid var(--border);
+    margin-top: 50px;
+    padding-top: 20px;
+    color: var(--text-dim);
+    font-size: 12px;
+    text-align: center;
+  }
+  .up { color: var(--accent2); }
+  .down { color: var(--danger); }
+  .flat { color: var(--text-dim); }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="day-tag">Weekend Brief &middot; Day 296</div>
+  <h1>Daily News Brief — December 20, 2026</h1>
+  <div class="subtitle">A genuinely quiet Sunday — confirmed by search, not assumed</div>
+  <div class="subtitle-sub">Run: ~07:30 PT &middot; Sunday, lighter weekend run &middot; markets closed, no cash session &middot; geopolitics is the priority beat &middot; next scheduled run: Monday, Dec 21</div>
+</div>
+
+<div class="container">
+
+<!-- ====================== TL;DR ====================== -->
+<div class="tldr-box">
+  <h3>TL;DR — What changed and why it matters</h3>
+  <ul>
+    <li><strong>Nothing material moved on any beat.</strong> Both of Saturday's active threads — the six-tanker Hormuz escalation and the Haredi-conscription coalition strain — are holding at the intensity already logged, not extending, per a dedicated broad search this morning.</li>
+    <li><strong>Polymarket's invasion-odds contract reconfirms flat on a second straight genuinely-fresh same-day fetch:</strong> 1% Yes, $84.44M volume, dateModified ~4am PT today. Sophisticated money still isn't pricing either active Iran-beat thread as raising invasion risk.</li>
+    <li><strong>No equity session today.</strong> Friday's close stands; Monday's reopen plus Sunday night's Asia session is the next real test of Micron's stabilization and the Nasdaq-100 reconstitution's residual flow.</li>
+    <li><strong>No newer upstream AI-ecosystem report</strong> — confirmed directly against the research directory, not just unread. Next scheduled report is Monday.</li>
+    <li><strong>The Polymarket AI-bubble-burst market has gone missing from the markets/ai listing entirely</strong> — a new, different failure mode from last week's contradictory-"100.0%" display bug, flagged for a direct-URL retry.</li>
+  </ul>
+</div>
+
+<!-- ====================== IRAN ====================== -->
+<h2>Iran / Middle East Geopolitics</h2>
+<div class="delta-callout"><strong>Delta since Saturday morning:</strong> None. Both active threads are holding, not extending.</div>
+<p>A broad search this morning — covering named officials, the claimed Vance back-channel, CENTCOM/UKMTO statements, and the Haredi-conscription standoff specifically, not just "any incident today" — found nothing dated December 19-20. Friday night's six-tanker Hormuz escalation (the IRGC's "new phase of managing and controlling maritime traffic") appears to be holding at that intensity rather than extending further. Saturday's catch-up item — the Eisenkot government's first Haredi draft-dodger arrest and Agudat Yisrael chairman Yitzhak Goldknopf's threat that the party could leave the coalition over it — has not developed further: no new arrest, no confirmed coalition exit, no rabbinic ruling.</p>
+<p><strong>Polymarket's invasion-odds contract reconfirms the flat read, and for the second morning running the fetch is genuinely fresh, not stale.</strong> US invades Iran before 2027: <strong>1% Yes</strong>, $84,443,941 volume, dateModified 2026-12-20T12:00:21Z (~4am PT today). The Strait-of-Hormuz-traffic-normal-by-Dec-31 contract could not be re-fetched this morning — the event page returned only generic site navigation with no market data, the same standing rendering gap on that specific URL — so Friday's &lt;1% Yes carries forward unconfirmed, not retested.</p>
+<p><strong>Read:</strong> two consecutive genuinely-fresh same-day reads showing the invasion contract flat, right through both an active Hormuz escalation and a real coalition-fragility thread, is itself a data point under Andres's standing rule that Polymarket wins over pundit takes — sophisticated money is treating this as a grinding, non-escalatory standoff on both fronts, not a path to a wider war or a near-term government collapse.</p>
+<div class="watchlist">
+  <ul>
+    <li>Whether further Haredi draft-dodger arrests follow, and whether Agudat Yisrael follows through on leaving the coalition</li>
+    <li>Any CENTCOM/UKMTO statement on the six-tanker claim</li>
+    <li>The claimed Rezaei/Vance back-channel — still no US-side confirmation or denial</li>
+    <li>A working fetch method for the Hormuz-traffic-normal contract</li>
+  </ul>
+</div>
+
+<!-- ====================== MARKETS ====================== -->
+<h2>Markets / Macro</h2>
+<div class="delta-callout"><strong>Delta since Saturday morning:</strong> None. No cash session; no new print of any kind found.</div>
+<p>No confirmed same-day oil, gold, BTC, or VIX print was found this morning — a genuine weekend data gap, not a "no change" finding, and Asia's Monday session had not yet opened as of this run. Friday's close remains the last confirmed read pending Monday's reopen: <strong>SPY $728.37 (<span class="up">+1.61%</span>)</strong>, <strong>QQQ $679.10 (<span class="up">+1.75%</span>)</strong>, <strong>VIX $17.39 (<span class="down">-14.67%</span>)</strong>, <strong>GLD $335.08 (<span class="down">-1.21%</span>)</strong>, <strong>USO $136.85 (<span class="up">+0.61%</span>)</strong>, <strong>IBIT $25.95 (<span class="down">-0.38%</span>)</strong>. No new dated catalyst found for Monday's open beyond what's already on file.</p>
+<div class="watchlist">
+  <ul>
+    <li>Monday's open and Sunday night's Asia session (SK Hynix, Samsung, TSMC) for any read-through</li>
+    <li>Whether Micron's decline stabilizes or extends into next week</li>
+    <li>Any residual Nasdaq-100 reconstitution flow at Monday's open (CoreWeave out, Anthropic in)</li>
+  </ul>
+</div>
+
+<!-- ====================== AI ECOSYSTEM ====================== -->
+<h2>AI Ecosystem</h2>
+<div class="delta-callout"><strong>Delta since Saturday morning:</strong> None. No newer upstream report — confirmed absent, not just unread.</div>
+<p><strong>AI analyst source reviewed: <code>research/2026/2026-12-18-update.md</code></strong> (report date 2026-12-18, "As of" 06:05 PT/09:05 ET). This morning's check went a step further than a timestamp comparison: the upstream research directory itself was inspected directly, and no file dated 2026-12-19 or 2026-12-20 exists there, consistent with the producer's weekday-only schedule. Next scheduled report: Monday, Dec 21.</p>
+<p>A dedicated search this morning for Nvidia governance developments — any Alice Huang indictment, any confirmation or correction of the reported Nvidia board-chair name ("Harvey C. Jones," still unverified), any new frontier-model release or hyperscaler news — found nothing dated December 19-20. The one confirmed indictment on file (unsealed Dec 8, naming Shuwei "Sam" Shao) remains distinct from Commerce Secretary Lutnick's Dec 17 "indicted very soon" prediction about Alice Huang; AG Blanche's office still has no evidence against Huang specifically. No change to P056 (NVIDIA S&P downgrade-risk, held 70%) or P062 (frontier-AI-lawsuit injunction, held 12%), or the computational-abundance thesis's 40/35/25 demand-regime weights.</p>
+<div class="watchlist">
+  <ul>
+    <li>Monday's scheduled upstream report for the next genuine AI-beat delta</li>
+    <li>Confirmation or correction of the reported Nvidia board-chair name</li>
+    <li>Whether any indictment of Alice Huang actually materializes</li>
+  </ul>
+</div>
+
+<!-- ====================== PORTFOLIO ====================== -->
+<h2>Portfolio Tickers</h2>
+<div class="delta-callout"><strong>Delta since Saturday morning:</strong> None. No session, no new company-specific news for any tracked name.</div>
+<table>
+  <tr><th>Ticker</th><th>Friday close</th><th>Change</th><th>What's new</th></tr>
+  <tr><td>NVDA</td><td>$141.38</td><td class="up">+2.62%</td><td>No weekend news.</td></tr>
+  <tr><td>MU</td><td>$803.63</td><td class="down">-6.53%</td><td>No weekend news. Whether the post-earnings reversal stabilizes is Monday's open question.</td></tr>
+  <tr><td>CRWV</td><td>$56.10</td><td class="up">+8.70%</td><td>No weekend news. Nasdaq-100 reconstitution (CoreWeave out) takes effect before Monday's open.</td></tr>
+  <tr><td>NBIS</td><td>$106.00</td><td class="up">+3.58%</td><td>No weekend news. Retains its Nasdaq-100 spot.</td></tr>
+  <tr><td>TSM (ADR)</td><td>$356.75</td><td class="flat">-0.09%</td><td>No weekend news.</td></tr>
+  <tr><td>AMZN</td><td>$265.95</td><td class="up">+2.51%</td><td>No weekend news.</td></tr>
+  <tr><td>AMD</td><td>$514.01</td><td class="up">+1.35%</td><td>No weekend news.</td></tr>
+  <tr><td>XLE</td><td>$60.09</td><td class="up">+2.39%</td><td>No weekend news.</td></tr>
+  <tr><td>OWL / APO / ARCC</td><td>$9.19 / $113.96 / $17.94</td><td class="up">+2.57% / +0.55% / +1.47%</td><td>No weekend news — see Private Credit section.</td></tr>
+</table>
+<p><strong>Read:</strong> 294 consecutive zero-position trading days holds; no session today to extend or test that count. Standing watch: Monday's open level for CRWV, whether MU's decline stabilizes, and Sunday night's Asia session for TSMC/SK Hynix/Samsung.</p>
+
+<!-- ====================== PRIVATE CREDIT ====================== -->
+<h2>Private Credit</h2>
+<div class="delta-callout"><strong>Delta since Saturday morning:</strong> None.</div>
+<p>No new dated Blue Owl, Apollo, Ares Capital, or KKR company-specific news found this weekend; a fresh search surfaced nothing beyond the already-logged background (Blue Owl's two-fund redemption caps, Blackstone's BCRED tender dynamics). The KKR global-head-of-private-credit-exit report remains unconfirmed to any specific date.</p>
+<p><strong>Read:</strong> standing watch unchanged — a genuinely volatile down session is still the real test of whether OWL/APO/ARCC track the broader AI complex or decouple from it, and a dated KKR confirmation remains outstanding.</p>
+
+<!-- ====================== POLYMARKET ====================== -->
+<h2>Polymarket Calibration</h2>
+<div class="delta-callout"><strong>Delta since Saturday morning:</strong> Invasion contract reconfirms flat on a second straight fresh fetch; the AI-bubble market has disappeared from the listing entirely — a new problem.</div>
+<table>
+  <tr><th>Market</th><th>Saturday (confirmed)</th><th>This morning</th><th>Status</th></tr>
+  <tr><td>US invades Iran before 2027</td><td class="flat">&lt;1% Yes, $84.38M vol</td><td class="flat">1% Yes, $84.44M vol</td><td>Fresh fetch, ~4am PT today — essentially flat</td></tr>
+  <tr><td>Strait of Hormuz traffic normal by Dec 31</td><td class="flat">&lt;1% Yes, $19.25M vol</td><td class="flat">Not re-fetched</td><td>Standing rendering gap on this URL; Friday's read carried forward</td></tr>
+  <tr><td>AI bubble burst (both buckets)</td><td class="flat">Unreadable — contradictory figures</td><td class="flat">Market not located on listing page</td><td>New, different failure mode</td></tr>
+</table>
+<p>The invasion-odds contract's second straight genuinely-fresh same-day read (dateModified ~4am PT today) reinforces that sophisticated money isn't moving on either active Iran-beat thread. The Hormuz-traffic contract hit the same standing rendering gap as prior runs on that specific event-slug URL. The AI-bubble-burst market did not appear at all in this run's attempt via the markets/ai landing page — a different problem than the prior contradictory-"100.0%" display bug, and not evidence the bug was fixed or the market closed; worth retrying with the specific event-slug URL next run.</p>
+
+<!-- ====================== PUNCHLINE ====================== -->
+<div class="punchline-box">
+  <h3>Bottom Line / Portfolio Implication</h3>
+  <p>There is no new signal to act on today — and confirming that took real searching, not assuming. Both of Saturday's live threads, the Hormuz escalation and the Haredi-conscription coalition strain, are holding rather than moving, and Polymarket's invasion-odds contract backs that up with a second consecutive genuinely same-day read still pinned near 1%. The one thing worth flagging forward rather than today: the AI-bubble-burst Polymarket market has gone missing from its usual landing page, which needs a direct-URL check next run rather than being waved off as the same old rendering bug. Portfolio stance is unchanged — 294 sessions at zero positions continues, with Monday's open (Micron's stabilization, the Nasdaq-100 reconstitution, any Asia-session read-through, and the first new upstream AI report since Friday) as the next concrete catalyst, not today's genuinely quiet tape.</p>
+</div>
+
+<!-- ====================== SOURCES ====================== -->
+<h2>Sources</h2>
+<div class="sources">
+  <p><strong>Iran / Haredi conscription (background, no new dated items found today):</strong></p>
+  <ul>
+    <li><a href="https://www.jpost.com/israel-election-2026/2026-12-14/live-updates-918085">Jerusalem Post — Live Updates: Goldknopf decries first draft evasion arrest since swearing-in</a></li>
+    <li><a href="https://www.ynetnews.com/article/bk3mx82l7g">Ynetnews — First Haredi draft dodger arrested under Eisenkot government, drawing ultra-Orthodox ire</a></li>
+  </ul>
+  <p><strong>Polymarket (direct fetch, Dec 20 ~04:00 PT):</strong></p>
+  <ul>
+    <li><a href="https://polymarket.com/event/will-the-us-invade-iran-before-2027">Polymarket — Will the US invade Iran before 2027?</a></li>
+  </ul>
+  <p><strong>Upstream AI research:</strong> internal — <code>ai-ecosystem-analyst/research/2026/2026-12-18-update.md</code> (not externally linkable; research directory confirmed to have no newer file this weekend).</p>
+  <p><strong>Market data:</strong> Live IBKR snapshot, December 18, 2026 close, ~17:00 PT (carried forward; no weekend session).</p>
+</div>
+
+<div class="footer">
+  Daily news brief compiled December 20, 2026, ~07:30 PT &middot; Morning brief (weekend, lighter run) &middot; Next run: evening wrap is weekdays-only; next scheduled run is Monday, December 21, 2026
+</div>
+
+</div>
+
+</body>
+</html>
