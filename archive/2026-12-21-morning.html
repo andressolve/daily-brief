@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daily News Brief — December 21, 2026 (Morning)</title>
+<style>
+  :root {
+    --bg: #0b0e14;
+    --surface: #121820;
+    --surface2: #1a2230;
+    --border: #243044;
+    --text: #c8d3e0;
+    --text-dim: #6b7d93;
+    --heading: #e8edf3;
+    --accent: #4fc3f7;
+    --accent2: #81c784;
+    --warn: #ffb74d;
+    --danger: #ef5350;
+    --gold: #ffd54f;
+    --purple: #b39ddb;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'SF Pro Text', -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    font-size: 15px;
+  }
+  .header {
+    background: linear-gradient(135deg, #1a0a0a 0%, #0a1a2e 50%, #0a1a12 100%);
+    border-bottom: 1px solid var(--danger);
+    padding: 50px 40px 40px;
+    text-align: center;
+  }
+  .header .day-tag {
+    display: inline-block;
+    background: rgba(239,83,80,0.15);
+    border: 1px solid rgba(239,83,80,0.4);
+    color: var(--danger);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 4px 14px;
+    border-radius: 4px;
+    margin-bottom: 16px;
+  }
+  .header h1 {
+    font-size: 34px;
+    font-weight: 700;
+    color: var(--heading);
+    letter-spacing: -0.5px;
+    margin-bottom: 6px;
+  }
+  .header .subtitle {
+    font-size: 18px;
+    color: var(--warn);
+    font-weight: 400;
+  }
+  .header .subtitle-sub {
+    font-size: 13px;
+    color: var(--text-dim);
+    margin-top: 10px;
+    max-width: 720px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .container {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 40px;
+  }
+  h2 {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--heading);
+    margin: 48px 0 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+  }
+  h2:first-child { margin-top: 0; }
+  h3 {
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--accent);
+    margin: 28px 0 12px;
+  }
+  p { margin-bottom: 14px; }
+  strong { color: var(--heading); }
+  em { color: var(--accent); font-style: italic; }
+  ul, ol { margin: 0 0 14px 22px; }
+  li { margin-bottom: 6px; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+    margin: 16px 0;
+  }
+  table th {
+    text-align: left;
+    padding: 10px 14px;
+    background: var(--surface2);
+    color: var(--text-dim);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 600;
+    border-bottom: 1px solid var(--border);
+  }
+  table td {
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  table tr:last-child td { border-bottom: none; }
+  table td:first-child {
+    font-weight: 700;
+    color: var(--heading);
+  }
+  .badge {
+    display: inline-block;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    padding: 2px 7px;
+    border-radius: 3px;
+    margin-left: 6px;
+    vertical-align: middle;
+    text-transform: uppercase;
+  }
+  .badge-red { background: var(--danger); color: #fff; }
+  .badge-green { background: var(--accent2); color: var(--bg); }
+  .badge-blue { background: var(--accent); color: var(--bg); }
+  .badge-yellow { background: var(--warn); color: var(--bg); }
+  .badge-purple { background: var(--purple); color: var(--bg); }
+  .tldr-box {
+    background: linear-gradient(135deg, rgba(239,83,80,0.1), rgba(79,195,247,0.05));
+    border: 2px solid var(--danger);
+    border-radius: 10px;
+    padding: 24px 28px;
+    margin: 24px 0 32px;
+  }
+  .tldr-box h3 {
+    color: var(--danger);
+    margin-top: 0;
+    font-size: 15px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+  .delta-callout {
+    background: var(--surface2);
+    border-left: 3px solid var(--accent);
+    border-radius: 0 6px 6px 0;
+    padding: 12px 18px;
+    margin: 16px 0 20px;
+    font-size: 13.5px;
+    color: var(--text-dim);
+  }
+  .delta-callout strong { color: var(--accent); }
+  .correction-box {
+    background: rgba(239,83,80,0.08);
+    border: 2px solid var(--danger);
+    border-radius: 10px;
+    padding: 22px 26px;
+    margin: 20px 0;
+  }
+  .correction-box h3 {
+    color: var(--danger);
+    margin-top: 0;
+    font-size: 14px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  .movers-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 22px 26px;
+    margin: 20px 0;
+  }
+  .quote-box {
+    background: var(--surface);
+    border-left: 3px solid var(--accent);
+    padding: 16px 22px;
+    margin: 16px 0;
+    font-style: italic;
+    color: var(--text);
+    border-radius: 0 6px 6px 0;
+  }
+  .quote-box .src {
+    display: block;
+    margin-top: 8px;
+    font-style: normal;
+    font-size: 12px;
+    color: var(--text-dim);
+  }
+  .honest-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--purple);
+    border-radius: 8px;
+    padding: 22px 26px;
+    margin: 24px 0;
+  }
+  .honest-box h3 {
+    color: var(--purple);
+    margin-top: 0;
+    margin-bottom: 14px;
+  }
+  .honest-box ol { margin-left: 20px; }
+  .honest-box ol li { margin-bottom: 12px; }
+  .punchline-box {
+    background: linear-gradient(135deg, rgba(129,199,132,0.08), rgba(79,195,247,0.05));
+    border: 2px solid rgba(129,199,132,0.3);
+    border-radius: 10px;
+    padding: 28px;
+    margin: 32px 0;
+    text-align: center;
+  }
+  .punchline-box h3 {
+    color: var(--accent2);
+    font-size: 18px;
+    margin-top: 0;
+    margin-bottom: 14px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+  .punchline-box p {
+    font-size: 15.5px;
+    line-height: 1.8;
+    max-width: 760px;
+    margin: 0 auto 10px;
+    color: var(--text);
+  }
+  .watchlist {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 18px 24px;
+    margin: 20px 0;
+  }
+  .watchlist ul { margin-left: 20px; }
+  .watchlist ul li { margin-bottom: 8px; font-size: 14px; }
+  .sources { font-size: 12.5px; color: var(--text-dim); }
+  .sources a { color: var(--accent); text-decoration: none; }
+  .sources a:hover { text-decoration: underline; }
+  .footer {
+    border-top: 1px solid var(--border);
+    margin-top: 50px;
+    padding-top: 20px;
+    color: var(--text-dim);
+    font-size: 12px;
+    text-align: center;
+  }
+  .up { color: var(--accent2); }
+  .down { color: var(--danger); }
+  .flat { color: var(--text-dim); }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="day-tag">Morning Brief &middot; Day 297</div>
+  <h1>Daily News Brief — December 21, 2026</h1>
+  <div class="subtitle">Hormuz escalates again as Congress moves on chip exports — markets split on the open</div>
+  <div class="subtitle-sub">Run: ~07:45 PT &middot; Monday &middot; House vote today on the Senate's AI chip export-control package &middot; 295th consecutive zero-position trading day</div>
+</div>
+
+<div class="container">
+
+<!-- ====================== TL;DR ====================== -->
+<div class="tldr-box">
+  <h3>TL;DR — What changed and why it matters</h3>
+  <ul>
+    <li><strong>Hormuz escalated overnight rather than holding.</strong> Two more tankers were hit late Sunday; Iran's Rezaei now claims the armed forces have "received their orders" to break the US blockade on a set timeline, and the attack zone reportedly expanded to tankers near the UAE and fuel-loading ships in southern Iraq. Polymarket's invasion-odds contract still hasn't moved — ~1% Yes, on a genuinely fresh fetch.</li>
+    <li><strong>Congress produced its first real legislative action of the whole Nvidia/Megaspeed saga.</strong> The Senate passed a five-bill AI chip export-control package aimed explicitly at Nvidia; the House votes today. New house view: 55% it becomes law by end of Q1 2027.</li>
+    <li><strong>Markets split cleanly on the open.</strong> SPY held a small gain while the AI/memory-chip complex gave back all of this morning's premarket strength — NBIS -6.55% (no confirmed catalyst), CRWV -3.40% (mechanical, first day out of the Nasdaq-100), MU -2.98% (fourth straight red session), AMD -3.19%. NVDA was roughly flat.</li>
+    <li><strong>The Nasdaq-100 reconstitution took effect today as scheduled</strong> — CoreWeave out, Anthropic in, three other names removed. Priced-in index-fund flow, not a fundamental signal on CoreWeave.</li>
+    <li><strong>Private credit: a second, partial decoupling data point.</strong> OWL and APO rose today even as the narrower AI-adjacent complex sold off hard — but ARCC didn't join them, so this still isn't the clean test this file has been waiting for.</li>
+  </ul>
+</div>
+
+<!-- ====================== IRAN ====================== -->
+<h2>Iran / Middle East Geopolitics</h2>
+<div class="delta-callout"><strong>Delta since Sunday morning:</strong> Real escalation — two more tankers hit, Iran's rhetoric shifts from threat to "orders received," attack zone expands geographically.</div>
+<p>Iran International (Dec 21) reports two commercial vessels were struck by unidentified projectiles in the Strait of Hormuz late Sunday night, with Iran reportedly seeking alternative export routes to evade the US blockade. Secretary of State Rubio said Saturday that Hormuz energy flows have recovered to 80% of pre-crisis levels — the first concrete US-sourced recovery figure on file — while adding that Washington is "no closer" to resolving the underlying conflict. More significant: Mohsen Rezaei, Iran's Supreme National Security Council secretary, said <em>"the armed forces have received their orders"</em> to break the US naval blockade in stages on a "predetermined timeline" — a shift from his Dec 14-15 framing (a conditional threat to strike US vessels that approach too closely) to a claimed standing operational order. Iran's army strategic-studies chief separately warned that continued blockade enforcement "will inevitably escalate into offensive operations." The Washington Post and Wall Street Journal both report the campaign has expanded geographically, now reaching tankers near the UAE and fuel-loading ships in southern Iraq. CENTCOM's own tally: 174 commercial vessels diverted, 7 disabled attempting to breach the blockade. Trump has said strikes continue until he says "it's enough" and has not ruled out a ground campaign.</p>
+<p><strong>The regime-incoherence read this file has tracked since its Dec 17 correction gets a fresh data point:</strong> Iran's envoy to Pakistan says Tehran has conveyed, via Islamabad, a willingness to reopen the Strait if the US ends its blockade — while Iran's own Foreign Ministry separately claims shipping is already "operating normally," directly contradicting both the military's own escalating claims and Rubio's 80%-recovered (not 100%) figure. No confirmation was found of a second Haredi draft-dodger arrest, or of Agudat Yisrael actually leaving the coalition — that thread holds at last week's level, not escalating further.</p>
+<p><strong>Polymarket, direct fetch:</strong> US invades Iran before 2027 reconfirms <strong>~1% Yes</strong>, $84,556,097 volume, dateModified 2026-12-21T13:00:25Z (~5am PT today — genuinely fresh) — flat versus every read since mid-December, still not pricing in a campaign that has now expanded in both geography and the explicitness of Iran's stated intent to force the blockade open.</p>
+<p><strong>Read:</strong> this is the clearest version yet of the Dec 17 correction's thesis — an active, intensifying war producing real, dated, escalatory facts (more tankers, an "orders received" framing, geographic expansion, a US ground-campaign option left open) while the market's own odds on the tail-risk outcome stay pinned near 1%. Six-plus consecutive genuinely-fresh reads within a point of each other argues sophisticated money is correctly distinguishing a grinding interdiction campaign from a conventional invasion — not that nothing is happening.</p>
+<div class="watchlist">
+  <ul>
+    <li>Any CENTCOM/UKMTO statement specifically on this weekend's two-tanker claim</li>
+    <li>Whether Iran's blockade-breaking "timeline" produces an actual attempt — not just rhetoric — against a US Navy vessel</li>
+    <li>Whether the Pakistan-channel reopening offer gets any US response</li>
+    <li>A working fetch method for the Hormuz-traffic-normal contract (still broken on direct fetch)</li>
+  </ul>
+</div>
+
+<!-- ====================== MARKETS ====================== -->
+<h2>Markets / Macro</h2>
+<div class="delta-callout"><strong>Delta since Friday's close:</strong> A clean split — broad index green, AI/memory-chip complex reversing hard intraday.</div>
+<p>Live IBKR snapshot this run: <strong>SPY $729.25 (<span class="up">+0.26%</span>)</strong>, <strong>QQQ $673.58 (<span class="down">-0.46%</span>)</strong> — a real divergence. Within the chip/AI-adjacent complex, the reversal from this morning's premarket strength (Nvidia +1.33%, CoreWeave +2.66%, Nebius +0.36% per the AI analyst's premarket read) is sharp: <strong>NVDA $141.06 (<span class="flat">-0.11%</span>)</strong> roughly flat, <strong>AMD $496.50 (<span class="down">-3.19%</span>)</strong>, <strong>CRWV $53.62 (<span class="down">-3.40%</span>)</strong>, <strong>NBIS $99.22 (<span class="down">-6.55%</span>)</strong>, <strong>MU $782.32 (<span class="down">-2.98%</span>)</strong>, <strong>TSM $354.48 (<span class="flat">-0.16%</span>)</strong>. CoreWeave's drop has a clean mechanical explanation — today is its first session since formal removal from the Nasdaq-100. Micron's drop extends Thursday's post-earnings reversal into a fourth consecutive red session. <strong>Nebius's -6.55% has no confirmed dated catalyst</strong> — a genuine gap, not padding — though it sits alongside a third straight week of declining OpenRouter-channel inference volume for Nebius logged in this morning's upstream AI research (see AI Ecosystem below); the two are not yet confirmed to be the same fact.</p>
+<p><strong>GLD $331.35 (<span class="down">-0.79%</span>)</strong>, <strong>USO $138.09 (<span class="up">+1.08%</span>)</strong> — oil extending its bid despite Rubio's "80% recovered" framing; the market is pricing the escalation, not the recovery claim. <strong>VIX $17.61 (<span class="up">+1.27%</span>)</strong> — a mild uptick, not a vol event. <strong>IBIT $25.52 (<span class="down">-1.16%</span>)</strong>. <strong>AMZN $268.63 (<span class="up">+1.61%</span>)</strong> and <strong>XLE $60.25 (<span class="up">+1.01%</span>)</strong> both green, tracking the broad index rather than the chip complex.</p>
+<p><strong>Asia's Monday session</strong> (via the AI analyst's upstream report): SK Hynix +1.80%, Samsung +4.21%, TSMC Taiwan +3.29% — all green, resolving the standing question of whether Friday's "peak memory fears" commentary carried into the week. It didn't. South Korea's Dec 1-20 chip exports hit a record $39.3B (+83.5% YoY), a continued strong physical-layer print.</p>
+<div class="watchlist">
+  <ul>
+    <li>Whether Nebius's drop gets a same-day catalyst</li>
+    <li>Whether Micron extends its decline into a fifth session</li>
+    <li>Today's House vote on the Senate's AI chip export-control package</li>
+  </ul>
+</div>
+
+<!-- ====================== AI ECOSYSTEM ====================== -->
+<h2>AI Ecosystem</h2>
+<div class="delta-callout"><strong>Delta since Friday:</strong> The Senate passed a chip export-control package aimed at Nvidia — the saga's first real legislative product.</div>
+<p><strong>AI analyst source reviewed: <code>research/2026/2026-12-21-update.md</code></strong> (report date 2026-12-21, "As of" 06:10 PT / 09:10 ET) — the first new upstream report since Dec 18, as expected on the weekday-only schedule.</p>
+<p>The Senate passed, by voice vote in the early hours of Dec 20, a pooled five-bill AI chip export-control package — core provisions are the Chip Security Act (mandatory location-tracking on exported advanced chips), the AI Overwatch Act (gives Congress a review role on exports to "countries of concern"), and the MATCH Act (requires US allies, including ASML's home market, to align their own export controls) — after the broader defense-spending bill stalled. Senate Democratic leader Schumer said the bill was aimed at Nvidia specifically. The House takes up the Senate's text today; it's unclear whether it votes the Senate's exact language or its own version.</p>
+<p><strong>New prediction opened: P063 — this package (or a reconciled version with substantially the same core provisions) is signed into law by 2027-03-31. Subjective probability: 55%.</strong> Set below 65% because the directly analogous GAIN AI Act passed the Senate 77-20 in October 2025 and was later stripped from the final NDAA — a real precedent for Senate passage not surviving to enactment; set above even odds because both chambers' NDAA drafts already contained near-identical language before this pooling. P056 (Nvidia S&P CreditWatch review, held 70%) and P061 (binding AI safety legislation by mid-2027, held 18%) are both explicitly unaffected — this is a different legal mechanism than either prediction's trigger.</p>
+<p>Market reaction was a rally, not a selloff: NVDA has added roughly $700B in market value over six sessions, and Citadel Securities is reported to have turned bullish on AI for the first time since summer — though markets.md's live snapshot this morning shows that premarket strength reversing intraday (see Markets above). The saga keeps widening on the legal/governance side: Senate Banking Chair Scott has asked DOJ, CIA, and other agencies to preserve Nvidia-related records; Singapore opened a new probe into Megaspeed and is reportedly prepared to rewrite its own export laws.</p>
+<p><strong>Weakly-sourced watch item, not adopted as evidence:</strong> The Information is reported, via secondary mirrors with no primary text or exact date confirmed, to say Alibaba, ByteDance, and Tencent are now trying to <em>shrink</em> — not expand — committed DRAM/HBM volumes with Samsung and SK Hynix, a reversal from October reporting that the same three companies wanted 10-year supply deals. This sits in direct tension with Korea's own record December chip-export print and Monday's sharp Samsung/SK Hynix rally — logged as a watch item pending primary sourcing, not as a change to the computational-abundance thesis. GPU rental benchmarks: Polymarket's H100 index jumped to $3.05/GPU-hr (+12.5% WoW), narrowing the gap with Silicon Data's flat $3.19 print from ~$0.68 to ~$0.14 — one week of convergence after a month of divergence, not yet confirmation the gap is resolved.</p>
+<div class="watchlist">
+  <ul>
+    <li>Today's House vote on the Senate's export-control package</li>
+    <li>Whether the Alibaba/ByteDance/Tencent memory-demand-shrinking report gets primary-source confirmation</li>
+    <li>Whether Nebius's three-week OpenRouter volume decline connects to today's stock move</li>
+  </ul>
+</div>
+
+<!-- ====================== PORTFOLIO ====================== -->
+<h2>Portfolio Tickers</h2>
+<div class="delta-callout"><strong>Delta since Friday's close:</strong> The Nasdaq-100 reconstitution took effect, and Micron's decline extended rather than stabilized — both standing watch items now resolved.</div>
+<table>
+  <tr><th>Ticker</th><th>Now</th><th>Change</th><th>What's new</th></tr>
+  <tr><td>NVDA</td><td>$141.06</td><td class="flat">-0.11%</td><td>Roughly flat despite the Senate's new export-control bill — see AI Ecosystem.</td></tr>
+  <tr><td>MU</td><td>$782.32</td><td class="down">-2.98%</td><td>Fourth consecutive red session since the post-earnings reversal. No new company news.</td></tr>
+  <tr><td>CRWV</td><td>$53.62</td><td class="down">-3.40%</td><td>First session since formal Nasdaq-100 removal (Anthropic in via Fast Entry). Mechanical outflow, not fundamental.</td></tr>
+  <tr><td>NBIS</td><td>$99.22</td><td class="down">-6.55%</td><td>No confirmed catalyst found — a genuine gap. Third straight week of falling OpenRouter volume logged separately.</td></tr>
+  <tr><td>AMD</td><td>$496.50</td><td class="down">-3.19%</td><td>Tracking the broader chip-complex giveback; no distinct company news.</td></tr>
+  <tr><td>TSM (ADR)</td><td>$354.48</td><td class="flat">-0.16%</td><td>No company-specific news.</td></tr>
+  <tr><td>AMZN</td><td>$268.63</td><td class="up">+1.61%</td><td>No company-specific news.</td></tr>
+  <tr><td>XLE</td><td>$60.25</td><td class="up">+1.01%</td><td>No company-specific news.</td></tr>
+  <tr><td>OWL / APO / ARCC</td><td>$9.23 / $115.08 / $17.88</td><td>+0.65% / +0.84% / <span class="down">-0.22%</span></td><td>OWL/APO decoupling upward — see Private Credit.</td></tr>
+</table>
+<p><strong>Read:</strong> 295 consecutive zero-position trading days continues. Today cleanly resolves two standing items (the reconstitution's mechanical CRWV flow, Micron's non-stabilization) while adding one genuine new gap (NBIS) that shouldn't be forced into a tidy explanation yet. Standing watch: whether NBIS's drop gets a dated catalyst, whether MU extends into a fifth session, and today's House vote.</p>
+
+<!-- ====================== PRIVATE CREDIT ====================== -->
+<h2>Private Credit</h2>
+<div class="delta-callout"><strong>Delta since Friday:</strong> A second, partial decoupling data point — not yet a clean test.</div>
+<p>OWL (+0.65%) and APO (+0.84%) rose today even as the narrower AI/memory-chip complex sold off sharply — NBIS -6.55%, CRWV -3.40%, AMD -3.19%, MU -2.98% all red. ARCC (-0.22%), slightly red, didn't join them. This is the second session (after a single unconfirmed instance Dec 18) where part of this trio has moved opposite the broader complex, but it's still not the genuinely volatile <em>broad-market</em> down session this file needs to test the relationship cleanly — today's index (SPY +0.26%) wasn't actually down, just narrower-complex-specific. No new dated Blue Owl, Apollo, Ares Capital, or KKR company-specific news found; the KKR global-head-of-private-credit-exit report remains unconfirmed to any date.</p>
+<p><strong>Read:</strong> two sessions of partial decoupling — OWL/APO consistently, ARCC inconsistently — still isn't enough to call this trio's relationship to the broader AI complex settled either way.</p>
+
+<!-- ====================== POLYMARKET ====================== -->
+<h2>Polymarket Calibration</h2>
+<div class="delta-callout"><strong>Delta since Sunday morning:</strong> Invasion contract stays flat through an escalating campaign; the AI-bubble "missing" framing gets a correction.</div>
+<table>
+  <tr><th>Market</th><th>Sunday (confirmed)</th><th>This morning</th><th>Status</th></tr>
+  <tr><td>US invades Iran before 2027</td><td class="flat">1% Yes, $84.44M vol</td><td class="flat">~1% Yes, $84.56M vol</td><td>Fresh fetch, ~5am PT today — flat through an escalating campaign</td></tr>
+  <tr><td>Strait of Hormuz traffic normal by Dec 31</td><td class="flat">Not re-fetched</td><td class="flat">Not re-fetched</td><td>Same standing rendering gap on this URL, unresolved across many runs</td></tr>
+  <tr><td>AI bubble burst (both buckets)</td><td class="flat">Not located on listing</td><td class="flat">Still not located — but see note</td><td>Listing shows only 20 of 1,047 total AI markets; absence isn't proof it's gone</td></tr>
+</table>
+<p>The invasion-odds contract's sixth-plus consecutive genuinely-fresh same-day read, still within a point of ~1% Yes, is the single most informative fact on this beat right now — sophisticated money is reading an actively escalating, geographically-widening blockade campaign as a contained interdiction operation, not invasion-track escalation. On the AI-bubble market: the "missing entirely" framing carried the past two mornings needs a correction. The <code>/markets/ai</code> landing page shows only 20 of 1,047 total AI-tagged markets with a "show more" control; non-appearance in that visible slice isn't evidence the contract was pulled or bugged, just that it wasn't checked by the right method. Worth retrying by its specific event-slug URL next run instead of the paginated landing page.</p>
+
+<!-- ====================== PUNCHLINE ====================== -->
+<div class="punchline-box">
+  <h3>Bottom Line / Portfolio Implication</h3>
+  <p>Two things are true at once this morning, and neither should be allowed to erase the other. The Hormuz campaign is a real, intensifying war — more tankers hit, an Iranian official now claiming standing orders to force the blockade open, the attack zone spreading to the UAE and Iraq — and yet the one instrument built to price the tail risk that actually matters to markets, a direct US invasion, has not moved off roughly 1% in over a week. That gap is the calibration lesson, not a contradiction: a grinding interdiction-and-counter-interdiction campaign is a very different thing from an invasion, and Polymarket is pricing the distinction correctly so far. Separately, Congress handing Nvidia its first real legislative consequence of the Megaspeed saga — a bill the Senate's own leadership calls aimed at the company — got read by the market as de-risking, not as an overhang; NVDA's six-session, $700B run reflects that. Today's intraday giveback in the narrower AI/memory complex (Nebius, CoreWeave, Micron, AMD) looks more like mechanical flow and unexplained noise than the start of a real reversal, but Nebius's unexplained drop is worth tracking rather than waving off. Portfolio stance is unchanged: 295 sessions at zero positions continues, with today's House vote and whether Nebius's drop gets a dated catalyst as the two concrete things to check before tonight's wrap.</p>
+</div>
+
+<!-- ====================== SOURCES ====================== -->
+<h2>Sources</h2>
+<div class="sources">
+  <p><strong>Iran / Hormuz:</strong></p>
+  <ul>
+    <li><a href="https://www.iranintl.com/en/202612212278">Iran International — More ships hit in Hormuz as Iran seeks new routes to evade US blockade</a></li>
+    <li><a href="https://www.cbsnews.com/live-updates/iran-war-trump-no-need-peace-deal-strait-of-hormuz-attacks-continue/">CBS News — Iran claims more tankers hitting sea mines in Strait of Hormuz despite U.S. military protection</a></li>
+    <li><a href="https://www.foxnews.com/world/iran-orders-military-neutralize-us-blockade-warns-can-seize-us-warplanes">Fox News — Iran claims armed forces ordered to break US blockade of its ports</a></li>
+    <li><a href="https://www.pbs.org/newshour/show/iran-targets-ships-in-strait-of-hormuz-raising-global-energy-fears">PBS NewsHour — Iran targets ships in Strait of Hormuz, raising global energy fears</a></li>
+  </ul>
+  <p><strong>Polymarket (direct fetch, Dec 21 ~05:00 PT):</strong></p>
+  <ul>
+    <li><a href="https://polymarket.com/event/will-the-us-invade-iran-before-2027">Polymarket — Will the US invade Iran before 2027?</a></li>
+    <li><a href="https://polymarket.com/markets/ai">Polymarket — AI markets listing</a></li>
+  </ul>
+  <p><strong>AI chip export-control package:</strong></p>
+  <ul>
+    <li><a href="https://siliconangle.com/2026/12/20/senate-passes-ai-chip-export-control-package-after-hearings-on-nvidia-chip-smuggling/">SiliconANGLE — Senate passes AI chip export control package after hearings on Nvidia chip smuggling</a></li>
+    <li><a href="https://www.cnbc.com/2026/12/20/senate-passed-chip-export-control-bills-nvidia-scandal-china.html">CNBC — Senate passed chip export control bills amid Nvidia scandal, China tension</a></li>
+    <li><a href="https://thehill.com/policy/technology/6293375-senate-passes-ai-chip-export-controls/">The Hill — Senate passes AI chip export controls</a></li>
+  </ul>
+  <p><strong>Nasdaq-100 reconstitution:</strong></p>
+  <ul>
+    <li><a href="https://stockanalysis.com/news/nasdaq-100-reconstitution-2026-coreweave-out/">stockanalysis.com — Nvidia-backed AI cloud provider CoreWeave dropped from Nasdaq-100; Nebius keeps place alongside Anthropic</a></li>
+  </ul>
+  <p><strong>Upstream AI research:</strong> internal — <code>ai-ecosystem-analyst/research/2026/2026-12-21-update.md</code> (not externally linkable).</p>
+  <p><strong>Market data:</strong> Live IBKR intraday snapshot, December 21, 2026, this run.</p>
+</div>
+
+<div class="footer">
+  Daily news brief compiled December 21, 2026, ~07:45 PT &middot; Morning brief &middot; Next run: evening wrap, weekdays-only
+</div>
+
+</div>
+
+</body>
+</html>
