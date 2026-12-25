@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daily News Brief — December 24, 2026 (Evening Wrap)</title>
+<style>
+  :root {
+    --bg: #0b0e14;
+    --surface: #121820;
+    --surface2: #1a2230;
+    --border: #243044;
+    --text: #c8d3e0;
+    --text-dim: #6b7d93;
+    --heading: #e8edf3;
+    --accent: #4fc3f7;
+    --accent2: #81c784;
+    --warn: #ffb74d;
+    --danger: #ef5350;
+    --gold: #ffd54f;
+    --purple: #b39ddb;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'SF Pro Text', -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    font-size: 15px;
+  }
+  .header {
+    background: linear-gradient(135deg, #1a0a0a 0%, #0a1a2e 50%, #0a1a12 100%);
+    border-bottom: 1px solid var(--danger);
+    padding: 50px 40px 40px;
+    text-align: center;
+  }
+  .header .day-tag {
+    display: inline-block;
+    background: rgba(239,83,80,0.15);
+    border: 1px solid rgba(239,83,80,0.4);
+    color: var(--danger);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 4px 14px;
+    border-radius: 4px;
+    margin-bottom: 16px;
+  }
+  .header h1 {
+    font-size: 34px;
+    font-weight: 700;
+    color: var(--heading);
+    letter-spacing: -0.5px;
+    margin-bottom: 6px;
+  }
+  .header .subtitle {
+    font-size: 18px;
+    color: var(--warn);
+    font-weight: 400;
+  }
+  .header .subtitle-sub {
+    font-size: 13px;
+    color: var(--text-dim);
+    margin-top: 10px;
+    max-width: 720px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .container {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 40px;
+  }
+  h2 {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--heading);
+    margin: 48px 0 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+  }
+  h2:first-child { margin-top: 0; }
+  h3 {
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--accent);
+    margin: 28px 0 12px;
+  }
+  p { margin-bottom: 14px; }
+  strong { color: var(--heading); }
+  em { color: var(--accent); font-style: italic; }
+  ul, ol { margin: 0 0 14px 22px; }
+  li { margin-bottom: 6px; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+    margin: 16px 0;
+  }
+  table th {
+    text-align: left;
+    padding: 10px 14px;
+    background: var(--surface2);
+    color: var(--text-dim);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 600;
+    border-bottom: 1px solid var(--border);
+  }
+  table td {
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  table tr:last-child td { border-bottom: none; }
+  table td:first-child {
+    font-weight: 700;
+    color: var(--heading);
+  }
+  .badge {
+    display: inline-block;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    padding: 2px 7px;
+    border-radius: 3px;
+    margin-left: 6px;
+    vertical-align: middle;
+    text-transform: uppercase;
+  }
+  .badge-red { background: var(--danger); color: #fff; }
+  .badge-green { background: var(--accent2); color: var(--bg); }
+  .badge-blue { background: var(--accent); color: var(--bg); }
+  .badge-yellow { background: var(--warn); color: var(--bg); }
+  .badge-purple { background: var(--purple); color: var(--bg); }
+  .tldr-box {
+    background: linear-gradient(135deg, rgba(239,83,80,0.1), rgba(79,195,247,0.05));
+    border: 2px solid var(--danger);
+    border-radius: 10px;
+    padding: 24px 28px;
+    margin: 24px 0 32px;
+  }
+  .tldr-box h3 {
+    color: var(--danger);
+    margin-top: 0;
+    font-size: 15px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+  .delta-callout {
+    background: var(--surface2);
+    border-left: 3px solid var(--accent);
+    border-radius: 0 6px 6px 0;
+    padding: 12px 18px;
+    margin: 16px 0 20px;
+    font-size: 13.5px;
+    color: var(--text-dim);
+  }
+  .delta-callout strong { color: var(--accent); }
+  .correction-box {
+    background: rgba(239,83,80,0.08);
+    border: 2px solid var(--danger);
+    border-radius: 10px;
+    padding: 22px 26px;
+    margin: 20px 0;
+  }
+  .correction-box h3 {
+    color: var(--danger);
+    margin-top: 0;
+    font-size: 14px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  .movers-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 22px 26px;
+    margin: 20px 0;
+  }
+  .quote-box {
+    background: var(--surface);
+    border-left: 3px solid var(--accent);
+    padding: 16px 22px;
+    margin: 16px 0;
+    font-style: italic;
+    color: var(--text);
+    border-radius: 0 6px 6px 0;
+  }
+  .quote-box .src {
+    display: block;
+    margin-top: 8px;
+    font-style: normal;
+    font-size: 12px;
+    color: var(--text-dim);
+  }
+  .honest-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--purple);
+    border-radius: 8px;
+    padding: 22px 26px;
+    margin: 24px 0;
+  }
+  .honest-box h3 {
+    color: var(--purple);
+    margin-top: 0;
+    margin-bottom: 14px;
+  }
+  .honest-box ol { margin-left: 20px; }
+  .honest-box ol li { margin-bottom: 12px; }
+  .punchline-box {
+    background: linear-gradient(135deg, rgba(239,83,80,0.08), rgba(79,195,247,0.05));
+    border: 2px solid rgba(239,83,80,0.3);
+    border-radius: 10px;
+    padding: 28px;
+    margin: 32px 0;
+    text-align: center;
+  }
+  .punchline-box h3 {
+    color: var(--danger);
+    font-size: 18px;
+    margin-top: 0;
+    margin-bottom: 14px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+  .punchline-box p {
+    font-size: 15.5px;
+    line-height: 1.8;
+    max-width: 760px;
+    margin: 0 auto 10px;
+    color: var(--text);
+  }
+  .watchlist {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 18px 24px;
+    margin: 20px 0;
+  }
+  .watchlist ul { margin-left: 20px; }
+  .watchlist ul li { margin-bottom: 8px; font-size: 14px; }
+  .sources { font-size: 12.5px; color: var(--text-dim); }
+  .sources a { color: var(--accent); text-decoration: none; }
+  .sources a:hover { text-decoration: underline; }
+  .footer {
+    border-top: 1px solid var(--border);
+    margin-top: 50px;
+    padding-top: 20px;
+    color: var(--text-dim);
+    font-size: 12px;
+    text-align: center;
+  }
+  .up { color: var(--accent2); }
+  .down { color: var(--danger); }
+  .flat { color: var(--text-dim); }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="day-tag">Evening Wrap &middot; Day 300</div>
+  <h1>Daily News Brief — December 24, 2026 — Evening Wrap</h1>
+  <div class="subtitle">The morning read didn't hold — the chip/AI complex gave back nearly all of its three-session green streak by the close, with no new negative catalyst found</div>
+  <div class="subtitle-sub">Run: ~17:15 PT &middot; Christmas Eve, abbreviated session (closed 1pm ET/10am PT) &middot; Trump's signature decision on the chip export-control bill remains unresolved &middot; Zero-position streak continues (298th session)</div>
+</div>
+
+<div class="container">
+
+<!-- ====================== TL;DR ====================== -->
+<div class="tldr-box">
+  <h3>TL;DR — What changed and why it matters</h3>
+  <ul>
+    <li><strong>The chip/AI complex's three-session green streak reversed hard into the close, with no new catalyst found.</strong> NVDA closed essentially flat (+0.04%, down from this morning's +1.34%). MU (-1.77%), AMD (-1.58%), TSM (-0.79%), AVGO (-0.80%), and NBIS (-0.43%) all flipped from green to red. Only CRWV (+1.67%) held its gain.</li>
+    <li><strong>The broad tape did not follow the chip complex down.</strong> SPY closed +0.74% (extending the morning), QQQ +0.37%. Non-chip reflation trades — IBIT (+3.00%), XLE (+0.97%), GLD (+0.45%) — also held or extended gains. This was a narrow, chip-specific reversal, not a broad risk-off close.</li>
+    <li><strong>This cuts against this morning's working thesis.</strong> The morning brief floated the idea that the market was reading continued delay on the chip export-control bill as bullish for NVDA specifically. Tonight is the cleanest test of that idea so far — nothing new happened, and NVDA gave back nearly all its gains anyway. Treat the "delay is bullish" read as a live open question, not confirmed.</li>
+    <li><strong>Trump's signature decision is exactly where it was this morning: unresolved.</strong> Still "we'll see," no sign, veto, or pocket-veto found. No new Megaspeed charges against the company confirmed either.</li>
+    <li><strong>Private credit (OWL/APO/ARCC) held green through the close, tracking the broad index rather than the narrower chip complex</strong> — the first session this file could cleanly separate the two, even though it wasn't the broad down-day test this beat has been waiting for.</li>
+  </ul>
+</div>
+
+<!-- ====================== MORNING -> EVENING ====================== -->
+<h2>Morning &rarr; Evening: What Moved</h2>
+<table>
+  <tr><th>Ticker / Index</th><th>Thu. Morning (~07:08 PT)</th><th>Thu. Close (~14:00 PT)</th><th>Read</th></tr>
+  <tr><td>S&amp;P 500 (SPY proxy)</td><td class="up">+0.56% ($738.52)</td><td class="up">+0.74% ($739.84)</td><td>Extended through the close</td></tr>
+  <tr><td>Nasdaq (QQQ proxy)</td><td class="up">+0.67% ($681.80)</td><td class="up">+0.37% ($679.74)</td><td>Pared slightly, still green</td></tr>
+  <tr><td>VIX</td><td class="down">15.29 (-2.49%)</td><td class="down">14.82 (-5.48%)</td><td>Fresh cycle low, below 15</td></tr>
+  <tr><td>NVDA</td><td class="up">+1.34%</td><td class="flat">+0.04%</td><td>Gave back nearly all the morning's gain</td></tr>
+  <tr><td>CRWV</td><td class="up">+1.70%</td><td class="up">+1.67%</td><td>The one name that held its gain</td></tr>
+  <tr><td>NBIS</td><td class="up">+1.24%</td><td class="down">-0.43%</td><td>Flipped negative</td></tr>
+  <tr><td>MU</td><td class="up">+0.67%</td><td class="down">-1.77%</td><td>Flipped negative</td></tr>
+  <tr><td>AMD</td><td class="up">+0.43%</td><td class="down">-1.58%</td><td>Flipped negative; still no catalyst, sixth session running</td></tr>
+  <tr><td>TSM (ADR)</td><td class="up">+0.60%</td><td class="down">-0.79%</td><td>Flipped negative</td></tr>
+  <tr><td>AVGO</td><td class="down">-0.14%</td><td class="down">-0.80%</td><td>This morning's lone laggard deepened rather than reversed</td></tr>
+  <tr><td>AMZN</td><td class="up">+0.23%</td><td class="up">+0.24%</td><td>Essentially flat all day</td></tr>
+  <tr><td>USO</td><td class="down">-0.97%</td><td class="down">-0.41%</td><td>Pared the decline into the close</td></tr>
+  <tr><td>IBIT</td><td class="up">+4.05%</td><td class="up">+3.00%</td><td>Pared slightly, still a standout</td></tr>
+  <tr><td>OWL / APO / ARCC</td><td class="up">+1.27% / +1.25% / +1.11%</td><td class="up">+0.84% / +1.34% / +1.28%</td><td>Held green, tracked the broad tape not the chip complex</td></tr>
+</table>
+<p><strong>Read:</strong> this is a genuine divergence, not a broad risk-off close — the index and non-chip reflation trades held up fine while the narrower AI-chip basket gave back three sessions' worth of gains with no new negative catalyst found. That's the opposite of what the morning's "delay is bullish for NVDA" inference would predict from a quiet news day.</p>
+
+<!-- ====================== IRAN ====================== -->
+<h2>Iran / Middle East Geopolitics</h2>
+<div class="delta-callout"><strong>Delta since this morning:</strong> No material change. Still no US-side confirmation or denial of Monday's Iranian claims, now a sixth-plus consecutive run unresolved.</div>
+<p>A search tonight found nothing new dated past UKMTO's Dec 20-21 reports. Oil pared its decline into the close rather than extending it (USO -0.41% at the close vs. this morning's -0.97%) — still no dated catalyst, and the underlying threat picture is unchanged, not de-escalated.</p>
+<p>Polymarket's Iran-adjacent contracts were not independently re-fetched tonight given the lighter evening-run scope; this morning's reads (invasion odds ~1% Yes, $85.04M volume; Hormuz-traffic &lt;1%/0% Yes, $19.55M volume) stand as the last confirmed data points pending tomorrow morning's re-check.</p>
+<div class="watchlist">
+  <ul>
+    <li>US-side confirmation or denial of Monday's claims, now six-plus days open</li>
+    <li>A dated catalyst for oil</li>
+    <li>Whether a genuinely new Hormuz incident breaks the current lull</li>
+  </ul>
+</div>
+
+<!-- ====================== MARKETS ====================== -->
+<h2>Markets / Macro</h2>
+<div class="delta-callout"><strong>Delta since this morning:</strong> The chip/AI complex's three-session green streak reversed hard into the close, even as the broad tape and non-chip reflation trades held or extended their gains.</div>
+<p>Live/closing reads: <strong>SPY $739.84 (<span class="up">+0.74%</span>)</strong>, extending this morning's +0.56%; <strong>QQQ $679.74 (<span class="up">+0.37%</span>)</strong>, pared from +0.67% but still green. <strong>VIX $14.82 (<span class="down">-5.48%</span>)</strong> — a fresh cycle low, now below 15. <strong>GLD $332.80 (<span class="up">+0.45%</span>)</strong>. <strong>USO $136.91 (<span class="down">-0.41%</span>)</strong> — better than this morning's -0.97%, oil pared its three-session decline into the close. <strong>XLE $62.14 (<span class="up">+0.97%</span>)</strong>, extending. <strong>IBIT $27.47 (<span class="up">+3.00%</span>)</strong> — still a standout, pared slightly from this morning's +4.05%, still no dated catalyst found.</p>
+<p>But the narrower chip/AI complex flipped hard: <strong>NVDA $140.86 (<span class="flat">+0.04%</span>)</strong>, essentially flat, down from this morning's +1.34%; <strong>MU $757.35 (<span class="down">-1.77%</span>)</strong>, flipped from +0.67%; <strong>AMD $479.90 (<span class="down">-1.58%</span>)</strong>, flipped from +0.43%, still no distinct catalyst despite a dedicated search — now a sixth session without one; <strong>TSM $347.10 (<span class="down">-0.79%</span>)</strong>, flipped from +0.60%; <strong>AVGO $396.44 (<span class="down">-0.80%</span>)</strong>, deepening this morning's lone-laggard status rather than reversing it; <strong>NBIS $94.90 (<span class="down">-0.43%</span>)</strong>, flipped from +1.24%. Only <strong>CRWV $56.67 (<span class="up">+1.67%</span>)</strong> held its gain. <strong>AMZN $273.90 (<span class="flat">+0.24%</span>)</strong>, flat all day. No new dated catalyst found for the chip-complex reversal — Trump's signature decision remains exactly as unresolved as this morning.</p>
+<p><strong>Read:</strong> this session cuts against this morning's "continued delay is bullish for NVDA specifically" inference — if that read were right, a quiet news day should have held NVDA's gains, not erased nearly all of them, while the broad index and non-chip reflation trades kept climbing. Worth treating today's reversal as a live open question, not confirmation either way, given the thin holiday volume.</p>
+<div class="watchlist">
+  <ul>
+    <li>Trump's signature decision</li>
+    <li>Whether the next full trading session confirms this reversal or it was a thin-volume wobble</li>
+    <li>A dated catalyst for AMD, now six sessions running</li>
+  </ul>
+</div>
+
+<!-- ====================== AI ECOSYSTEM ====================== -->
+<h2>AI Ecosystem</h2>
+<div class="delta-callout"><strong>Delta since this morning:</strong> No newer upstream report (none expected tomorrow either — Dec 25 is a federal holiday). Trump's signature decision and Singapore's Megaspeed probe are both exactly where they were this morning.</div>
+<p><strong>AI analyst source reviewed:</strong> still <code>research/2026/2026-12-24-update.md</code> (report date 2026-12-24), read in full this morning — no newer upstream report tonight. The producer runs weekdays only; tomorrow is a federal holiday, so the next scheduled report is Friday, December 26.</p>
+<p>Trump's signature decision remains unresolved tonight — still "we'll see," not signed, not vetoed, confirmed by a dedicated search this evening. <strong>P063 holds at 60%.</strong></p>
+<p>On Singapore's Megaspeed probe: a targeted search tonight found no new charges against the company itself. The confirmed state is still the Ministry of Finance's inspector appointment (~Dec 20, naming Megaspeed plus three related firms — Monster Investment, Aurica, and Luxuriate Your Life, per secondary Singapore coverage) and Minister Shanmugam's statement that charges "could potentially arise." No charges against these companies were announced with that appointment, and none have followed as of tonight.</p>
+<p><strong>The market reaction tonight is the real delta on this beat:</strong> the chip/AI complex's three-session green streak reversed hard into the close — NVDA essentially flat (+0.04%, down from this morning's +1.34%), MU -1.77%, AMD -1.58%, TSM -0.79%, AVGO -0.80%, NBIS -0.43%, with only CRWV holding its gain (+1.67%) — while the broad tape and non-chip reflation trades held or extended their gains (full detail above). This happened with no new confirmed fact resolving the signature question.</p>
+<p><strong>Read:</strong> tonight's reversal cuts against this morning's inference that continued delay is bullish for NVDA specifically — a session with no new negative catalyst erasing nearly all of a three-session rally, while the broader market kept climbing, is the opposite of what that thesis would predict. Treat it as a live open question, not confirmed either way, given today's thin holiday volume.</p>
+<div class="watchlist">
+  <ul>
+    <li>Trump's signature/veto/pocket-veto decision</li>
+    <li>Whether Singapore files an actual charge against the company</li>
+    <li>Whether the next full session confirms or reverses tonight's flip</li>
+  </ul>
+</div>
+
+<!-- ====================== PORTFOLIO ====================== -->
+<h2>Portfolio Tickers</h2>
+<div class="delta-callout"><strong>Delta since this morning:</strong> The three-session green streak broke hard into the close — every name except CRWV flipped negative or went flat.</div>
+<table>
+  <tr><th>Ticker</th><th>Close (~14:00 PT)</th><th>Change</th><th>What's new</th></tr>
+  <tr><td>NVDA</td><td>$140.86</td><td class="flat">+0.04%</td><td>Essentially flat, down from this morning's +1.34%.</td></tr>
+  <tr><td>CRWV</td><td>$56.67</td><td class="up">+1.67%</td><td>The one name holding its gain.</td></tr>
+  <tr><td>NBIS</td><td>$94.90</td><td class="down">-0.43%</td><td>Flipped from +1.24% this morning.</td></tr>
+  <tr><td>MU</td><td>$757.35</td><td class="down">-1.77%</td><td>Flipped from +0.67% this morning.</td></tr>
+  <tr><td>AMD</td><td>$479.90</td><td class="down">-1.58%</td><td>Flipped from +0.43%. Still no distinct catalyst found despite a dedicated search — now a sixth session without one.</td></tr>
+  <tr><td>TSM (ADR)</td><td>$347.10</td><td class="down">-0.79%</td><td>Flipped from +0.60% this morning.</td></tr>
+  <tr><td>AVGO</td><td>$396.44</td><td class="down">-0.80%</td><td>Extended this morning's -0.14% laggard status rather than reversing it.</td></tr>
+  <tr><td>AMZN</td><td>$273.90</td><td class="flat">+0.24%</td><td>Flat all day.</td></tr>
+</table>
+<p><strong>Read:</strong> zero-position streak continues (298th session). This is the first session this cycle where the chip/AI complex gave back a multi-day green streak with no new negative catalyst — worth treating as a live open question on whether continued signature-delay is actually bullish for NVDA, not as confirmed.</p>
+<div class="watchlist">
+  <ul>
+    <li>Trump's signature decision</li>
+    <li>A distinct AMD catalyst, now six sessions running</li>
+    <li>Whether the next full session confirms or reverses tonight's flip</li>
+  </ul>
+</div>
+
+<!-- ====================== PRIVATE CREDIT ====================== -->
+<h2>Private Credit</h2>
+<div class="delta-callout"><strong>Delta since this morning:</strong> OWL, APO, and ARCC all held green through the close, tracking the broad index rather than the narrower chip/AI complex, which reversed hard tonight.</div>
+<p>Closing reads: <strong>OWL $9.56 (<span class="up">+0.84%</span>)</strong>, pared slightly from this morning's +1.27%; <strong>APO $117.22 (<span class="up">+1.34%</span>)</strong>, extended from +1.25%; <strong>ARCC $18.26 (<span class="up">+1.28%</span>)</strong>, extended from +1.11%. All three closed in line with SPY/QQQ, even as NVDA, MU, AMD, TSM, AVGO, and NBIS all flipped negative or flat into the close. This isn't the genuinely broad down-day test this beat has been waiting for — the index itself stayed green — but it is a real, if partial, answer to a different standing question: tonight, this trio's co-movement tracked the market-cap-weighted tape, not the narrower AI-chip basket specifically, the first time this file has been able to cleanly separate the two. No new dated Blue Owl, Apollo, Ares Capital, or KKR company-specific news found tonight.</p>
+<div class="watchlist">
+  <ul>
+    <li>A genuinely broad market-wide down session to test co-movement with the index itself</li>
+    <li>A dated KKR confirmation (still outstanding across many runs)</li>
+  </ul>
+</div>
+
+<!-- ====================== POLYMARKET ====================== -->
+<h2>Polymarket Calibration</h2>
+<div class="delta-callout"><strong>Delta since this morning:</strong> Not independently re-fetched tonight given the lighter evening-run scope. This morning's reads stand as the last confirmed data point.</div>
+<table>
+  <tr><th>Market</th><th>Reading</th><th>Status</th></tr>
+  <tr><td>US invades Iran before 2027</td><td class="flat">~1% Yes, $85.04M vol</td><td>This morning's read, carried forward</td></tr>
+  <tr><td>Strait of Hormuz traffic normal by Dec 31</td><td class="flat">&lt;1%/0% Yes, $19.55M vol</td><td>This morning's read, carried forward</td></tr>
+  <tr><td>AI bubble burst (4 outcome buckets)</td><td class="flat">FAQ claims "resolved"; backend unchanged since Dec 16</td><td>Not re-checked tonight; standing data-quality flag unresolved</td></tr>
+</table>
+<p><strong>Read:</strong> no new signal tonight on this beat; tomorrow morning's run will re-fetch all three.</p>
+
+<!-- ====================== PUNCHLINE ====================== -->
+<div class="punchline-box">
+  <h3>Bottom Line / Portfolio Implication</h3>
+  <p>The morning brief's working thesis — that the market was reading continued delay on the chip export-control bill as a win for NVDA specifically — got its cleanest test of the cycle tonight, and it didn't hold up. Nothing new happened on the signature question, nothing new happened on Megaspeed, and yet NVDA gave back nearly all of its three-session gain (+0.04% at the close, down from +1.34% this morning), with MU, AMD, TSM, AVGO, and NBIS all joining it in the red. If delay were genuinely bullish for NVDA in isolation, a quiet news day should have held the gains, not erased them. What makes this a narrow story rather than a broad one: the S&amp;P and Nasdaq proxies both held or extended their own gains, and non-chip reflation trades (IBIT, XLE, GLD) did too — so this isn't risk-off, it's chip-specific. Private credit (OWL/APO/ARCC) sided with the broad tape tonight, not the chip complex, which is itself a small, useful data point on what this beat's long-standing co-movement question is actually testing. On Iran, nothing changed — still no US corroboration of Monday's claims, now six-plus days open — and oil pared its three-session decline rather than extending it, still without a catalyst. Given today's thin, Christmas Eve, early-close volume, the honest read is that none of this — this morning's rally or tonight's reversal — should be weighted as heavily as a normal trading day's move. The next full session is the real test. Portfolio stance is unchanged: zero positions, watching Trump's signature decision, a distinct AMD catalyst (six sessions now), and whether Singapore files an actual charge against Megaspeed the company.</p>
+</div>
+
+<!-- ====================== SOURCES ====================== -->
+<h2>Sources</h2>
+<div class="sources">
+  <p><strong>Market data:</strong> live IBKR snapshot, December 24, 2026 ~14:00 PT (several hours after the day's 10am PT abbreviated close).</p>
+  <p><strong>Trump / chip export-control bill (no resolution found tonight):</strong></p>
+  <ul>
+    <li><a href="https://www.devdiscourse.com/article/international/4024766-trump-says-well-see-when-asked-if-he-will-sign-ai-chips-export-control-bill">Devdiscourse — Trump says "We'll see" when asked if he will sign AI chips export control bill</a></li>
+    <li><a href="https://gizmodo.com/chip-export-control-bill-goes-to-trumps-desk-after-331-to-zero-vote-in-house-2000855095">Gizmodo — Chip export control bill goes to Trump's desk after 331-0 House vote</a></li>
+  </ul>
+  <p><strong>Singapore / Megaspeed (no new charges confirmed tonight):</strong></p>
+  <ul>
+    <li><a href="https://www.khaleejtimes.com/business/tech/singapore-inspector-probe-megaspeed-3-more-firms-nvidia-chip-scandal">Khaleej Times — Singapore appoints inspector to probe Megaspeed, 3 more firms</a></li>
+    <li><a href="https://cryptobriefing.com/singapore-megaspeed-chip-diversion-action/">Crypto Briefing — Singapore could take further action against Megaspeed over alleged chip diversion</a></li>
+  </ul>
+  <p><strong>AI ecosystem / memory contracts:</strong> sourced to the upstream ai-ecosystem-analyst's December 24, 2026 premarket report (<code>research/2026/2026-12-24-update.md</code>), read this morning — no newer upstream report tonight.</p>
+  <p><strong>Polymarket:</strong> not independently re-fetched tonight; this morning's direct-fetch reads carry forward (see markets.md/iran.md/polymarket.md state files for the fetch history).</p>
+</div>
+
+<div class="footer">
+  Daily news brief compiled December 24, 2026, ~17:15 PT &middot; Evening wrap &middot; Christmas Eve, abbreviated session &middot; Next run: Friday, December 26 morning (Dec 25 is a federal holiday, no run)
+</div>
+
+</div>
+
+</body>
+</html>
