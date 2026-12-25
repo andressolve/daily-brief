@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daily News Brief — December 25, 2026 (Morning Brief)</title>
+<style>
+  :root {
+    --bg: #0b0e14;
+    --surface: #121820;
+    --surface2: #1a2230;
+    --border: #243044;
+    --text: #c8d3e0;
+    --text-dim: #6b7d93;
+    --heading: #e8edf3;
+    --accent: #4fc3f7;
+    --accent2: #81c784;
+    --warn: #ffb74d;
+    --danger: #ef5350;
+    --gold: #ffd54f;
+    --purple: #b39ddb;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'SF Pro Text', -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    font-size: 15px;
+  }
+  .header {
+    background: linear-gradient(135deg, #1a0a0a 0%, #0a1a2e 50%, #0a1a12 100%);
+    border-bottom: 1px solid var(--danger);
+    padding: 50px 40px 40px;
+    text-align: center;
+  }
+  .header .day-tag {
+    display: inline-block;
+    background: rgba(239,83,80,0.15);
+    border: 1px solid rgba(239,83,80,0.4);
+    color: var(--danger);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 4px 14px;
+    border-radius: 4px;
+    margin-bottom: 16px;
+  }
+  .header h1 {
+    font-size: 34px;
+    font-weight: 700;
+    color: var(--heading);
+    letter-spacing: -0.5px;
+    margin-bottom: 6px;
+  }
+  .header .subtitle {
+    font-size: 18px;
+    color: var(--warn);
+    font-weight: 400;
+  }
+  .header .subtitle-sub {
+    font-size: 13px;
+    color: var(--text-dim);
+    margin-top: 10px;
+    max-width: 720px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .container {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 40px;
+  }
+  h2 {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--heading);
+    margin: 48px 0 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+  }
+  h2:first-child { margin-top: 0; }
+  h3 {
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--accent);
+    margin: 28px 0 12px;
+  }
+  p { margin-bottom: 14px; }
+  strong { color: var(--heading); }
+  em { color: var(--accent); font-style: italic; }
+  ul, ol { margin: 0 0 14px 22px; }
+  li { margin-bottom: 6px; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+    margin: 16px 0;
+  }
+  table th {
+    text-align: left;
+    padding: 10px 14px;
+    background: var(--surface2);
+    color: var(--text-dim);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 600;
+    border-bottom: 1px solid var(--border);
+  }
+  table td {
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  table tr:last-child td { border-bottom: none; }
+  table td:first-child {
+    font-weight: 700;
+    color: var(--heading);
+  }
+  .badge {
+    display: inline-block;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    padding: 2px 7px;
+    border-radius: 3px;
+    margin-left: 6px;
+    vertical-align: middle;
+    text-transform: uppercase;
+  }
+  .badge-red { background: var(--danger); color: #fff; }
+  .badge-green { background: var(--accent2); color: var(--bg); }
+  .badge-blue { background: var(--accent); color: var(--bg); }
+  .badge-yellow { background: var(--warn); color: var(--bg); }
+  .badge-purple { background: var(--purple); color: var(--bg); }
+  .tldr-box {
+    background: linear-gradient(135deg, rgba(239,83,80,0.1), rgba(79,195,247,0.05));
+    border: 2px solid var(--danger);
+    border-radius: 10px;
+    padding: 24px 28px;
+    margin: 24px 0 32px;
+  }
+  .tldr-box h3 {
+    color: var(--danger);
+    margin-top: 0;
+    font-size: 15px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+  .delta-callout {
+    background: var(--surface2);
+    border-left: 3px solid var(--accent);
+    border-radius: 0 6px 6px 0;
+    padding: 12px 18px;
+    margin: 16px 0 20px;
+    font-size: 13.5px;
+    color: var(--text-dim);
+  }
+  .delta-callout strong { color: var(--accent); }
+  .correction-box {
+    background: rgba(239,83,80,0.08);
+    border: 2px solid var(--danger);
+    border-radius: 10px;
+    padding: 22px 26px;
+    margin: 20px 0;
+  }
+  .correction-box h3 {
+    color: var(--danger);
+    margin-top: 0;
+    font-size: 14px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  .movers-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 22px 26px;
+    margin: 20px 0;
+  }
+  .quote-box {
+    background: var(--surface);
+    border-left: 3px solid var(--accent);
+    padding: 16px 22px;
+    margin: 16px 0;
+    font-style: italic;
+    color: var(--text);
+    border-radius: 0 6px 6px 0;
+  }
+  .quote-box .src {
+    display: block;
+    margin-top: 8px;
+    font-style: normal;
+    font-size: 12px;
+    color: var(--text-dim);
+  }
+  .honest-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--purple);
+    border-radius: 8px;
+    padding: 22px 26px;
+    margin: 24px 0;
+  }
+  .honest-box h3 {
+    color: var(--purple);
+    margin-top: 0;
+    margin-bottom: 14px;
+  }
+  .honest-box ol { margin-left: 20px; }
+  .honest-box ol li { margin-bottom: 12px; }
+  .punchline-box {
+    background: linear-gradient(135deg, rgba(239,83,80,0.08), rgba(79,195,247,0.05));
+    border: 2px solid rgba(239,83,80,0.3);
+    border-radius: 10px;
+    padding: 28px;
+    margin: 32px 0;
+    text-align: center;
+  }
+  .punchline-box h3 {
+    color: var(--danger);
+    font-size: 18px;
+    margin-top: 0;
+    margin-bottom: 14px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+  .punchline-box p {
+    font-size: 15.5px;
+    line-height: 1.8;
+    max-width: 760px;
+    margin: 0 auto 10px;
+    color: var(--text);
+  }
+  .watchlist {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 18px 24px;
+    margin: 20px 0;
+  }
+  .watchlist ul { margin-left: 20px; }
+  .watchlist ul li { margin-bottom: 8px; font-size: 14px; }
+  .sources { font-size: 12.5px; color: var(--text-dim); }
+  .sources a { color: var(--accent); text-decoration: none; }
+  .sources a:hover { text-decoration: underline; }
+  .footer {
+    border-top: 1px solid var(--border);
+    margin-top: 50px;
+    padding-top: 20px;
+    color: var(--text-dim);
+    font-size: 12px;
+    text-align: center;
+  }
+  .up { color: var(--accent2); }
+  .down { color: var(--danger); }
+  .flat { color: var(--text-dim); }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="day-tag">Morning Brief &middot; Day 301</div>
+  <h1>Daily News Brief — December 25, 2026 — Morning Brief</h1>
+  <div class="subtitle">Nothing traded today — every tracked market is closed for Christmas. The real delta is a calibration signal: Polymarket prices just 9% odds Trump vetoes the chip bill, well above the house analyst's own 60% "signed by deadline" estimate.</div>
+  <div class="subtitle-sub">Run: ~07:30 PT &middot; Day 301, Friday, Christmas Day &middot; US/Amsterdam/Seoul closed for Christmas, Taipei closed for Constitution Day &middot; Trump's chip-bill deadline now concrete: ~January 1, 2027 &middot; Zero-position streak continues (299th session, holds by default — no session today)</div>
+</div>
+
+<div class="container">
+
+<!-- ====================== TL;DR ====================== -->
+<div class="tldr-box">
+  <h3>TL;DR — What changed and why it matters</h3>
+  <ul>
+    <li><strong>Every tracked market is closed today — US, Amsterdam, and Seoul for Christmas, Taipei for Constitution Day.</strong> There is zero price action to report anywhere in markets, portfolio, or private-credit. The last live data point remains Wednesday's abbreviated Dec 24 close.</li>
+    <li><strong>The chip export-control bill now has a hard deadline.</strong> Trump was formally presented the bill on Monday, December 21; the Constitution gives him 10 days excluding Sundays — around January 1, 2027 — to sign it, veto it, or let it become law automatically. The Senate is running pro forma sessions specifically to try to foreclose a pocket veto, though whether that works is legally disputed.</li>
+    <li><strong>A brand-new Polymarket market is pricing only 9% odds Trump vetoes the bill (91% No), with 64% of its volume traded in the last 24 hours.</strong> That is meaningfully more confident in enactment than the house AI analyst's own P063 estimate (60% probability signed by 2027-03-31). Per this project's own calibration rule, Polymarket wins absent a specific reason — flagged for reconsideration, not revised outright given the market's newness and thin ($116K) volume.</li>
+    <li><strong>A long-running data-quality flag on the "AI bubble burst" Polymarket market resolved.</strong> Switching to Polymarket's own API (instead of page-scraping) shows all four outcome buckets closed with definitive outcomes — notably the Dec 31, 2026 bucket ("AI bubble burst in 2026?") settled to <strong>Yes</strong> back around Dec 17, something this brief's prior page-scraping method never caught cleanly.</li>
+    <li><strong>No material change on Iran.</strong> Still no US confirmation or denial of Monday Dec 21's Iranian claims (a mine strike, two downed US drones), now an eighth-plus consecutive run unresolved. The Nvidia-Jetson-chips-in-Iranian-drones story continues into a third-plus news cycle, now explicitly framed by some outlets as backdrop to Trump's looming decision — a genuine cross-beat link between Iran, AI policy, and NVDA, but no new facts.</li>
+  </ul>
+</div>
+
+<!-- ====================== MARKETS CLOSED NOTE ====================== -->
+<h2>Markets: Closed Today</h2>
+<div class="delta-callout"><strong>Delta since Wednesday's close:</strong> No session anywhere in this brief's coverage universe. US, Amsterdam, and Seoul are closed for Christmas; Taipei is closed for Constitution Day.</div>
+<p>For reference only, not as a current price: the last live data came from Wednesday's abbreviated Dec 24 session (close 1:00pm ET), where the prior three-session green streak in the chip/AI complex reversed hard into the close — NVDA closed essentially flat (+0.04%, down from that morning's +1.34%), while MU, AMD, TSM, AVGO, and NBIS all flipped from green to red. Only CRWV held its gain. The broad tape (SPY +0.74%, QQQ +0.37%) and non-chip reflation trades (IBIT +3.00%, XLE +0.97%, GLD +0.45%) did not follow the chip complex down — a narrow, chip-specific move, not broad risk-off. No new catalyst was found for that reversal at the time, and none has surfaced since. Markets reopen Monday, December 26.</p>
+<div class="watchlist">
+  <ul>
+    <li>Whether Monday's reopen confirms Wednesday's chip-complex reversal or reverts toward the prior green streak</li>
+    <li>A distinct AMD catalyst — still outstanding across six-plus sessions</li>
+  </ul>
+</div>
+
+<!-- ====================== AI ECOSYSTEM / CHIP BILL ====================== -->
+<h2>AI Ecosystem — The Chip Bill's Deadline, and a Calibration Dispute</h2>
+<div class="delta-callout"><strong>Delta since last night:</strong> The bill's resolution window sharpened to a concrete ~10-day clock, and a brand-new Polymarket market reads the odds very differently than this file's own standing estimate.</div>
+<p><strong>AI analyst source reviewed:</strong> <code>research/2026/2026-12-25-update.md</code> (report date 2026-12-25, "As of" 06:20 PT/09:20 ET) — today's scheduled report, read in full.</p>
+<p>The bill (short title "Export Controls Modernization Act of 2026," bundling the Chip Security Act / AI Overwatch Act / MATCH Act core provisions that passed 331-0 in the House and by unanimous consent in the Senate) was presented to Trump on Monday, December 21. The Constitution gives him 10 days excluding Sundays to act — one count puts the deadline at January 1, 2027, another at January 2. <strong>If he signs, it's law. If he vetoes, Congress can override with a two-thirds vote</strong> — Democrats take control of both chambers January 3 and have signaled they would re-pass it if vetoed, and the original margins make an eventual override likely even under the outgoing Republican Congress, though lawmakers have already left Washington. <strong>If he does neither, the bill becomes law automatically</strong> unless Congress is deemed to have adjourned sine die — the live dispute, since the Senate is reportedly running brief pro forma sessions through the recess specifically to foreclose that reading, with disagreement over whether the device is legally effective. Trump's own posture remains "We'll see," with a reported preference to restrict only Blackwell-class and future elite chips while leaving the rest exportable. <strong>P063 (signed into law by 2027-03-31) holds at 60%</strong> in the house analyst's own estimate — today's reporting is mechanical clarification of an already-priced risk, not a new signal on the probability itself, but it does mean this likely resolves within the next seven to ten days rather than on an open-ended timeline.</p>
+<div class="quote-box">
+  Nvidia Jetson Orin and Jetson Thor chips were found in Iranian-made drones used against American forces in the Middle East, with officials saying the chips reached Iran via middlemen in Southeast Asia and China. Nvidia's statement: "We oppose use of our products by any adverse military, and support efforts to combat diversion and misuse" — no allegation Nvidia sold directly to Iran.
+  <span class="src">New York Times, Dec 22, 2026 — continuing into a third-plus news cycle via Al Jazeera, CNN, and Korea Times, now explicitly tied by some coverage to Trump's pending bill decision</span>
+</div>
+<p><strong>The calibration dispute worth real attention:</strong> a brand-new Polymarket market, <em>"Will Trump veto the chip export bill?"</em> (created Dec 22, resolves by 2027-03-31), is pricing just <strong>9% Yes (veto) / 91% No</strong>, with $74,570 of its $116,612 total volume — 64% — traded in the last 24 hours. That is a live, fresh market pricing far more confidence in enactment than the 60% this brief's own P063 has carried. The two questions aren't perfectly equivalent — "won't veto" covers signing, automatic enactment, <em>or</em> a disputed pocket-veto outcome, not just signing — but the gap is wide enough that it matters. <strong>Per this project's house rule, when Polymarket and an analyst take disagree, Polymarket wins absent a specific reason.</strong> The specific reason for caution here is newness: a two-day-old market with $116K in volume is thin next to the Iran-beat's $85M invasion-odds contract, so this is flagged as likely-too-conservative on P063's part, not revised outright tonight.</p>
+<p>Separately, a long-running data-quality flag on the "AI bubble burst" market resolved: switching to Polymarket's own API (rather than page-scraping, which had shown a self-contradictory "resolved" FAQ against stale backend data for over a week) revealed all four outcome buckets are closed with definitive outcomes — Dec 31, 2025 → No; Mar 31, 2026 → No; <strong>Dec 31, 2026 ("AI bubble burst in 2026?") → Yes</strong>; June 30, 2027 → Yes. Backend data last updated ~Dec 17; total volume flat at $6.17M (no new trading, just backend catch-up). Which three of the market's six qualifying conditions (NVDA/SOXX drawdowns, H100 rental price, an OpenAI/Anthropic bankruptcy or acquisition, or TSM/ASML/AVGO/ANET/SMCI drawdowns) actually triggered the "Yes" outcome has not yet been independently confirmed — flagged for a future run rather than asserted here.</p>
+<p>Other items from today's report, lower-weight: SK hynix formalized its up-to-$10B AI/semiconductor investment vehicle via a Dec 24 regulatory filing (the filing version of an already-disclosed commitment, not new capital — no change to P015, memory undersupply, which holds 95%). GPU rental: Silicon Data H100 $3.17/GPU-hr; Polymarket's own Ornn H100 spot index jumped from $2.38 to $2.65 (+5.2% WoW), narrowing its gap to Silicon Data's print to roughly $0.52 from $0.81 — still two non-confirming series, not a repriced consensus. OpenRouter: Nebius's 7-day average token volume is down 34.7% week-over-week, a fourth straight day of <em>accelerating</em> decline (-21.9% &rarr; -21.0% &rarr; -25.3% &rarr; -34.7%), while Fireworks (+31.5% WoW) and CoreWeave (+43.5% WoW) show the largest gains among tracked providers — OpenRouter-channel tokens only, not total Nebius cloud demand. No change to P064 (SpaceX $250B NVDA purchase, holds 40%).</p>
+<div class="watchlist">
+  <ul>
+    <li>Whether the new chip-bill veto market holds its 9%/91% pricing on more volume — if it does, P063 should move</li>
+    <li>Trump's sign/veto/lapse decision, due by ~January 1, 2027</li>
+    <li>Which 3 of 6 conditions resolved the AI-bubble-burst market's 2026 bucket to "Yes"</li>
+    <li>The accelerating Nebius OpenRouter-volume decline</li>
+  </ul>
+</div>
+
+<!-- ====================== IRAN ====================== -->
+<h2>Iran / Middle East Geopolitics</h2>
+<div class="delta-callout"><strong>Delta since last night:</strong> No material change. Still no US-side confirmation or denial of Monday's Iranian claims, now an eighth-plus consecutive run unresolved.</div>
+<p>No new Hormuz or Gulf incident was found dated Dec 24-25. The U.S. has still not confirmed or denied Iran's Dec 21 claims — a mine strike east of the Strait of Hormuz and two downed U.S. drones — a gap that has now held for over a week. Tehran, for its part, has not responded to the NYT's Nvidia-Jetson-chips report either; the Iran-side framing worth noting is that whatever network sources Iran's drone components kept functioning regardless of the broader U.S. blockade, which argues against reading the current lull in confirmed incidents as a softening in IRGC enforcement — it may simply mean the current blockade dynamic hasn't produced a new confirmable incident, not that the underlying standoff has eased.</p>
+<p>Polymarket's two tracked Iran-adjacent contracts were not re-fetched with a fresh timestamp this run (that task's direct-fetch attempt didn't return newer data than Dec 24's reads, which stand as the last confirmed values): <strong>"US invades Iran before 2027"</strong> — still ~1% Yes, ~$85.04M volume; <strong>"Strait of Hormuz traffic normal by Dec 31"</strong> — still &lt;1%/0% Yes, ~$19.55M volume. That second contract's resolution date is now only six days out, which makes it worth a close re-check over the next few runs rather than treating the current reading as settled.</p>
+<div class="watchlist">
+  <ul>
+    <li>US-side confirmation or denial of Monday's claims, now eight-plus days open</li>
+    <li>The Hormuz-traffic contract's behavior as its Dec 31 resolution date approaches</li>
+    <li>Any Iranian factional response to the continuing Jetson-chips coverage</li>
+  </ul>
+</div>
+
+<!-- ====================== PORTFOLIO ====================== -->
+<h2>Portfolio Tickers</h2>
+<div class="delta-callout"><strong>Delta since last night:</strong> No price action — every tracked ticker's market is closed. One qualitative item: continued media pickup on the Nvidia-Jetson-chips-in-Iranian-drones story.</div>
+<p>With every exchange closed, there is nothing to report at the ticker level today. The only item worth flagging is qualitative: the Nvidia-Jetson-chips-in-Iranian-drones story (see AI Ecosystem section above) continued into a third-plus news cycle, with some coverage now explicitly tying it to Trump's looming decision on the chip export-control bill. This is political backdrop for NVDA — a reputational and policy-narrative item, not a new compliance fact or a change to any demand thesis — and it changes nothing in this file's standing positions or watch items.</p>
+<div class="watchlist">
+  <ul>
+    <li>Trump's signature decision, now on a concrete ~Jan 1, 2027 clock</li>
+    <li>A distinct AMD catalyst, outstanding across six-plus sessions</li>
+    <li>Whether Monday's reopen confirms or reverses Wednesday's chip-complex reversal</li>
+  </ul>
+</div>
+
+<!-- ====================== PRIVATE CREDIT ====================== -->
+<h2>Private Credit</h2>
+<div class="delta-callout"><strong>Delta since last night:</strong> No material change. Markets closed; no new company-specific news found.</div>
+<p>No trading today for OWL, APO, ARCC, or KKR — every tracked market is closed for the holiday. A review of today's supplied research found no new Blue Owl, Apollo, Ares Capital, or KKR news dated Dec 24-25.</p>
+<div class="watchlist">
+  <ul>
+    <li>A genuinely broad market-wide down session to test OWL/APO/ARCC co-movement with the index itself, rather than just the tape — still outstanding</li>
+    <li>A dated KKR confirmation, still outstanding across many runs</li>
+  </ul>
+</div>
+
+<!-- ====================== POLYMARKET ====================== -->
+<h2>Polymarket Calibration</h2>
+<div class="delta-callout"><strong>Delta since last night:</strong> Two genuine deltas today, both fetched directly via Polymarket's own API rather than page-scraping — a method change that resolved one long-running data-quality flag and surfaced one new, material market.</div>
+<table>
+  <tr><th>Market</th><th>Reading</th><th>Delta</th></tr>
+  <tr><td>Will Trump veto the chip export bill? (new)</td><td class="down">9% Yes (veto) / 91% No</td><td>Brand-new market (created Dec 22); 64% of its $116.6K volume traded in the last 24h. In tension with P063's 60% "signed by deadline" estimate — flagged for reconciliation.</td></tr>
+  <tr><td>AI bubble burst (4 buckets)</td><td class="flat">All closed; Dec 31 2026 bucket &rarr; Yes</td><td>Weeks-long "resolved FAQ vs. stale backend" data-quality flag is now resolved via direct API fetch. Backend last updated ~Dec 17; volume flat at $6.17M.</td></tr>
+  <tr><td>US invades Iran before 2027</td><td class="flat">~1% Yes, $85.04M vol</td><td>Not re-fetched with a newer timestamp; Dec 24 reads carried forward.</td></tr>
+  <tr><td>Strait of Hormuz traffic normal by Dec 31</td><td class="flat">&lt;1%/0% Yes, $19.55M vol</td><td>Not re-fetched; Dec 24 reads carried forward. Resolution date now six days out.</td></tr>
+</table>
+<p><strong>Read:</strong> the new veto market is the one genuinely actionable signal here — it's fresh, it's moving (most of its volume is from the last 24 hours), and it disagrees meaningfully with this project's own standing chip-bill probability. Per house rule, that market should carry more weight than an analyst's static estimate absent a specific reason to discount it; the specific reason available today is just thinness ($116K total volume), which argues for watching it a day or two longer rather than dismissing it.</p>
+
+<!-- ====================== PUNCHLINE ====================== -->
+<div class="punchline-box">
+  <h3>Bottom Line / Portfolio Implication</h3>
+  <p>Today is a genuinely quiet news day by price action — every tracked market is closed for Christmas, so there is nothing to confirm or deny at the ticker level. But the structural story underneath the chip export-control bill moved in a way worth sitting with: the bill now has a hard constitutional clock (Trump must act by roughly January 1, 2027), and a brand-new, fast-moving Polymarket market is pricing only 9% odds he vetoes it — far more bullish for enactment than this brief's own 60% "signed by deadline" estimate. That gap is the kind of disagreement this project is built to flag rather than paper over: Polymarket should win calibration disputes absent a specific reason, and the only specific reason here is that the market is two days old and thinly traded relative to this project's other tracked contracts. If that market holds its pricing as volume builds over the next few sessions, the honest move is to bring P063 up toward it, not to keep defending the static estimate. Separately, the Nvidia-Jetson-chips-in-Iranian-drones story's continued media pickup — now explicitly tied by some outlets to the chip-bill decision — is a reminder that NVDA's export-control overhang and the Iran blockade story are not two unrelated beats; they are increasingly one policy conversation in Washington. None of this changes the portfolio's standing zero-position posture, which has now held for 299 consecutive trading days by default (no session today). The real test arrives Monday: whether the chip complex's Wednesday reversal was a thin-holiday-volume wobble or the start of a real repricing, and whether the new veto market's confidence survives contact with more trading volume.</p>
+</div>
+
+<!-- ====================== SOURCES ====================== -->
+<h2>Sources</h2>
+<div class="sources">
+  <p><strong>Market data:</strong> no live session today (US, Amsterdam, Seoul closed for Christmas; Taipei closed for Constitution Day). Last live data: IBKR snapshot, December 24, 2026 abbreviated-session close.</p>
+  <p><strong>AI ecosystem analyst source:</strong> <code>research/2026/2026-12-25-update.md</code> (upstream ai-ecosystem-analyst premarket brief, report date 2026-12-25), read in full this morning.</p>
+  <p><strong>Chip export-control bill / deadline mechanics:</strong></p>
+  <ul>
+    <li><a href="https://stockanalysis.com/news/trump-chip-export-bill-trade-war-veto/">Stockanalysis — Trump, chip export bill, and the trade-war framing</a></li>
+    <li><a href="https://www.devdiscourse.com/article/international/4025036-trump-says-well-see-when-asked-if-he-will-sign-ai-chips-export-control-bill">Devdiscourse — Trump says "We'll see" on the AI chips export control bill</a></li>
+  </ul>
+  <p><strong>Nvidia Jetson chips / Iranian drones:</strong></p>
+  <ul>
+    <li><a href="https://dronexl.co/2026/12/23/nvidia-jetson-chips-iranian-drones-us-forces/">DroneXL — Nvidia Jetson chips found in Iranian drones used against US forces (sourcing NYT)</a></li>
+    <li><a href="https://www.timesofisrael.com/nvidia-chips-found-in-iranian-drones-used-to-attack-us-troops-in-middle-east-nyt/amp/">Times of Israel — Nvidia chips found in Iranian drones (sourcing NYT)</a></li>
+  </ul>
+  <p><strong>Iran / Hormuz background:</strong></p>
+  <ul>
+    <li><a href="https://www.aljazeera.com/news/2026/12/21/two-more-ships-attacked-in-hormuz-as-iran-remains-defiant">Al Jazeera, Dec 21 — Two more ships attacked in Hormuz as Iran remains defiant</a></li>
+    <li><a href="https://aljazeera.com/news/2026/12/17/iran-attacks-most-tankers-in-single-day-since-start-of-war">Al Jazeera, Dec 17 — Iran attacks most tankers in single day since start of war</a></li>
+  </ul>
+  <p><strong>Polymarket:</strong> fetched directly via Polymarket's gamma API — <a href="https://polymarket.com/event/ai-bubble-burst-by">AI bubble burst event</a>, <a href="https://polymarket.com/event/will-trump-veto-the-chip-export-bill">Will Trump veto the chip export bill? (new market)</a>. Iran-adjacent contracts carried forward from Dec 24 direct-fetch reads.</p>
+</div>
+
+<div class="footer">
+  Daily news brief compiled December 25, 2026, ~07:30 PT &middot; Morning brief &middot; Christmas Day, all tracked markets closed &middot; Next run: evening wrap, weekdays only per standing schedule
+</div>
+
+</div>
+
+</body>
+</html>
