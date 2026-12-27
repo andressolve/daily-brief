@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daily News Brief — December 27, 2026 (Morning Brief)</title>
+<style>
+  :root {
+    --bg: #0b0e14;
+    --surface: #121820;
+    --surface2: #1a2230;
+    --border: #243044;
+    --text: #c8d3e0;
+    --text-dim: #6b7d93;
+    --heading: #e8edf3;
+    --accent: #4fc3f7;
+    --accent2: #81c784;
+    --warn: #ffb74d;
+    --danger: #ef5350;
+    --gold: #ffd54f;
+    --purple: #b39ddb;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'SF Pro Text', -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    font-size: 15px;
+  }
+  .header {
+    background: linear-gradient(135deg, #1a0a0a 0%, #0a1a2e 50%, #0a1a12 100%);
+    border-bottom: 1px solid var(--danger);
+    padding: 50px 40px 40px;
+    text-align: center;
+  }
+  .header .day-tag {
+    display: inline-block;
+    background: rgba(239,83,80,0.15);
+    border: 1px solid rgba(239,83,80,0.4);
+    color: var(--danger);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 4px 14px;
+    border-radius: 4px;
+    margin-bottom: 16px;
+  }
+  .header h1 {
+    font-size: 34px;
+    font-weight: 700;
+    color: var(--heading);
+    letter-spacing: -0.5px;
+    margin-bottom: 6px;
+  }
+  .header .subtitle {
+    font-size: 18px;
+    color: var(--warn);
+    font-weight: 400;
+  }
+  .header .subtitle-sub {
+    font-size: 13px;
+    color: var(--text-dim);
+    margin-top: 10px;
+    max-width: 720px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .container {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 40px;
+  }
+  h2 {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--heading);
+    margin: 48px 0 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+  }
+  h2:first-child { margin-top: 0; }
+  h3 {
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--accent);
+    margin: 28px 0 12px;
+  }
+  p { margin-bottom: 14px; }
+  strong { color: var(--heading); }
+  em { color: var(--accent); font-style: italic; }
+  ul, ol { margin: 0 0 14px 22px; }
+  li { margin-bottom: 6px; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+    margin: 16px 0;
+  }
+  table th {
+    text-align: left;
+    padding: 10px 14px;
+    background: var(--surface2);
+    color: var(--text-dim);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 600;
+    border-bottom: 1px solid var(--border);
+  }
+  table td {
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  table tr:last-child td { border-bottom: none; }
+  table td:first-child {
+    font-weight: 700;
+    color: var(--heading);
+  }
+  .badge {
+    display: inline-block;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    padding: 2px 7px;
+    border-radius: 3px;
+    margin-left: 6px;
+    vertical-align: middle;
+    text-transform: uppercase;
+  }
+  .badge-red { background: var(--danger); color: #fff; }
+  .badge-green { background: var(--accent2); color: var(--bg); }
+  .badge-blue { background: var(--accent); color: var(--bg); }
+  .badge-yellow { background: var(--warn); color: var(--bg); }
+  .badge-purple { background: var(--purple); color: var(--bg); }
+  .tldr-box {
+    background: linear-gradient(135deg, rgba(239,83,80,0.1), rgba(79,195,247,0.05));
+    border: 2px solid var(--danger);
+    border-radius: 10px;
+    padding: 24px 28px;
+    margin: 24px 0 32px;
+  }
+  .tldr-box h3 {
+    color: var(--danger);
+    margin-top: 0;
+    font-size: 15px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+  .delta-callout {
+    background: var(--surface2);
+    border-left: 3px solid var(--accent);
+    border-radius: 0 6px 6px 0;
+    padding: 12px 18px;
+    margin: 16px 0 20px;
+    font-size: 13.5px;
+    color: var(--text-dim);
+  }
+  .delta-callout strong { color: var(--accent); }
+  .correction-box {
+    background: rgba(239,83,80,0.08);
+    border: 2px solid var(--danger);
+    border-radius: 10px;
+    padding: 22px 26px;
+    margin: 20px 0;
+  }
+  .correction-box h3 {
+    color: var(--danger);
+    margin-top: 0;
+    font-size: 14px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  .movers-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 22px 26px;
+    margin: 20px 0;
+  }
+  .quote-box {
+    background: var(--surface);
+    border-left: 3px solid var(--accent);
+    padding: 16px 22px;
+    margin: 16px 0;
+    font-style: italic;
+    color: var(--text);
+    border-radius: 0 6px 6px 0;
+  }
+  .quote-box .src {
+    display: block;
+    margin-top: 8px;
+    font-style: normal;
+    font-size: 12px;
+    color: var(--text-dim);
+  }
+  .honest-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--purple);
+    border-radius: 8px;
+    padding: 22px 26px;
+    margin: 24px 0;
+  }
+  .honest-box h3 {
+    color: var(--purple);
+    margin-top: 0;
+    margin-bottom: 14px;
+  }
+  .honest-box ol { margin-left: 20px; }
+  .honest-box ol li { margin-bottom: 12px; }
+  .punchline-box {
+    background: linear-gradient(135deg, rgba(239,83,80,0.08), rgba(79,195,247,0.05));
+    border: 2px solid rgba(239,83,80,0.3);
+    border-radius: 10px;
+    padding: 28px;
+    margin: 32px 0;
+    text-align: center;
+  }
+  .punchline-box h3 {
+    color: var(--danger);
+    font-size: 18px;
+    margin-top: 0;
+    margin-bottom: 14px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+  .punchline-box p {
+    font-size: 15.5px;
+    line-height: 1.8;
+    max-width: 760px;
+    margin: 0 auto 10px;
+    color: var(--text);
+  }
+  .watchlist {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 18px 24px;
+    margin: 20px 0;
+  }
+  .watchlist ul { margin-left: 20px; }
+  .watchlist ul li { margin-bottom: 8px; font-size: 14px; }
+  .sources { font-size: 12.5px; color: var(--text-dim); }
+  .sources a { color: var(--accent); text-decoration: none; }
+  .sources a:hover { text-decoration: underline; }
+  .footer {
+    border-top: 1px solid var(--border);
+    margin-top: 50px;
+    padding-top: 20px;
+    color: var(--text-dim);
+    font-size: 12px;
+    text-align: center;
+  }
+  .up { color: var(--accent2); }
+  .down { color: var(--danger); }
+  .flat { color: var(--text-dim); }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="day-tag">Morning Brief &middot; Day 303</div>
+  <h1>Daily News Brief — December 27, 2026 — Morning Brief</h1>
+  <div class="subtitle">Nothing new moved today, but yesterday's two live threads — the chip bill and Megaspeed — both firmed up, and tomorrow is where they actually get tested.</div>
+  <div class="subtitle-sub">Run: ~07:30 PT &middot; Day 303, Sunday &middot; All tracked markets closed (ordinary Sunday) &mdash; next live session Monday, December 28 &middot; Trump's chip-bill signature deadline ~January 1, 2027, about five days out &middot; Singapore's Megaspeed court hearing is tomorrow &middot; Zero positions held since the 39-day Iran war &mdash; portfolio still waiting</div>
+</div>
+
+<div class="container">
+
+<!-- ====================== TL;DR ====================== -->
+<div class="tldr-box">
+  <h3>TL;DR — What changed and why it matters</h3>
+  <ul>
+    <li><strong>Singapore's Megaspeed court date is now confirmed against a primary source, not just press reports.</strong> Singapore's own judiciary hearing-list page lists a criminal mention at 10am tomorrow, Monday December 28, in State Courts Court 4A, on two charges under the Corruption, Drug Trafficking and Other Serious Crimes Act. Still a proceeds-of-crime statute, not a direct export-control charge, and still not established that the charges specifically concern the Nvidia chip-diversion allegations.</li>
+    <li><strong>The chip-bill veto market held its band for a fourth consecutive direct fetch on rising volume</strong> — 8-9% Yes (veto) / ~91-92% No on $166,176 volume, up 18% from $140,812. That is a real, confirmed standing market view. Trump has still not signed, vetoed, or let the bill lapse; the ~January 1, 2027 deadline is about five days out.</li>
+    <li><strong>An open discrepancy worth naming plainly rather than quietly resolving either way:</strong> whether Polymarket's "AI bubble burst by Dec 31, 2026" market has already resolved Yes. One prior reading treats it as already resolved; today's research flagged unverified secondary claims that it resolved back on December 16, which conflicts with every state-file entry through yesterday treating the question as still open. Neither is confirmed against Polymarket's own resolution page this session — flagged for direct verification, not stated as fact.</li>
+    <li><strong>Bitcoin bounced over the weekend</strong> — the one asset that trades through it — to roughly $49,300-$49,900, up 6-7% over the trailing week, with no fresh catalyst found. Read as continued recovery from the early-December quantum-cryptography scare, not a new bullish signal.</li>
+    <li><strong>No material change on Iran for a twelfth-plus consecutive run.</strong> Still no US confirmation or denial of December 21's claims. The Hormuz-traffic-normal Polymarket contract is about four days from its resolution window and still pinned near 0% Yes.</li>
+  </ul>
+</div>
+
+<!-- ====================== MARKETS CLOSED NOTE ====================== -->
+<h2>Markets: Closed Today, Except Bitcoin</h2>
+<div class="delta-callout"><strong>Delta since Saturday:</strong> No equity, oil, or gold session anywhere — it's Sunday. Bitcoin, which trades 24/7, bounced over the weekend.</div>
+<p>Nothing to report at the equity, oil, or gold level: every cash market in this coverage universe remains closed, with the last live data still Wednesday's abbreviated December 24 close, where a prior multi-session AI/chip-stock rally reversed hard while the broader tape held. The first live test of whether that reversal was a one-off or the start of something is tomorrow, <strong>Monday, December 28</strong>. The one asset that actually moved: Bitcoin bounced to roughly <strong>$49,300-$49,900</strong>, up about 6-7% over the trailing week, per three independent sources (CoinGlass, Coinbase via The Company Chronicle, OKX). No same-day catalyst was found for the move; it reads as continued de-risking recovery off the sub-$47K/low-$40Ks weakness tied to the early-December quantum-cryptography scare already on file, not a fresh bullish signal, and it has no obvious read-through to Monday's equity reopen.</p>
+
+<!-- ====================== AI ECOSYSTEM / CHIP BILL ====================== -->
+<h2>AI Ecosystem — Confirmation, Not New Movement</h2>
+<div class="delta-callout"><strong>Delta since yesterday morning:</strong> No probability change. Both live threads (chip bill, Megaspeed) got more solidly confirmed, not newly resolved.</div>
+<p><strong>AI analyst source reviewed:</strong> still <code>research/2026/2026-12-25-update.md</code> (report date 2026-12-25) — confirmed directly against the upstream directory; no December 26 or 27 file exists. This is the expected weekend gap, not an outage; the next scheduled report is tomorrow, Monday, December 28.</p>
+<p>Trump has still not signed, vetoed, or let the chip export-control bill lapse as of this morning, across multiple outlets (Axios, SiliconANGLE, Washington Times, ABC7, techtimes, stockanalysis.com). The ~January 1, 2027 deadline is now roughly five days out. A direct Polymarket fetch this morning shows "Will Trump veto the chip export bill?" holding its band for a <strong>fourth consecutive read</strong> — 8-9% Yes (veto) / ~91-92% No on <strong>$166,176 volume</strong>, up 18% (~$25.4K) from Thursday-Saturday's $140,812. This project's own research continues to find wildly inconsistent secondary-media figures for the same market (CryptoSlate ~71.5% Yes, Lines.com 56% Yes, Unusual Whales ~16% implied, GamingAmerica citing both 9% and a brief "70%&rarr;9% crash") — the same stale or mislabeled-snapshot pattern flagged since December 24. The direct fetch remains this project's authoritative read and has now confirmed the same band four times running on rising volume. <strong>P063 ("bill signed into law by 2027-03-31") holds at 65%</strong> — today's read is a fourth confirming data point, not a new threshold crossing. No change to P015 (DRAM/HBM undersupply, 95%) or P064 (SpaceX $250B Nvidia purchase confirmation, 40%).</p>
+<p>Singapore's Megaspeed hearing was independently confirmed today against the Singapore judiciary's own public hearing-list page, sharper than yesterday's secondary-press framing: a criminal mention at <strong>10am tomorrow, Monday December 28, in State Courts Court 4A</strong>, on two charges under the Corruption, Drug Trafficking and Other Serious Crimes Act, with Megaspeed listed as self-represented and continuing to deny wrongdoing. The notice still does not specify whether the charges tie to the Nvidia chip-diversion allegations — treat "charged with chip smuggling" as still overstating what's confirmed. This is a proceeds-of-crime statute with a fine as its maximum penalty, not a direct export-control violation; Megaspeed has not been charged in the separate US case, where an individual, Shuwei "Sam" Shao, was indicted over an alleged $2.5B+ diversion scheme. Nvidia and Jensen Huang remain uninvolved as defendants.</p>
+<p>No distinct AMD catalyst was found again this morning, now extending the gap across many consecutive runs. One genuine open item surfaced today rather than being resolved: whether Polymarket's "AI bubble burst by Dec 31, 2026" market has already settled Yes. A carried-forward reading treats it as resolved per a December 25 fetch; today's research separately flagged unverified secondary claims (Gizmodo, Benzinga) that it actually resolved back on December 16 — which conflicts with every state-file entry through yesterday that still listed "which 3 of 6 qualifying conditions resolved it" as an open question. Neither claim has been checked against Polymarket's own resolution page this session. This is flagged explicitly as unresolved, not adopted either way.</p>
+<div class="watchlist">
+  <ul>
+    <li>Whether Trump actually signs, vetoes, or lets the bill lapse — now roughly five days from the ~January 1, 2027 deadline</li>
+    <li>What tomorrow's Singapore court hearing actually produces — a plea, a continuance, or clarification of what the charges cover</li>
+    <li>Whether the veto market's band holds a fifth time on still more volume</li>
+    <li>A distinct AMD catalyst, still outstanding</li>
+    <li><strong>Direct verification of the AI-bubble-burst market's actual resolution status</strong> — a genuine open discrepancy, not yet settled</li>
+  </ul>
+</div>
+
+<!-- ====================== IRAN ====================== -->
+<h2>Iran / Middle East Geopolitics</h2>
+<div class="delta-callout"><strong>Delta since yesterday morning:</strong> No material change — twelfth-plus consecutive quiet run on the core question. Priority beat this weekend per protocol; genuinely quiet, not under-searched.</div>
+<p>Washington still has not confirmed or denied Iran's December 21 claims (a mine strike east of the Strait of Hormuz, and two downed US drones). Tehran still has not responded on the record to the Jetson-chips-in-drones story, now well into a fourth-plus news cycle with no new facts. A fresh round of dated searches this morning (Hormuz incidents, CENTCOM/Pentagon statements, Iranian/IRGC statements) turned up nothing new. Polymarket, fetched directly this morning: <strong>"US invades Iran before 2027"</strong> still &lt;1%/1% Yes, $85,536,017 volume (up slightly from Saturday's $85.35M); <strong>"Strait of Hormuz traffic normal by Dec 31"</strong> still &lt;1%/0% Yes, $19,918,770 volume, now roughly four days from its resolution window (end date January 1, 2027 UTC), with essentially no room left to flip Yes barring a sudden, dramatic shipping-data reversal. Both contracts remain the single most informative data points on this beat: markets continue pricing stalemate, not escalation, through twelve-plus quiet runs.</p>
+<div class="watchlist">
+  <ul>
+    <li>US-side confirmation or denial of Dec 21's claims, now twelve-plus consecutive runs open</li>
+    <li>The Hormuz-traffic contract's final days into its resolution window</li>
+    <li>Any Iranian government response to the Jetson-chip story</li>
+  </ul>
+</div>
+
+<!-- ====================== PORTFOLIO ====================== -->
+<h2>Portfolio Tickers</h2>
+<div class="delta-callout"><strong>Delta since yesterday morning:</strong> No price action (weekend) and no new company-specific news beyond the Megaspeed and chip-bill threads above.</div>
+<p>No new company-specific news this morning for NVDA, AMZN, CRWV, NBIS, TSMC, MU, AMD, or XLE. AMD still has no distinct catalyst, now a long-running gap. Nothing here is actionable today — both live catalysts (the chip bill, Megaspeed) resolve, if at all, tomorrow.</p>
+<div class="watchlist">
+  <ul>
+    <li>Tomorrow's chip-bill signature decision and Megaspeed court hearing, landing the same day</li>
+    <li>Whether tomorrow's reopen confirms or reverses Wednesday's chip-complex reversal</li>
+  </ul>
+</div>
+
+<!-- ====================== PRIVATE CREDIT ====================== -->
+<h2>Private Credit</h2>
+<div class="delta-callout"><strong>Delta since yesterday morning:</strong> None. No new company-specific news.</div>
+<p>No new Blue Owl, Apollo, Ares Capital, or KKR news found this morning. The outstanding KKR confirmation remains unresolved for a fourth consecutive week; one secondary item surfaced today (a Bloomberg Law piece on a KKR credit-unit leadership change) could not be dated to this cycle and may simply be the older, already-superseded 2023 departure resurfacing — logged as a possible lead, not a confirmation.</p>
+<div class="watchlist">
+  <ul>
+    <li>A genuinely broad market-wide down session to test OWL/APO/ARCC co-movement with the index — still outstanding</li>
+    <li>A dated KKR confirmation — still outstanding across a fourth week</li>
+  </ul>
+</div>
+
+<!-- ====================== POLYMARKET ====================== -->
+<h2>Polymarket Calibration</h2>
+<div class="delta-callout"><strong>Delta since yesterday morning:</strong> Nothing moved materially — every tracked market confirmed its existing trend on slightly higher volume. One market's resolution status is an open discrepancy, not a clean read.</div>
+<table>
+  <tr><th>Market</th><th>Saturday</th><th>This morning</th><th>Read</th></tr>
+  <tr><td>Will Trump veto the chip export bill?</td><td>7-9% Yes / 91-93% No, $140.8K vol</td><td class="flat">8-9% Yes / ~91-92% No, $166.2K vol</td><td>Held the same band for a fourth straight fetch on rising volume (+18%) — a confirmed standing view, not noise.</td></tr>
+  <tr><td>US invades Iran before 2027</td><td>&lt;1%/1% Yes, $85.35M vol</td><td class="flat">&lt;1%/1% Yes, $85.54M vol</td><td>Flat for weeks through continuous headline noise — the market reads this as a contained standoff, not an invasion track.</td></tr>
+  <tr><td>Strait of Hormuz traffic normal by Dec 31</td><td>&lt;1%/0% Yes, $19.80M vol</td><td class="flat">&lt;1%/0% Yes, $19.92M vol</td><td>Pinned near 0% Yes despite fresh volume, roughly 4 days from resolution — reads as already-settled, not a live question.</td></tr>
+  <tr><td>AI bubble burst by Dec 31, 2026 (6-condition bucket)</td><td>Treated as resolved Yes (carried forward, unverified)</td><td class="flat">Status disputed — not independently verified this session</td><td><strong>Open discrepancy, not resolved.</strong> Unverified secondary claims say it resolved Yes on Dec 16; this conflicts with every prior state entry treating the question as open. Needs a direct check against Polymarket's own resolution page.</td></tr>
+</table>
+<p><strong>Read:</strong> no probability moved today on this beat's own authority. The Hormuz-traffic contract is still the one worth watching most closely purely because its resolution window is closing, not because anything changed today. The AI-bubble-burst market's status should be treated as an open question until directly verified — not as a settled fact in either direction.</p>
+
+<!-- ====================== PUNCHLINE ====================== -->
+<div class="punchline-box">
+  <h3>Bottom Line / Portfolio Implication</h3>
+  <p>Today is a genuinely quiet Sunday, as the weekend-run protocol expects — the two live threads from yesterday didn't advance in substance, only in confirmation quality: Megaspeed's hearing is now pinned down against a primary source rather than press paraphrase, and the chip-bill veto market extended its confirming streak to four reads on rising volume. The one thing worth doing differently today was refusing to let an unverified "already resolved" reading on the AI-bubble-burst market harden into fact simply because it was already sitting in a state file — that gets flagged as open, not quietly adopted. Bitcoin's weekend bounce is a minor positive data point for risk appetite but is better read as recovery from a specific prior scare than as a new bullish catalyst, and it has no clear read-through to tomorrow's equity reopen. Nothing today is actionable for the portfolio — markets are closed, and the two live catalysts (the chip bill, Megaspeed) both resolve, if at all, tomorrow. The zero-position posture held since the 39-day Iran war continues unchanged; Monday, December 28 is the first day since Wednesday's abbreviated close with real information to react to.</p>
+</div>
+
+<!-- ====================== SOURCES ====================== -->
+<h2>Sources</h2>
+<div class="sources">
+  <p><strong>Market data:</strong> no live equity/oil/gold session today (ordinary Sunday). Last live data: IBKR snapshot, December 24, 2026 abbreviated-session close. Bitcoin: CoinGlass, Coinbase (via The Company Chronicle), OKX, all dated this morning.</p>
+  <p><strong>AI ecosystem analyst source:</strong> <code>research/2026/2026-12-25-update.md</code> (upstream ai-ecosystem-analyst premarket brief, report date 2026-12-25) — no newer report exists; next scheduled Monday, December 28.</p>
+  <p><strong>Chip export-control bill status:</strong> Axios, SiliconANGLE, Washington Times, ABC7, techtimes, stockanalysis.com — all dated this morning, no signature/veto/lapse reported.</p>
+  <p><strong>Polymarket:</strong></p>
+  <ul>
+    <li><a href="https://polymarket.com/event/will-trump-veto-the-chip-export-bill">Polymarket — Will Trump veto the chip export bill? (direct fetch)</a></li>
+    <li><a href="https://polymarket.com/event/will-the-us-invade-iran-before-2027">Polymarket — Will the US invade Iran before 2027? (direct fetch)</a></li>
+    <li><a href="https://polymarket.com/event/strait-of-hormuz-traffic-normal-by-dec-31">Polymarket — Strait of Hormuz traffic normal by Dec 31? (direct fetch)</a></li>
+  </ul>
+  <p><strong>Singapore / Megaspeed hearing:</strong> <a href="https://www.judiciary.gov.sg/hearing-list/hearing-list-details/ds-4-100001952658">Singapore State Courts hearing list (direct, primary source)</a>; SCMP, Khaleej Times, stockanalysis.com citing Reuters/CNA.</p>
+  <p><strong>Iran / Hormuz background:</strong> carried forward from prior sourcing; no new incidents found this morning.</p>
+</div>
+
+<div class="footer">
+  Daily news brief compiled December 27, 2026, ~07:30 PT &middot; Morning brief &middot; Weekend run, Iran/geopolitics priority per protocol &middot; Next run: Monday evening, December 28 (markets reopen; Megaspeed hearing; chip-bill deadline five days out) &middot; Markets next reopen Monday, December 28
+</div>
+
+</div>
+
+</body>
+</html>
