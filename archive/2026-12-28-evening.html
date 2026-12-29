@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daily News Brief — December 28, 2026 (Evening Wrap)</title>
+<style>
+  :root {
+    --bg: #0b0e14;
+    --surface: #121820;
+    --surface2: #1a2230;
+    --border: #243044;
+    --text: #c8d3e0;
+    --text-dim: #6b7d93;
+    --heading: #e8edf3;
+    --accent: #4fc3f7;
+    --accent2: #81c784;
+    --warn: #ffb74d;
+    --danger: #ef5350;
+    --gold: #ffd54f;
+    --purple: #b39ddb;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'SF Pro Text', -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    font-size: 15px;
+  }
+  .header {
+    background: linear-gradient(135deg, #1a0a0a 0%, #0a1a2e 50%, #0a1a12 100%);
+    border-bottom: 1px solid var(--danger);
+    padding: 50px 40px 40px;
+    text-align: center;
+  }
+  .header .day-tag {
+    display: inline-block;
+    background: rgba(239,83,80,0.15);
+    border: 1px solid rgba(239,83,80,0.4);
+    color: var(--danger);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 4px 14px;
+    border-radius: 4px;
+    margin-bottom: 16px;
+  }
+  .header h1 {
+    font-size: 34px;
+    font-weight: 700;
+    color: var(--heading);
+    letter-spacing: -0.5px;
+    margin-bottom: 6px;
+  }
+  .header .subtitle {
+    font-size: 18px;
+    color: var(--warn);
+    font-weight: 400;
+  }
+  .header .subtitle-sub {
+    font-size: 13px;
+    color: var(--text-dim);
+    margin-top: 10px;
+    max-width: 720px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .container {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 40px;
+  }
+  h2 {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--heading);
+    margin: 48px 0 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+  }
+  h2:first-child { margin-top: 0; }
+  h3 {
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--accent);
+    margin: 28px 0 12px;
+  }
+  p { margin-bottom: 14px; }
+  strong { color: var(--heading); }
+  em { color: var(--accent); font-style: italic; }
+  ul, ol { margin: 0 0 14px 22px; }
+  li { margin-bottom: 6px; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+    margin: 16px 0;
+  }
+  table th {
+    text-align: left;
+    padding: 10px 14px;
+    background: var(--surface2);
+    color: var(--text-dim);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 600;
+    border-bottom: 1px solid var(--border);
+  }
+  table td {
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  table tr:last-child td { border-bottom: none; }
+  table td:first-child {
+    font-weight: 700;
+    color: var(--heading);
+  }
+  .badge {
+    display: inline-block;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    padding: 2px 7px;
+    border-radius: 3px;
+    margin-left: 6px;
+    vertical-align: middle;
+    text-transform: uppercase;
+  }
+  .badge-red { background: var(--danger); color: #fff; }
+  .badge-green { background: var(--accent2); color: var(--bg); }
+  .badge-blue { background: var(--accent); color: var(--bg); }
+  .badge-yellow { background: var(--warn); color: var(--bg); }
+  .badge-purple { background: var(--purple); color: var(--bg); }
+  .tldr-box {
+    background: linear-gradient(135deg, rgba(239,83,80,0.1), rgba(79,195,247,0.05));
+    border: 2px solid var(--danger);
+    border-radius: 10px;
+    padding: 24px 28px;
+    margin: 24px 0 32px;
+  }
+  .tldr-box h3 {
+    color: var(--danger);
+    margin-top: 0;
+    font-size: 15px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+  .delta-callout {
+    background: var(--surface2);
+    border-left: 3px solid var(--accent);
+    border-radius: 0 6px 6px 0;
+    padding: 12px 18px;
+    margin: 16px 0 20px;
+    font-size: 13.5px;
+    color: var(--text-dim);
+  }
+  .delta-callout strong { color: var(--accent); }
+  .correction-box {
+    background: rgba(239,83,80,0.08);
+    border: 2px solid var(--danger);
+    border-radius: 10px;
+    padding: 22px 26px;
+    margin: 20px 0;
+  }
+  .correction-box h3 {
+    color: var(--danger);
+    margin-top: 0;
+    font-size: 14px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  .movers-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 22px 26px;
+    margin: 20px 0;
+  }
+  .quote-box {
+    background: var(--surface);
+    border-left: 3px solid var(--accent);
+    padding: 16px 22px;
+    margin: 16px 0;
+    font-style: italic;
+    color: var(--text);
+    border-radius: 0 6px 6px 0;
+  }
+  .quote-box .src {
+    display: block;
+    margin-top: 8px;
+    font-style: normal;
+    font-size: 12px;
+    color: var(--text-dim);
+  }
+  .honest-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--purple);
+    border-radius: 8px;
+    padding: 22px 26px;
+    margin: 24px 0;
+  }
+  .honest-box h3 {
+    color: var(--purple);
+    margin-top: 0;
+    margin-bottom: 14px;
+  }
+  .honest-box ol { margin-left: 20px; }
+  .honest-box ol li { margin-bottom: 12px; }
+  .punchline-box {
+    background: linear-gradient(135deg, rgba(239,83,80,0.08), rgba(79,195,247,0.05));
+    border: 2px solid rgba(239,83,80,0.3);
+    border-radius: 10px;
+    padding: 28px;
+    margin: 32px 0;
+    text-align: center;
+  }
+  .punchline-box h3 {
+    color: var(--danger);
+    font-size: 18px;
+    margin-top: 0;
+    margin-bottom: 14px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+  .punchline-box p {
+    font-size: 15.5px;
+    line-height: 1.8;
+    max-width: 760px;
+    margin: 0 auto 10px;
+    color: var(--text);
+  }
+  .watchlist {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 18px 24px;
+    margin: 20px 0;
+  }
+  .watchlist ul { margin-left: 20px; }
+  .watchlist ul li { margin-bottom: 8px; font-size: 14px; }
+  .sources { font-size: 12.5px; color: var(--text-dim); }
+  .sources a { color: var(--accent); text-decoration: none; }
+  .sources a:hover { text-decoration: underline; }
+  .footer {
+    border-top: 1px solid var(--border);
+    margin-top: 50px;
+    padding-top: 20px;
+    color: var(--text-dim);
+    font-size: 12px;
+    text-align: center;
+  }
+  .up { color: var(--accent2); }
+  .down { color: var(--danger); }
+  .flat { color: var(--text-dim); }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="day-tag">Evening Wrap &middot; Day 304</div>
+  <h1>Daily News Brief — December 28, 2026 — Evening Wrap</h1>
+  <div class="subtitle">The morning's "broad softness" reversed by the close — and the Iran beat's 13-run "quiet" streak turns out to have been the wrong question to keep asking.</div>
+  <div class="subtitle-sub">Run: ~17:30 PT &middot; Day 304, Monday close &middot; AI/chip complex reversed most of its premarket weakness; broad tape and oil stayed modestly red &middot; Megaspeed's hearing outcome still unknown &middot; Al Jazeera reporting shows 27 seafarers killed cumulative, continuing tanker strikes, and Trump's "total control of Hormuz" post &middot; Zero positions held since the 39-day Iran war &mdash; portfolio still waiting</div>
+</div>
+
+<div class="container">
+
+<!-- ====================== TL;DR ====================== -->
+<div class="tldr-box">
+  <h3>TL;DR — What changed and why it matters</h3>
+  <ul>
+    <li><strong>The morning's broad chip-complex softness did not survive the session — it mostly reversed.</strong> NVDA closed essentially flat (+0.01%, up from -1.82% premarket); AVGO (+1.44%), AMD (+0.63%), and CRWV (+1.30%) all closed green; TSM was flat. Only MU (-1.81%) and NBIS (-1.38%) stayed red, both well off their premarket lows. The broad tape and oil (SPY, QQQ, USO) all closed modestly red — the chip complex outperformed the index today, the reverse of several recent sessions.</li>
+    <li><strong>The Iran beat's standing "13-run, no material change" framing understated what's actually happening.</strong> Al Jazeera's own reporting shows at least 27 seafarers killed since the war began (a cumulative figure never logged before), a fifth tanker mine-struck in two days, and Trump posting tonight that Iran is in "its final period" with the US in "total control" of the Strait — a real escalation in rhetoric, though not a specific confirmation or denial of December 21's claims, which remain open for a fourteenth run.</li>
+    <li><strong>Both chip-bill Polymarket contracts firmed further toward automatic enactment</strong> on rising volume: the veto market ticked to 6% Yes (veto) from 8%; the sign-by-date contract's "not signed by Jan 8" rose to 96% from 94%. Neither move is large on its own, but both continue, not reverse, this morning's reversal signal. P063 holds at 85%.</li>
+    <li><strong>Megaspeed's court hearing outcome is still unknown.</strong> Direct fetches of the two outlets most likely to carry same-day Singapore court coverage (CNA, The Straits Times) were both blocked at the source level tonight. An honest gap, not evidence of any particular outcome — worth another try via search tomorrow.</li>
+    <li><strong>No distinct AMD catalyst despite its green close; no dated KKR confirmation, now a fifth-plus week outstanding.</strong></li>
+  </ul>
+</div>
+
+<!-- ====================== MORNING TO EVENING ====================== -->
+<h2>Morning → Evening: What Moved</h2>
+<div class="delta-callout"><strong>Delta since this morning:</strong> the premarket softness thesis didn't hold through the close.</div>
+<table>
+  <tr><th>Ticker</th><th>Premarket (AM)</th><th>Close (4:00pm ET)</th><th>Read</th></tr>
+  <tr><td>NVDA</td><td class="down">-1.82%</td><td class="flat">+0.01% ($141.85)</td><td>Fully reversed — essentially flat</td></tr>
+  <tr><td>MU</td><td class="down">-4.08%</td><td class="down">-1.81% ($746.26)</td><td>Pared more than half the loss</td></tr>
+  <tr><td>CRWV</td><td class="down">-3.87%</td><td class="up">+1.30% ($57.79)</td><td>Fully reversed to green</td></tr>
+  <tr><td>NBIS</td><td class="down">-3.80%</td><td class="down">-1.38% ($93.86)</td><td>Pared more than half the loss</td></tr>
+  <tr><td>TSM</td><td class="down">-1.05%</td><td class="flat">-0.02% ($348.03)</td><td>Fully reversed — essentially flat</td></tr>
+  <tr><td>AVGO</td><td class="down">-0.40%</td><td class="up">+1.44% ($404.12)</td><td>Fully reversed to green</td></tr>
+  <tr><td>AMD</td><td class="flat">n/a</td><td class="up">+0.63% ($484.13)</td><td>Green, still no distinct catalyst</td></tr>
+  <tr><td>SPY</td><td class="flat">n/a</td><td class="down">-0.22% ($738.58)</td><td>Broad tape closed modestly red</td></tr>
+  <tr><td>QQQ</td><td class="flat">n/a</td><td class="down">-0.32% ($678.67)</td><td>Broad tape closed modestly red</td></tr>
+  <tr><td>USO</td><td class="flat">n/a</td><td class="down">-0.38% ($135.50)</td><td>Oil closed modestly red, no new catalyst</td></tr>
+</table>
+<p>No new dated catalyst was found for the reversal — the premarket narrative (Trump's chip-bill reversal, a recirculated stale OpenAI story) didn't get any new negative confirmation during the session; the complex simply clawed back most of its morning weakness. Worth noting as a live open question, not a confirmed pattern: today is the first session in a while where the narrower AI/chip complex outperformed the broad index, rather than lagging or leading it in the same direction.</p>
+
+<!-- ====================== AI ECOSYSTEM / CHIP BILL ====================== -->
+<h2>AI Ecosystem — Chip Bill Contracts Firm Further, Megaspeed Still Unresolved</h2>
+<div class="delta-callout"><strong>Delta since this morning:</strong> No new upstream report tonight (next scheduled Tuesday). Both chip-bill contracts moved slightly further toward automatic enactment.</div>
+<p><strong>AI analyst source:</strong> no newer report tonight — <code>research/2026/2026-12-28-update.md</code> (already reviewed this morning) remains the latest; the producer runs weekdays at 06:00 local, so Tuesday, December 29 is the next scheduled report.</p>
+<p>Direct re-fetch tonight shows both chip-bill contracts continuing this morning's trend: the veto market ticked to <strong>6% Yes (veto)</strong> (from 8% this morning), volume up to <strong>$490,984</strong> (+10.6% from $443,969); the sign-by-date contract's "not signed by Jan 8" rose to <strong>96.0%</strong> (from 94%), "signs Jan 1-8" fell to roughly 2-3% (from 3%), volume up to <strong>$129,928</strong> (+14%). Neither move is large enough alone to justify moving P063 further tonight — it holds at <strong>85%</strong> — but both continue to confirm, not undercut, this morning's reversal read.</p>
+<p><strong>Megaspeed's hearing outcome is still unknown tonight.</strong> The hearing was scheduled for 10am Singapore time in State Courts Court 4A. Direct fetch attempts on Channel News Asia and The Straits Times — the two outlets most likely to carry same-day Singapore court coverage — were both refused at the source level tonight. Mothership's only piece on this predates the hearing. This is an honest gap, not evidence of any particular outcome; worth trying search rather than direct fetch tomorrow morning.</p>
+<p>No change to P015 (DRAM/HBM undersupply, 95%) or P064 (SpaceX $250B Nvidia purchase, 40%). No distinct AMD catalyst found, despite AMD's green close tonight.</p>
+<div class="watchlist">
+  <ul>
+    <li>Megaspeed's actual hearing outcome — try search tomorrow, not direct site fetch</li>
+    <li>Whether the automatic-enactment path holds as January 2, 2027 approaches</li>
+    <li>A distinct AMD catalyst, still outstanding</li>
+  </ul>
+</div>
+
+<!-- ====================== IRAN ====================== -->
+<h2>Iran / Middle East Geopolitics — The "Quiet Beat" Framing Was Understating This</h2>
+<div class="delta-callout"><strong>Delta since this morning:</strong> Still no US confirmation or denial of Dec 21's specific claims (14th run) — but a broader search tonight surfaced real escalation this project's narrow daily query has been missing.</div>
+<p>Al Jazeera's own December 27 reporting (Malik Traina, from a boat in the Strait) states <strong>at least 27 seafarers have been killed since the US-Israeli war on Iran began</strong> — a cumulative casualty figure this project has never logged before. The same report says authorities along Oman's coast are tracking oil spills and pollution from damaged ships. December 26 reporting: a fifth tanker in two days caught fire after a naval-mine collision, per Iran's navy. <strong>Tonight, Trump posted on social media that Iran is in "its final period" and that the US has "total control" of the Strait of Hormuz</strong> — a sharp escalation in rhetoric from his recent "we'll see"-style framing elsewhere, though this is a boast about overall control, not a specific confirmation or denial of December 21's claimed mine strike and two downed drones. A separate Iranian claim of downing another US drone (distinct from December 21's) could not be verified tonight; a direct fetch of CENTCOM's press-release page was blocked at the source level, so no primary US statement could be checked either way.</p>
+<p><strong>Read:</strong> the one narrow metric this file has tracked for two weeks — has the US confirmed or denied Dec 21's specific claims — is still unresolved. But describing this beat as "no material change" has been misleading: casualties, continuing tanker strikes, and Trump's own escalatory rhetoric are all moving in the same direction. This is the same failure mode a December 17 correction on this beat already diagnosed once: a narrow, repeated query can report "quiet" indefinitely while the underlying situation moves. Tomorrow's morning run should search this beat broadly rather than just re-asking the same narrow question.</p>
+<div class="watchlist">
+  <ul>
+    <li>A primary-source read on Trump's post and any CENTCOM response to it</li>
+    <li>Whether the Iranian drone-downing claim referenced tonight is real and distinct from Dec 21's</li>
+    <li>US-side confirmation or denial of Dec 21's specific claims — now a fourteenth consecutive run open</li>
+  </ul>
+</div>
+
+<!-- ====================== PORTFOLIO ====================== -->
+<h2>Portfolio Tickers</h2>
+<div class="delta-callout"><strong>Delta since this morning:</strong> The complex closed mostly green, reversing premarket weakness; 299th consecutive zero-position trading day closes.</div>
+<p>NVDA, AVGO, AMD, CRWV, and TSM all closed flat-to-green tonight, reversing the morning's broad softness. MU and NBIS stayed red but pared their losses sharply (MU -1.81% vs. -4.08% premarket; NBIS -1.38% vs. -3.80%). No new AMZN or XLE company-specific news. No distinct AMD catalyst found despite its green close. Megaspeed's hearing outcome, still unknown, is the one real open item carrying into tomorrow for this complex.</p>
+<div class="watchlist">
+  <ul>
+    <li>Megaspeed's actual hearing outcome</li>
+    <li>A distinct AMD catalyst, still outstanding</li>
+    <li>Tuesday's Asia-session read-through on tonight's reversal</li>
+  </ul>
+</div>
+
+<!-- ====================== PRIVATE CREDIT ====================== -->
+<h2>Private Credit</h2>
+<div class="delta-callout"><strong>Delta since this morning:</strong> None.</div>
+<p>No material change. OWL, APO, and ARCC were not independently re-quoted tonight given the lighter evening scope; this morning's read stands. No new Blue Owl, Apollo, Ares Capital, or KKR news found. The KKR confirmation remains outstanding for a fifth-plus week.</p>
+<div class="watchlist">
+  <ul>
+    <li>A genuinely broad market-wide down session to test OWL/APO/ARCC co-movement with the index — still outstanding</li>
+    <li>A dated KKR confirmation — still outstanding across a fifth-plus week</li>
+  </ul>
+</div>
+
+<!-- ====================== POLYMARKET ====================== -->
+<h2>Polymarket Calibration</h2>
+<div class="delta-callout"><strong>Delta since this morning:</strong> Both chip-bill contracts firmed further toward automatic enactment on rising volume.</div>
+<table>
+  <tr><th>Market</th><th>This morning</th><th>Tonight</th><th>Read</th></tr>
+  <tr><td>Will Trump veto the chip export bill?</td><td>8% Yes / ~92-94% No, $443,969 vol</td><td class="flat">6% Yes / ~94% No, <strong>$490,984 vol (+10.6%)</strong></td><td>Veto odds ticked down modestly on continued rising volume.</td></tr>
+  <tr><td>When will Trump sign the bill?</td><td>"Not signed by Jan 8": 94% Yes; "Signs Jan 1-8": 3% Yes, $114K vol</td><td class="up">"Not signed by Jan 8": <strong>96.0%</strong>; "Signs Jan 1-8": ~2-3%, <strong>$129,928 vol (+14%)</strong></td><td>Continues, doesn't reverse, this morning's automatic-enactment signal.</td></tr>
+  <tr><td>US invades Iran before 2027</td><td>&lt;1% Yes, $85.89M vol</td><td class="flat">Not re-fetched tonight</td><td>Carried forward from this morning.</td></tr>
+  <tr><td>Strait of Hormuz traffic normal by Dec 31</td><td>&lt;1%/0% Yes, $19.94M vol</td><td class="flat">Not re-fetched tonight</td><td>Carried forward from this morning; essentially at the wire.</td></tr>
+</table>
+<p><strong>Read:</strong> neither chip-bill move tonight is large, but both continue in the same direction as this morning's reversal — sophisticated money keeps leaning toward automatic enactment around January 2, 2027 rather than a last-minute signature or veto. P063 holds at 85% pending that date actually arriving.</p>
+
+<!-- ====================== PUNCHLINE ====================== -->
+<div class="punchline-box">
+  <h3>Bottom Line / Portfolio Implication</h3>
+  <p>Tonight's real lesson is a process one, not a single dramatic fact. The morning's framing — broad chip-complex softness, not a snap-back — didn't survive the full session; the close shows the opposite pattern from several recent days, with the narrower AI complex actually outperforming the broad index. And the Iran beat's 13-run streak of "no material change" was technically true on the one narrow question this project keeps asking (has the US confirmed or denied Dec 21's claims) while missing a broader, genuinely worse picture underneath: cumulative casualties, continuing tanker strikes, and Trump's own escalatory "total control" rhetoric tonight. Neither thread resolves the standing questions it's attached to — Megaspeed's hearing outcome is still unknown, and the specific Dec 21 claims are still unconfirmed — but both are reminders to search broadly rather than repeat the same narrow query and call silence "quiet." Nothing tonight is a buy signal for the zero-position portfolio: AMD still has no catalyst, KKR confirmation is still outstanding, and the one real catalyst on the board (Megaspeed) remains unresolved. The zero-position posture held since the 39-day Iran war closes its 299th consecutive trading day unchanged.</p>
+</div>
+
+<!-- ====================== SOURCES ====================== -->
+<h2>Sources</h2>
+<div class="sources">
+  <p><strong>Market data (close):</strong> direct quote fetch at the 4:00pm ET close, December 28, 2026 (NVDA, MU, CRWV, NBIS, TSM, AVGO, AMD, SPY, QQQ, USO).</p>
+  <p><strong>Polymarket (direct fetches, tonight):</strong></p>
+  <ul>
+    <li><a href="https://polymarket.com/event/will-trump-veto-the-chip-export-bill">Will Trump veto the chip export bill?</a></li>
+    <li><a href="https://polymarket.com/event/when-will-trump-sign-the-chip-export-bill">When will Trump sign the chip export bill?</a></li>
+  </ul>
+  <p><strong>Megaspeed hearing (pre-hearing only — CNA and Straits Times direct fetches both refused tonight):</strong> <a href="https://mothership.sg/2026/12/megaspeed-to-be-charged/">Mothership</a>.</p>
+  <p><strong>Iran / Hormuz:</strong> <a href="https://www.aljazeera.com/video/newsfeed/2026/12/27/sailors-killed-and-oil-spills-mount-as-iran-war-engulfs-hormuz">Al Jazeera — sailors killed and oil spills mount</a> &middot; <a href="https://www.aljazeera.com/video/newsfeed/2026/12/26/iran-says-oil-tanker-ablaze-after-sea-mine-collision-in-hormuz">Al Jazeera — tanker ablaze after mine collision</a> &middot; <a href="https://www.aljazeera.com/news/liveblog/2026/12/28/iran-war-live-tehran-to-boost-defence-spending-claims-to-down-us-drone">Al Jazeera live blog, Dec 28 — Trump "total control" of Hormuz</a>.</p>
+</div>
+
+<div class="footer">
+  Daily news brief compiled December 28, 2026, ~17:30 PT &middot; Evening wrap &middot; Next run: Tuesday morning, December 29 (forward-looking, Megaspeed outcome, Iran follow-up) &middot; Chip bill's automatic-enactment deadline ~January 2, 2027
+</div>
+
+</div>
+
+</body>
+</html>
