@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daily News Brief — December 30, 2026 (Morning Brief)</title>
+<style>
+  :root {
+    --bg: #0b0e14;
+    --surface: #121820;
+    --surface2: #1a2230;
+    --border: #243044;
+    --text: #c8d3e0;
+    --text-dim: #6b7d93;
+    --heading: #e8edf3;
+    --accent: #4fc3f7;
+    --accent2: #81c784;
+    --warn: #ffb74d;
+    --danger: #ef5350;
+    --gold: #ffd54f;
+    --purple: #b39ddb;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'SF Pro Text', -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    font-size: 15px;
+  }
+  .header {
+    background: linear-gradient(135deg, #1a0a0a 0%, #0a1a2e 50%, #0a1a12 100%);
+    border-bottom: 1px solid var(--danger);
+    padding: 50px 40px 40px;
+    text-align: center;
+  }
+  .header .day-tag {
+    display: inline-block;
+    background: rgba(239,83,80,0.15);
+    border: 1px solid rgba(239,83,80,0.4);
+    color: var(--danger);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 4px 14px;
+    border-radius: 4px;
+    margin-bottom: 16px;
+  }
+  .header h1 {
+    font-size: 34px;
+    font-weight: 700;
+    color: var(--heading);
+    letter-spacing: -0.5px;
+    margin-bottom: 6px;
+  }
+  .header .subtitle {
+    font-size: 18px;
+    color: var(--warn);
+    font-weight: 400;
+  }
+  .header .subtitle-sub {
+    font-size: 13px;
+    color: var(--text-dim);
+    margin-top: 10px;
+    max-width: 720px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .container {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 40px;
+  }
+  h2 {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--heading);
+    margin: 48px 0 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+  }
+  h2:first-child { margin-top: 0; }
+  h3 {
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--accent);
+    margin: 28px 0 12px;
+  }
+  p { margin-bottom: 14px; }
+  strong { color: var(--heading); }
+  em { color: var(--accent); font-style: italic; }
+  ul, ol { margin: 0 0 14px 22px; }
+  li { margin-bottom: 6px; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+    margin: 16px 0;
+  }
+  table th {
+    text-align: left;
+    padding: 10px 14px;
+    background: var(--surface2);
+    color: var(--text-dim);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 600;
+    border-bottom: 1px solid var(--border);
+  }
+  table td {
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  table tr:last-child td { border-bottom: none; }
+  table td:first-child {
+    font-weight: 700;
+    color: var(--heading);
+  }
+  .badge {
+    display: inline-block;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    padding: 2px 7px;
+    border-radius: 3px;
+    margin-left: 6px;
+    vertical-align: middle;
+    text-transform: uppercase;
+  }
+  .badge-red { background: var(--danger); color: #fff; }
+  .badge-green { background: var(--accent2); color: var(--bg); }
+  .badge-blue { background: var(--accent); color: var(--bg); }
+  .badge-yellow { background: var(--warn); color: var(--bg); }
+  .badge-purple { background: var(--purple); color: var(--bg); }
+  .tldr-box {
+    background: linear-gradient(135deg, rgba(239,83,80,0.1), rgba(79,195,247,0.05));
+    border: 2px solid var(--danger);
+    border-radius: 10px;
+    padding: 24px 28px;
+    margin: 24px 0 32px;
+  }
+  .tldr-box h3 {
+    color: var(--danger);
+    margin-top: 0;
+    font-size: 15px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+  .delta-callout {
+    background: var(--surface2);
+    border-left: 3px solid var(--accent);
+    border-radius: 0 6px 6px 0;
+    padding: 12px 18px;
+    margin: 16px 0 20px;
+    font-size: 13.5px;
+    color: var(--text-dim);
+  }
+  .delta-callout strong { color: var(--accent); }
+  .correction-box {
+    background: rgba(239,83,80,0.08);
+    border: 2px solid var(--danger);
+    border-radius: 10px;
+    padding: 22px 26px;
+    margin: 20px 0;
+  }
+  .correction-box h3 {
+    color: var(--danger);
+    margin-top: 0;
+    font-size: 14px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  .movers-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 22px 26px;
+    margin: 20px 0;
+  }
+  .quote-box {
+    background: var(--surface);
+    border-left: 3px solid var(--accent);
+    padding: 16px 22px;
+    margin: 16px 0;
+    font-style: italic;
+    color: var(--text);
+    border-radius: 0 6px 6px 0;
+  }
+  .quote-box .src {
+    display: block;
+    margin-top: 8px;
+    font-style: normal;
+    font-size: 12px;
+    color: var(--text-dim);
+  }
+  .honest-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--purple);
+    border-radius: 8px;
+    padding: 22px 26px;
+    margin: 24px 0;
+  }
+  .honest-box h3 {
+    color: var(--purple);
+    margin-top: 0;
+    margin-bottom: 14px;
+  }
+  .honest-box ol { margin-left: 20px; }
+  .honest-box ol li { margin-bottom: 12px; }
+  .punchline-box {
+    background: linear-gradient(135deg, rgba(239,83,80,0.08), rgba(79,195,247,0.05));
+    border: 2px solid rgba(239,83,80,0.3);
+    border-radius: 10px;
+    padding: 28px;
+    margin: 32px 0;
+    text-align: center;
+  }
+  .punchline-box h3 {
+    color: var(--danger);
+    font-size: 18px;
+    margin-top: 0;
+    margin-bottom: 14px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+  .punchline-box p {
+    font-size: 15.5px;
+    line-height: 1.8;
+    max-width: 760px;
+    margin: 0 auto 10px;
+    color: var(--text);
+  }
+  .watchlist {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 18px 24px;
+    margin: 20px 0;
+  }
+  .watchlist ul { margin-left: 20px; }
+  .watchlist ul li { margin-bottom: 8px; font-size: 14px; }
+  .sources { font-size: 12.5px; color: var(--text-dim); }
+  .sources a { color: var(--accent); text-decoration: none; }
+  .sources a:hover { text-decoration: underline; }
+  .footer {
+    border-top: 1px solid var(--border);
+    margin-top: 50px;
+    padding-top: 20px;
+    color: var(--text-dim);
+    font-size: 12px;
+    text-align: center;
+  }
+  .up { color: var(--accent2); }
+  .down { color: var(--danger); }
+  .flat { color: var(--text-dim); }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="day-tag">Morning Brief &middot; Day 306</div>
+  <h1>Daily News Brief — December 30, 2026 — Morning Brief</h1>
+  <div class="subtitle">Broadcom confirmed as Oracle's $15.7B lender for OpenAI's own chips — the sharpest circular-financing data point yet</div>
+  <div class="subtitle-sub">Run: ~07:30 PT &middot; Day 306, Wednesday &middot; Fed minutes (Dec 8-9 meeting) drop at 2pm ET today &middot; Google discloses Gemini source-code theft &middot; SK Hynix files new $6.94B ASML DUV order &middot; Last night's broad AI/semi selloff is bouncing back this morning &middot; Zero positions held since the 39-day Iran war &mdash; portfolio still waiting, now 301 consecutive trading days</div>
+</div>
+
+<div class="container">
+
+<!-- ====================== TL;DR ====================== -->
+<div class="tldr-box">
+  <h3>TL;DR — What changed and why it matters</h3>
+  <ul>
+    <li><strong>Broadcom — not NVIDIA — is confirmed as the lender behind Oracle's up-to-$15.7B facility to buy OpenAI's own Jalapeño inference chips</strong> (Reuters via The Information, cross-referencing Oracle's and Broadcom's own filings, neither of which named the counterparty itself). Fixed 5.5% rate, draws through March 2029; Oracle could own the chips and lease them back to OpenAI. Broadcom co-designed Jalapeño with OpenAI — so the chip's co-designer is now financing the chip's buyer, who may lease it back to the chip's own co-designer/end-customer. The sharpest circular-financing structure logged on this project's watch list to date.</li>
+    <li><strong>Google disclosed a Christmas-week theft of Gemini model source code</strong> — a compromised employee credential, a cloud testing environment, two models' code copied. No evidence yet of stolen weights, customer data, or insider involvement; FBI reportedly investigating. First disclosed code-theft incident of this scale at a frontier lab this cycle.</li>
+    <li><strong>SK Hynix filed a new, separate ~$6.94B ASML DUV lithography order</strong>, distinct from March's EUV order — combined 2026 ASML commitments now ~21 trillion won. Reinforcing, not new, evidence for the memory-undersupply thesis (already at its 95% ceiling).</li>
+    <li><strong>Last night's broad, unexplained AI/semi selloff (MU -4.93%, no catalyst found) is bouncing back this morning</strong> — NVDA, AVGO, TSM, MU, CRWV, and NBIS are all green premarket. <strong>Today's real catalyst is still ahead: Fed minutes from the December 8-9 hike meeting release at 2:00pm ET / 11:00am PT.</strong></li>
+    <li><strong>No material change on Iran</strong> — still no US confirmation or denial of Dec 21's claims (17th consecutive run); Polymarket's invasion and Hormuz-traffic contracts are flat and effectively already decided. The one real mover: Polymarket's chip-bill veto market ticked up to 9% Yes (from 6%), on higher volume — still a minority outcome, automatic enactment remains the base case.</li>
+  </ul>
+</div>
+
+<!-- ====================== IRAN / GEOPOLITICS ====================== -->
+<h2>Iran / Middle East Geopolitics — No Material Change</h2>
+<div class="delta-callout"><strong>Delta since last night:</strong> None. Still no US confirm/deny of Dec 21's claims; no new Hormuz incident; Polymarket flat.</div>
+<p>A dedicated search this morning for further Trump or Iranian statements linking the Cuba strike (Dec 28) and the Iran war found nothing beyond what last night already logged, and no new UKMTO-confirmed Hormuz incident was found dated December 29-30. <strong>US-side confirmation or denial of December 21's Iranian claims (a mine strike east of the Strait, two downed US drones) remains open for a seventeenth consecutive run.</strong></p>
+<p>Polymarket, directly re-fetched this morning: <strong>"Will the US invade Iran before 2027?"</strong> holds at <strong>&lt;1% Yes, $86,442,461 volume</strong> (up modestly from last night's $86.38M) — the same stalemate pricing this contract has shown for weeks. <strong>"Strait of Hormuz traffic normal by December 31?"</strong> holds at <strong>&lt;1% Yes, $19,943,137 volume</strong> — this contract now resolves within roughly 24 hours (January 1, 2027, 04:59 UTC) and is for practical purposes already decided No, with no late repricing as the window closes.</p>
+<p><strong>Read:</strong> a genuinely quiet 24 hours on this beat. Neither the standing confirm/deny gap nor the Hormuz-traffic contract's imminent resolution has moved — worth noting plainly rather than padding with restated background.</p>
+<div class="watchlist">
+  <ul>
+    <li>US-side confirmation or denial of Dec 21's claims — now 17+ runs open</li>
+    <li>The Hormuz-traffic contract's actual resolution in the next day</li>
+    <li>Any explicit Cuba-Iran linkage in further statements</li>
+  </ul>
+</div>
+
+<!-- ====================== AI ECOSYSTEM ====================== -->
+<h2>AI Ecosystem — A Circular-Financing Data Point, a Security Breach, and a Capacity Order</h2>
+<div class="delta-callout"><strong>Delta since last night:</strong> Three genuine new facts — the Broadcom/Oracle/OpenAI financing disclosure, Google's Gemini code-theft disclosure, and SK Hynix's new ASML DUV order. Chip-bill veto odds ticked up modestly on Polymarket.</div>
+<p><strong>AI analyst source reviewed:</strong> <code>research/2026/2026-12-30-update.md</code> (report date 2026-12-30) — today's scheduled weekday report, on time, read in full.</p>
+<p><strong>Broadcom is confirmed as the lender behind Oracle's up-to-$15.7B credit facility to buy OpenAI's own Jalapeño inference chip.</strong> Reuters, via The Information, identified Broadcom by cross-referencing Oracle's and Broadcom's own disclosures — Oracle's quarterly filing disclosed the facility without naming the lender; Broadcom's annual report separately disclosed a loan of the same size tied to "a customer's AI rack purchases," also without naming the counterparty — but the matching size and timing let reporters connect the two. Terms: a fixed 5.5% annual rate, draws available through March 29, 2029. Under the structure, Oracle could own the chips outright and lease them to OpenAI, and total chip purchases could ultimately exceed the loan amount. OpenAI and Broadcom unveiled Jalapeño, OpenAI's first custom inference chip, in June 2026; OpenAI has separately committed to buy roughly $300B of Oracle compute capacity over about five years. <strong>This is the sharpest circular-financing structure logged on this project's watch list to date</strong> — the chip's co-designer is financing the chip's buyer, who may lease the chips back to the chip's own co-designer/end-customer. It's additive to, not a repeat of, the already-tracked Broadcom/Anthropic SPV structure and the NVIDIA/Nscale and NVIDIA/Amazon extended-payment-terms items. Oracle's total debt was reported at roughly $134.9B as of November 30.</p>
+<p><strong>Google disclosed on December 29 that an intruder copied source code for two Gemini models</strong> (reported as "Gemini 4 Hydrogen" and "Gemini 4 Carbon") after gaining access to a separate cloud testing environment via a compromised employee credential, over Christmas week. Google says it has found no evidence of model tampering, insider involvement, or access to customer, user, or training data, and has not said whether model weights — as opposed to serving/code artifacts — were also taken; recreating either model from the stolen code alone would reportedly be "hard." The Financial Times reports the FBI is investigating and that Google referred the breach to law enforcement. <strong>This is the first disclosed code-theft incident of this scale at a frontier AI lab this cycle</strong> — a genuine new entry on the AI-security/moat-erosion axis, two-sided: a real competitive/IP risk for Google, but the disclosed scope (code, not confirmed weights; no customer data) is narrower than a worst case.</p>
+<p><strong>SK Hynix disclosed a new, separate ~$6.94B (€6.53B) order for ASML deep ultraviolet (DUV) lithography equipment</strong>, with deliveries running through the end of 2028 — distinct from the ~$7.97B EUV order SK Hynix disclosed in March 2026. Combined, SK Hynix's 2026 ASML lithography commitments now total roughly 21 trillion won. A material, primary-sourced capacity commitment, reinforcing (not newly moving, since it's already at its ceiling) the memory-undersupply thesis.</p>
+<p><strong>Chip bill:</strong> no new Trump statement; automatic enactment remains on track for on/around January 1-2, 2027 (this project's P063 holds at 85%). Polymarket's veto-odds market ticked up — <strong>9% Yes (veto), $658,988 volume</strong>, up from the prior 6% Yes / $490,984 read — the first meaningful move on this contract in several reads, though not large enough alone to change the calibration, since automatic enactment via the lapsed-signature clock stays the base case regardless of veto odds specifically. <strong>No distinct AMD catalyst found again</strong> — the gap now extends across many consecutive sessions.</p>
+<div class="watchlist">
+  <ul>
+    <li>Whether the chip bill's automatic-enactment clock actually lapses as expected around Jan 1-2</li>
+    <li>Follow-up on Google's Gemini code-theft investigation (FBI scope, whether weights were touched)</li>
+    <li>A distinct AMD catalyst, still outstanding</li>
+  </ul>
+</div>
+
+<!-- ====================== MARKETS ====================== -->
+<h2>Markets / Macro — Overnight Bounce-Back, Fed Minutes Still Ahead</h2>
+<div class="delta-callout"><strong>Delta since last night:</strong> Last night's unexplained broad AI/semi selloff is reversing this morning. The Fed releases minutes from the Dec 8-9 hike meeting at 2:00pm ET today — the real scheduled catalyst, not yet resolved.</div>
+<p>Live IBKR reads this morning: <strong>SPY $735.80 (-0.06%)</strong>, <strong>QQQ $676.64 (+0.28%)</strong>, <strong>VIX $15.50 (-0.32%)</strong> — essentially flat and calm, not extending last night's risk-off close (SPY -0.40%, QQQ -0.72%). <strong>GLD $325.42 (+0.36%)</strong>. <strong>USO $130.08 (-2.29%)</strong> — oil extending its decline, with no dated catalyst found (consistent with iran.md's own no-new-incident read). <strong>XLE $62.79 (-0.51%)</strong>. Per the upstream AI analyst's premarket read, the AI/semi complex itself is broadly green (detail in the Portfolio Tickers section below) — a genuine reversal of, not a continuation of, last night's selloff, which never got an explained cause.</p>
+<p><strong>The Federal Reserve releases minutes from the December 8-9 FOMC meeting — the one that hiked to 4.00-4.25% with more hikes signaled into 2027 — today at 2:00pm ET / 11:00am PT</strong>, confirmed via the Fed's own published calendar. This is the first look at how divided the committee actually was on continuing to hike, and it's the most substantive scheduled catalyst on this beat today; nothing to report yet since it hasn't happened at the time of this morning's run.</p>
+<p>Bitcoin: last confirmed print ~$48,270 (December 28, secondary-sourced), with a reported dip to ~$47,700 around the Cuba-strike news; no fresher dated print found this morning — consistent with, not a change from, the standing ~$48-49K band.</p>
+<div class="watchlist">
+  <ul>
+    <li>Today's 2pm ET Fed minutes and the market's reaction</li>
+    <li>Whether this morning's AI/semi bounce holds through the close</li>
+    <li>A distinct AMD catalyst</li>
+  </ul>
+</div>
+
+<!-- ====================== PORTFOLIO ====================== -->
+<h2>Portfolio Tickers</h2>
+<div class="delta-callout"><strong>Delta since last night:</strong> Broad bounce-back from last night's selloff. AVGO has genuine, material news (the Jalapeño financing story). NBIS's underlying OpenRouter demand data keeps deteriorating even as its stock is up.</div>
+<p>Per the upstream analyst's premarket read, last night's broad AI/semi selloff (NVDA -1.66%, MU -4.93%, CRWV -2.92%, NBIS -3.26%, TSM -1.50%, AMD -1.73%) is reversing this morning: <strong>NVDA +0.82%, AVGO +1.24%, TSM (ADR) +2.24%, MU +0.94%, CRWV +1.74%, NBIS +1.56%, AMZN +0.34%</strong>.</p>
+<p><strong>AVGO is today's one name with genuine, material company-specific news</strong> — Broadcom is confirmed as the $15.7B lender behind Oracle's purchase of OpenAI's own Jalapeño chips (full detail above) — a new circular-financing data point that's bearish-leaning for the sector's financing-fragility thread even though AVGO's own stock is up on it this morning.</p>
+<p><strong>NBIS has no stock-moving news today, but its underlying demand data keeps deteriorating</strong>: the upstream analyst's OpenRouter tracking shows Nebius's channel-token volume has collapsed further to 68.8B/day (7-day average), down 72.0% week-over-week — a third straight day at near-total stop on the latest complete day. This is OpenRouter-channel activity only, not confirmed total Nebius cloud demand or revenue, but it's a standing bear-case data point the market isn't pricing this morning (NBIS is up +1.56% premarket regardless).</p>
+<p><strong>No distinct AMD catalyst found again</strong> — the gap now extends across many consecutive sessions. No new AMZN, TSM, MU, or XLE company-specific news beyond the bounce-back and yesterday's already-logged CXMT story.</p>
+<div class="watchlist">
+  <ul>
+    <li>Whether this morning's bounce holds through the close</li>
+    <li>A distinct AMD catalyst, still outstanding</li>
+    <li>Whether NBIS's OpenRouter collapse ever shows up in its own price</li>
+  </ul>
+</div>
+
+<!-- ====================== PRIVATE CREDIT ====================== -->
+<h2>Private Credit</h2>
+<div class="delta-callout"><strong>Delta since last night:</strong> None material. Today's live reads are modestly weaker than the broad tape, not amplified.</div>
+<p>Live IBKR reads this morning: <strong>OWL $9.45 (-0.94%)</strong>, <strong>APO $116.08 (-0.58%)</strong>, <strong>ARCC $18.10 (-0.82%)</strong> — modestly worse than SPY (-0.06%) and QQQ (+0.28%) this morning, but nowhere near the kind of amplified stress last night's genuinely broad down-session tested for and didn't find. No new Blue Owl, Apollo, Ares Capital, or KKR news found dated December 29-30. <strong>The KKR global-head-of-private-credit-exit report remains unconfirmed to any specific date, now a seventh consecutive week outstanding.</strong></p>
+<div class="watchlist">
+  <ul>
+    <li>A dated KKR confirmation — still outstanding across a seventh week</li>
+    <li>Continued tracking of OWL/APO/ARCC co-movement with the broader tape</li>
+  </ul>
+</div>
+
+<!-- ====================== POLYMARKET ====================== -->
+<h2>Polymarket Calibration</h2>
+<div class="delta-callout"><strong>Delta since last night:</strong> Iran-adjacent contracts flat. The chip-bill veto market is the one real mover — up to 9% Yes from 6%, on meaningfully higher volume.</div>
+<table>
+  <tr><th>Market</th><th>Last night (Dec 29)</th><th>This morning (Dec 30)</th><th>Read</th></tr>
+  <tr><td>US invades Iran before 2027</td><td>&lt;1% Yes, $86.38M vol</td><td class="flat">&lt;1% Yes, <strong>$86.44M vol</strong></td><td>Flat; same stalemate pricing.</td></tr>
+  <tr><td>Strait of Hormuz traffic normal by Dec 31</td><td>Not re-fetched — carried forward</td><td class="flat">&lt;1% Yes, <strong>$19.94M vol</strong></td><td>Effectively already decided No; resolves within ~24 hours.</td></tr>
+  <tr><td>Will Trump veto the chip export bill?</td><td>6% Yes (veto), $490,984 vol</td><td class="up">9% Yes (veto), <strong>$658,988 vol</strong></td><td>A real tick higher in price and volume — the first meaningful move on this contract in several reads. Still a minority outcome; automatic enactment remains the base case regardless of veto odds specifically.</td></tr>
+</table>
+<p><strong>Read:</strong> both Iran-adjacent contracts remain exactly where they've sat for weeks. The chip-bill veto market's move is worth flagging rather than ignoring as noise — it's the first time in several consecutive reads this specific contract has moved by more than a point, and it's moved in the direction of slightly more veto risk, not less. Worth re-checking tonight to see whether it extends or reverts.</p>
+
+<!-- ====================== PUNCHLINE ====================== -->
+<div class="punchline-box">
+  <h3>Bottom Line / Portfolio Implication</h3>
+  <p>Today's genuine edge is the Broadcom/Oracle/OpenAI financing disclosure — a concrete, primary-sourced instance of the circular-financing pattern this project has tracked informally for weeks (Broadcom/Anthropic's SPV, NVIDIA's extended terms to Nscale and Amazon), now showing up as the chip's own co-designer financing the chip's buyer. It doesn't resolve the debate over whether AI infrastructure spending is self-reinforcing or self-dealing, but it's the sharpest single data point yet for the bear case that these financing structures are getting more circular, not less, as the cycle matures. Google's Gemini code theft opens a new axis — AI-security/moat-erosion — worth tracking going forward, though the disclosed scope so far (code, not confirmed weights, no customer data) is narrower than a worst case. Nothing today is a buy signal for the zero-position portfolio: AMD still has no catalyst, KKR confirmation is still outstanding across seven weeks, and last night's AI/semi selloff reversing by morning with no explained cause on either side is a reminder not to over-read single-session moves without a confirmed catalyst. The real test of the day is still ahead — the Fed's 2pm ET minutes release, which will say more about the path of rates into 2027 than anything that happened overnight. The zero-position posture held since the 39-day Iran war extends to its 301st consecutive trading day, unchanged.</p>
+</div>
+
+<!-- ====================== SOURCES ====================== -->
+<h2>Sources</h2>
+<div class="sources">
+  <p><strong>Broadcom / Oracle / OpenAI financing:</strong> <a href="https://www.marketscreener.com/news/oracle-borrowing-up-to-16-billion-to-buy-openai-s-jalape-o-chips-the-information-reports-ce7959d8dc8dff24">Reuters via MarketScreener</a> &middot; <a href="https://stockanalysis.com/news/oracle-broadcom-loan-openai-jalapeno-chips/">StockAnalysis</a>.</p>
+  <p><strong>Google Gemini code theft:</strong> <a href="https://www.nbcnews.com/tech/tech-news/google-says-hacker-stole-code-two-gemini-ai-models-data-breach-rcna616960">NBC News</a> &middot; <a href="https://decrypt.co/385781/fbi-investigates-hack-stole-code-google-most-powerful-ai-model">Decrypt</a>.</p>
+  <p><strong>SK Hynix ASML DUV order:</strong> <a href="https://en.sedaily.com/business/2026/12/30/sk-hynix-adds-93-trillion-won-in-duv-lithography-tools">Seoul Economic Daily</a> &middot; <a href="https://stockanalysis.com/news/sk-hynix-asml-duv-scanner-order/">StockAnalysis</a>.</p>
+  <p><strong>Chip export bill, automatic enactment:</strong> <a href="https://stockanalysis.com/news/trump-lets-chip-export-bill-become-law/">StockAnalysis — Trump lets chip bill become law</a> &middot; <a href="https://aljazeera.com/news/2026/12/28/trump-refuses-to-sign-us-congresss-effort-to-restrict-chip-sales-to-china">Al Jazeera</a>.</p>
+  <p><strong>Fed minutes schedule:</strong> <a href="https://www.federalreserve.gov/newsevents/2026-december.htm">Federal Reserve — December 2026 calendar</a>.</p>
+  <p><strong>Polymarket (direct fetches, this morning):</strong> <a href="https://polymarket.com/event/will-the-us-invade-iran-before-2027">Will the US invade Iran before 2027?</a> &middot; <a href="https://polymarket.com/event/strait-of-hormuz-traffic-returns-to-normal-by-december-31">Strait of Hormuz traffic returns to normal by December 31?</a> &middot; <a href="https://polymarket.com/event/will-trump-veto-the-chip-export-bill">Will Trump veto the chip export bill?</a>.</p>
+  <p><strong>AI ecosystem:</strong> upstream AI-ecosystem-analyst premarket brief, <code>research/2026/2026-12-30-update.md</code> (not independently re-published; synthesized above).</p>
+</div>
+
+<div class="footer">
+  Daily news brief compiled December 30, 2026, ~07:30 PT &middot; Morning brief &middot; Next run: Wednesday evening, December 30 (Fed minutes reaction, AMD catalyst check, KKR confirmation check) &middot; Chip bill's automatic-enactment deadline ~January 1-2, 2027 &middot; Fed minutes release: today, 2:00pm ET
+</div>
+
+</div>
+
+</body>
+</html>
