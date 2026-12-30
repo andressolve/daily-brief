@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daily News Brief — December 29, 2026 (Evening Wrap)</title>
+<style>
+  :root {
+    --bg: #0b0e14;
+    --surface: #121820;
+    --surface2: #1a2230;
+    --border: #243044;
+    --text: #c8d3e0;
+    --text-dim: #6b7d93;
+    --heading: #e8edf3;
+    --accent: #4fc3f7;
+    --accent2: #81c784;
+    --warn: #ffb74d;
+    --danger: #ef5350;
+    --gold: #ffd54f;
+    --purple: #b39ddb;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'SF Pro Text', -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    font-size: 15px;
+  }
+  .header {
+    background: linear-gradient(135deg, #1a0a0a 0%, #0a1a2e 50%, #0a1a12 100%);
+    border-bottom: 1px solid var(--danger);
+    padding: 50px 40px 40px;
+    text-align: center;
+  }
+  .header .day-tag {
+    display: inline-block;
+    background: rgba(239,83,80,0.15);
+    border: 1px solid rgba(239,83,80,0.4);
+    color: var(--danger);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 4px 14px;
+    border-radius: 4px;
+    margin-bottom: 16px;
+  }
+  .header h1 {
+    font-size: 34px;
+    font-weight: 700;
+    color: var(--heading);
+    letter-spacing: -0.5px;
+    margin-bottom: 6px;
+  }
+  .header .subtitle {
+    font-size: 18px;
+    color: var(--warn);
+    font-weight: 400;
+  }
+  .header .subtitle-sub {
+    font-size: 13px;
+    color: var(--text-dim);
+    margin-top: 10px;
+    max-width: 720px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .container {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 40px;
+  }
+  h2 {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--heading);
+    margin: 48px 0 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+  }
+  h2:first-child { margin-top: 0; }
+  h3 {
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--accent);
+    margin: 28px 0 12px;
+  }
+  p { margin-bottom: 14px; }
+  strong { color: var(--heading); }
+  em { color: var(--accent); font-style: italic; }
+  ul, ol { margin: 0 0 14px 22px; }
+  li { margin-bottom: 6px; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+    margin: 16px 0;
+  }
+  table th {
+    text-align: left;
+    padding: 10px 14px;
+    background: var(--surface2);
+    color: var(--text-dim);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 600;
+    border-bottom: 1px solid var(--border);
+  }
+  table td {
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  table tr:last-child td { border-bottom: none; }
+  table td:first-child {
+    font-weight: 700;
+    color: var(--heading);
+  }
+  .badge {
+    display: inline-block;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    padding: 2px 7px;
+    border-radius: 3px;
+    margin-left: 6px;
+    vertical-align: middle;
+    text-transform: uppercase;
+  }
+  .badge-red { background: var(--danger); color: #fff; }
+  .badge-green { background: var(--accent2); color: var(--bg); }
+  .badge-blue { background: var(--accent); color: var(--bg); }
+  .badge-yellow { background: var(--warn); color: var(--bg); }
+  .badge-purple { background: var(--purple); color: var(--bg); }
+  .tldr-box {
+    background: linear-gradient(135deg, rgba(239,83,80,0.1), rgba(79,195,247,0.05));
+    border: 2px solid var(--danger);
+    border-radius: 10px;
+    padding: 24px 28px;
+    margin: 24px 0 32px;
+  }
+  .tldr-box h3 {
+    color: var(--danger);
+    margin-top: 0;
+    font-size: 15px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+  .delta-callout {
+    background: var(--surface2);
+    border-left: 3px solid var(--accent);
+    border-radius: 0 6px 6px 0;
+    padding: 12px 18px;
+    margin: 16px 0 20px;
+    font-size: 13.5px;
+    color: var(--text-dim);
+  }
+  .delta-callout strong { color: var(--accent); }
+  .correction-box {
+    background: rgba(239,83,80,0.08);
+    border: 2px solid var(--danger);
+    border-radius: 10px;
+    padding: 22px 26px;
+    margin: 20px 0;
+  }
+  .correction-box h3 {
+    color: var(--danger);
+    margin-top: 0;
+    font-size: 14px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  .movers-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 22px 26px;
+    margin: 20px 0;
+  }
+  .quote-box {
+    background: var(--surface);
+    border-left: 3px solid var(--accent);
+    padding: 16px 22px;
+    margin: 16px 0;
+    font-style: italic;
+    color: var(--text);
+    border-radius: 0 6px 6px 0;
+  }
+  .quote-box .src {
+    display: block;
+    margin-top: 8px;
+    font-style: normal;
+    font-size: 12px;
+    color: var(--text-dim);
+  }
+  .honest-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--purple);
+    border-radius: 8px;
+    padding: 22px 26px;
+    margin: 24px 0;
+  }
+  .honest-box h3 {
+    color: var(--purple);
+    margin-top: 0;
+    margin-bottom: 14px;
+  }
+  .honest-box ol { margin-left: 20px; }
+  .honest-box ol li { margin-bottom: 12px; }
+  .punchline-box {
+    background: linear-gradient(135deg, rgba(239,83,80,0.08), rgba(79,195,247,0.05));
+    border: 2px solid rgba(239,83,80,0.3);
+    border-radius: 10px;
+    padding: 28px;
+    margin: 32px 0;
+    text-align: center;
+  }
+  .punchline-box h3 {
+    color: var(--danger);
+    font-size: 18px;
+    margin-top: 0;
+    margin-bottom: 14px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+  .punchline-box p {
+    font-size: 15.5px;
+    line-height: 1.8;
+    max-width: 760px;
+    margin: 0 auto 10px;
+    color: var(--text);
+  }
+  .watchlist {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 18px 24px;
+    margin: 20px 0;
+  }
+  .watchlist ul { margin-left: 20px; }
+  .watchlist ul li { margin-bottom: 8px; font-size: 14px; }
+  .sources { font-size: 12.5px; color: var(--text-dim); }
+  .sources a { color: var(--accent); text-decoration: none; }
+  .sources a:hover { text-decoration: underline; }
+  .footer {
+    border-top: 1px solid var(--border);
+    margin-top: 50px;
+    padding-top: 20px;
+    color: var(--text-dim);
+    font-size: 12px;
+    text-align: center;
+  }
+  .up { color: var(--accent2); }
+  .down { color: var(--danger); }
+  .flat { color: var(--text-dim); }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="day-tag">Evening Wrap &middot; Day 305</div>
+  <h1>Daily News Brief — December 29, 2026 — Evening Wrap</h1>
+  <div class="subtitle">Live quotes came back tonight, and they overturn this morning's "quiet" read: a broad risk-off close led by Micron's nearly 5% drop.</div>
+  <div class="subtitle-sub">Run: ~17:15 PT &middot; Day 305, Tuesday &middot; IBKR connector restored, confirmed closing quotes ~16:10 PT &middot; SPY -0.40%, QQQ -0.72%, AI/semi complex broadly red (NVDA -1.66%, MU -4.93%) &middot; No confirmed single catalyst found for the deepening selloff &middot; Private credit (OWL/APO/ARCC) held up relative to the tape on today's long-awaited broad down session &middot; Zero positions held since the 39-day Iran war &mdash; 300th consecutive day closes</div>
+</div>
+
+<div class="container">
+
+<!-- ====================== TL;DR ====================== -->
+<div class="tldr-box">
+  <h3>TL;DR — What changed and why it matters</h3>
+  <ul>
+    <li><strong>Live market-quote access came back tonight</strong> (IBKR restored, confirmed via direct price snapshots at ~16:10 PT, essentially the close) — the first independently-verified close of the week, and it overturns this morning's "quiet, mixed" premarket framing.</li>
+    <li><strong>Today was a broad risk-off session.</strong> SPY -0.40%, QQQ -0.72%, VIX +0.78% (still a low absolute level). The AI/semiconductor complex led the downside and deepened through the day rather than fading: NVDA -1.66%, <strong>MU -4.93%</strong> (the day's biggest single-name move, worsening sharply from premarket's -0.90%), CRWV -2.92%, NBIS -3.26%, TSM -1.50%, AMD -1.73%; AMZN essentially flat.</li>
+    <li><strong>No confirmed single catalyst found.</strong> Targeted searches for a Micron-specific story or a dated market-wrap piece came back thin and mostly resolved to already-logged mid-December coverage, not anything dated today. Reporting the confirmed price action honestly rather than forcing a narrative onto it.</li>
+    <li><strong>A genuine positive: today supplied the private-credit stress test this project has wanted for six weeks.</strong> OWL -0.31%, APO -1.04%, ARCC -0.87% — all roughly in line with SPY, far better than the AI/semi complex. No sign of amplified redemption-stack stress in today's price action.</li>
+    <li>Iran's invasion-odds Polymarket contract re-fetched: still &lt;1% Yes, $86.38M volume, essentially flat. No US confirm/deny of Dec 21's claims — now a sixteenth consecutive run. No distinct AMD catalyst; no dated KKR confirmation, still a sixth week outstanding. Fed minutes tomorrow are the next scheduled macro catalyst.</li>
+  </ul>
+</div>
+
+<!-- ====================== MARKETS (LEAD TONIGHT) ====================== -->
+<h2>Markets / Macro — Live Quotes Restored, and the Tape Was Red</h2>
+<div class="delta-callout"><strong>Morning → Evening:</strong> this morning's "quiet, mixed" premarket read (sourced from the upstream analyst, since IBKR was down) gives way tonight to a confirmed, broad-based down close.</div>
+<div class="movers-box">
+<table>
+  <tr><th>Ticker</th><th>Premarket (AM)</th><th>Confirmed close (PM)</th></tr>
+  <tr><td>SPY</td><td class="flat">n/a</td><td class="down">-0.40% ($735.65)</td></tr>
+  <tr><td>QQQ</td><td class="flat">n/a</td><td class="down">-0.72% ($673.75)</td></tr>
+  <tr><td>VIX</td><td class="flat">n/a</td><td class="up">+0.78% ($15.55)</td></tr>
+  <tr><td>NVDA</td><td class="up">+0.11%</td><td class="down">-1.66% ($139.50)</td></tr>
+  <tr><td>MU</td><td class="down">-0.90%</td><td class="down">-4.93% ($709.50)</td></tr>
+  <tr><td>CRWV</td><td class="up">+0.89%</td><td class="down">-2.92% ($56.10)</td></tr>
+  <tr><td>NBIS</td><td class="down">-0.33%</td><td class="down">-3.26% ($90.80)</td></tr>
+  <tr><td>TSM</td><td class="flat">n/a</td><td class="down">-1.50% ($342.80)</td></tr>
+  <tr><td>AMD</td><td class="flat">n/a</td><td class="down">-1.73% ($475.75)</td></tr>
+  <tr><td>AMZN</td><td class="down">-0.26%</td><td class="flat">-0.01% ($274.02)</td></tr>
+  <tr><td>GLD</td><td class="flat">n/a</td><td class="down">-1.46% ($324.22)</td></tr>
+  <tr><td>USO</td><td class="flat">n/a</td><td class="down">-2.07% ($132.70)</td></tr>
+  <tr><td>XLE</td><td class="flat">n/a</td><td class="up">+1.30% ($63.11)</td></tr>
+</table>
+</div>
+<p>Every AI/semiconductor name sold off harder through the day than its premarket read suggested, and Micron's slide deepened sharply rather than stabilizing. Multiple targeted searches tonight for a specific catalyst — a Micron-specific story, a dated market-wrap piece, Fed-minutes-preview commentary — came back thin, mostly resolving to already-logged mid-December coverage (the Dec 17 earnings reaction, the Dec 23 chip-bill selloff) rather than anything dated today. <strong>Being honest about the gap:</strong> this looks like a continuation or broadening of an existing overhang rather than one fresh catalyst, but that's an inference, not a confirmed fact. Gold and oil both fell meaningfully; energy equities (XLE) rose anyway — a sector/dividend divergence from crude, not a demand signal. <strong>Fed minutes are due tomorrow, December 30</strong> — the next real scheduled macro catalyst. No new dated Bitcoin print found tonight; the last confirmed read stays the December 24-26 ~$48-49K band.</p>
+<div class="watchlist">
+  <ul>
+    <li>Whether tonight's selloff extends, stabilizes, or reverses by tomorrow's open</li>
+    <li>Wednesday's Fed minutes — now T-1</li>
+    <li>Any dated, name-specific catalyst for Micron's slide that tonight's searches missed</li>
+  </ul>
+</div>
+
+<!-- ====================== PRIVATE CREDIT ====================== -->
+<h2>Private Credit — Today's Stress Test, Finally</h2>
+<div class="delta-callout"><strong>Morning → Evening:</strong> this file has wanted a genuinely broad down session for six weeks to test OWL/APO/ARCC co-movement with the index. Today supplied it.</div>
+<p>Confirmed closing quotes: <strong>OWL -0.31%</strong> ($9.53), <strong>APO -1.04%</strong> ($116.78), <strong>ARCC -0.87%</strong> ($18.24). SPY closed -0.40% the same session, with the AI/semi complex down far more sharply (NVDA -1.66%, MU -4.93%). <strong>Read:</strong> the three private-credit names moved roughly in line with the broad tape and showed no amplified stress relative to it — no sign of an idiosyncratic redemption-stack scare in today's price action. Mildly reassuring, not an all-clear: it doesn't touch the underlying redemption-cap or KKR-departure questions. No new Blue Owl, Apollo, Ares Capital, or KKR news found dated December 29. The KKR confirmation gap is now outstanding across a <strong>sixth consecutive week</strong>.</p>
+<div class="watchlist">
+  <ul>
+    <li>A dated KKR confirmation — still outstanding across a sixth week</li>
+    <li>Whether tomorrow brings a second broad down session to corroborate tonight's read</li>
+  </ul>
+</div>
+
+<!-- ====================== PORTFOLIO ====================== -->
+<h2>Portfolio Tickers</h2>
+<div class="delta-callout"><strong>Morning → Evening:</strong> the whole AI/semi sleeve of the watchlist closed red; 300th consecutive zero-position trading day closes.</div>
+<p>NVDA -1.66%, MU -4.93% (by far the day's biggest mover), CRWV -2.92%, NBIS -3.26%, TSM -1.50%, AMD -1.73%, AMZN flat, XLE +1.30% (diverging from oil's own decline). <strong>No distinct AMD catalyst found tonight either</strong> — the gap now extends across many consecutive sessions. A broad AI/semi selloff on a day the portfolio holds no AI/semi exposure is a reminder of what staying out has avoided, not evidence the sidelines call is wrong — nothing here is a new buy signal.</p>
+<div class="watchlist">
+  <ul>
+    <li>A distinct AMD catalyst, still outstanding</li>
+    <li>Wednesday's Fed minutes</li>
+    <li>Whether tonight's selloff extends tomorrow</li>
+  </ul>
+</div>
+
+<!-- ====================== IRAN / GEOPOLITICS ====================== -->
+<h2>Iran / Middle East Geopolitics</h2>
+<div class="delta-callout"><strong>Morning → Evening:</strong> no new fact tonight; the standing US confirm/deny gap extends another run, and Polymarket's invasion-odds contract holds flat.</div>
+<p>No new US confirm/deny of Dec 21's specific claims (mine strike, two downed drones) — now a <strong>sixteenth consecutive run</strong> open. Targeted searches tonight for further Trump or Iranian statements linking the Cuba strike and the Iran war found nothing dated today beyond what this morning already logged. <strong>Polymarket's "Will the US invade Iran before 2027?" contract, re-fetched directly tonight: &lt;1% Yes, $86,379,331 volume</strong> — up modestly from this morning's $86,151,302, continuing the same stalemate pricing despite today's Cuba-strike rhetoric exchange between Washington and Tehran. The Hormuz-traffic contract was not re-fetched tonight (no new fact to retest it against; it now resolves within roughly 24 hours).</p>
+<div class="watchlist">
+  <ul>
+    <li>US-side confirmation or denial of Dec 21's claims — now 16+ runs open</li>
+    <li>Any explicit Cuba-Iran linkage in further statements</li>
+    <li>The Hormuz-traffic contract's final day before its January 1 resolution</li>
+  </ul>
+</div>
+
+<!-- ====================== AI ECOSYSTEM ====================== -->
+<h2>AI Ecosystem — No New Fact, Market Reaction Is the Delta</h2>
+<div class="delta-callout"><strong>Morning → Evening:</strong> Megaspeed, CXMT, and HBM4E all stand exactly as this morning logged them. Tonight's delta here is the market reaction covered above, not news.</div>
+<p><strong>AI analyst source reviewed tonight:</strong> same as this morning — <code>research/2026/2026-12-29-update.md</code> (report date 2026-12-29); no newer upstream report expected before tomorrow's scheduled weekday run.</p>
+<p>No new AI-specific fact tonight. The CXMT Pentagon-delisting story remains the only named, dated driver on the record for Micron's weakness; it may simply still be working through the tape, or there may be a same-day catalyst this project's searches haven't found — see the honest gap noted in Markets above. No change to P063 (85%), P015 (95%), or P064 (40%). No distinct AMD catalyst found tonight either.</p>
+<div class="watchlist">
+  <ul>
+    <li>Megaspeed's February 22, 2027 hearing</li>
+    <li>Whether the chip bill's automatic-enactment path (~January 2, 2027) holds</li>
+    <li>A distinct AMD catalyst, still outstanding</li>
+  </ul>
+</div>
+
+<!-- ====================== POLYMARKET ====================== -->
+<h2>Polymarket Calibration</h2>
+<div class="delta-callout"><strong>Morning → Evening:</strong> Iran invasion contract re-fetched, essentially flat. Chip-bill and Hormuz-traffic contracts carried forward — no new fact to retest either against.</div>
+<table>
+  <tr><th>Market</th><th>This morning</th><th>Tonight</th><th>Read</th></tr>
+  <tr><td>US invades Iran before 2027</td><td>0.35% Yes, $86.15M vol</td><td class="flat">&lt;1% Yes, <strong>$86.38M vol</strong></td><td>Flat; volume up modestly.</td></tr>
+  <tr><td>Strait of Hormuz traffic normal by Dec 31</td><td>0.25% Yes / 99.75% No, $19.94M vol</td><td class="flat">Not re-fetched — carried forward</td><td>No new fact; resolves within ~24 hours.</td></tr>
+  <tr><td>Will Trump veto the chip export bill?</td><td>6% Yes (veto), $490,984 vol</td><td class="flat">Not re-fetched — carried forward</td><td>No new fact since this morning.</td></tr>
+  <tr><td>When will Trump sign the bill?</td><td>"Not signed by Jan 8": 96.0%, $129,928 vol</td><td class="flat">Not re-fetched — carried forward</td><td>No new fact since this morning.</td></tr>
+</table>
+
+<!-- ====================== PUNCHLINE ====================== -->
+<div class="punchline-box">
+  <h3>Bottom Line / Portfolio Implication</h3>
+  <p>Tonight's real work was restoring live-quote access and reporting what it found honestly, including the parts that don't resolve neatly: the AI/semiconductor complex sold off broadly and Micron's slide deepened sharply, but a genuine search for a same-day catalyst came up thin rather than confirming a tidy story. That's worth saying plainly rather than reaching for the nearest available narrative (the chip-bill overhang, the OpenAI-revenue story) and asserting it as cause. The one unambiguous positive tonight: the private-credit complex (OWL, APO, ARCC) finally got the broad-down-session test this project has wanted for six weeks, and it held up roughly in line with the tape rather than showing amplified stress — a small, genuine data point after six weeks of "no material change." Nothing today is a buy signal for the zero-position portfolio: a broad AI/semi selloff on a day the portfolio holds none of those names is a reminder of what staying out has avoided, not evidence the sidelines call is wrong. AMD still has no catalyst, KKR confirmation is still outstanding across six weeks, and Wednesday's Fed minutes are the next real test of whether today's weakness was idiosyncratic or the start of something broader. The zero-position posture held since the 39-day Iran war closes its 300th consecutive trading day unchanged.</p>
+</div>
+
+<!-- ====================== SOURCES ====================== -->
+<h2>Sources</h2>
+<div class="sources">
+  <p><strong>Market quotes:</strong> Interactive Brokers (IBKR) live price snapshots, directly queried, timestamped 2026-12-29 ~16:10 PT.</p>
+  <p><strong>Polymarket (direct fetch, tonight):</strong> <a href="https://polymarket.com/market/will-the-us-invade-iran-before-2027">Will the US invade Iran before 2027?</a></p>
+  <p><strong>AI ecosystem:</strong> upstream AI-ecosystem-analyst premarket brief, <code>research/2026/2026-12-29-update.md</code> (not independently re-published; synthesized above). Megaspeed/CXMT/HBM4E background per this morning's brief — see <a href="archive/2026-12-29-morning.html">this morning's edition</a>.</p>
+</div>
+
+<div class="footer">
+  Daily news brief compiled December 29, 2026, ~17:15 PT &middot; Evening wrap &middot; Next run: Wednesday morning, December 30 (Fed minutes, overnight Asia/Middle East check, AMD catalyst check) &middot; Chip bill's automatic-enactment deadline ~January 2, 2027 &middot; Megaspeed's next hearing: February 22, 2027
+</div>
+
+</div>
+
+</body>
+</html>
