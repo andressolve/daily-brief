@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daily News Brief — December 30, 2026 (Evening Wrap)</title>
+<style>
+  :root {
+    --bg: #0b0e14;
+    --surface: #121820;
+    --surface2: #1a2230;
+    --border: #243044;
+    --text: #c8d3e0;
+    --text-dim: #6b7d93;
+    --heading: #e8edf3;
+    --accent: #4fc3f7;
+    --accent2: #81c784;
+    --warn: #ffb74d;
+    --danger: #ef5350;
+    --gold: #ffd54f;
+    --purple: #b39ddb;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'SF Pro Text', -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    font-size: 15px;
+  }
+  .header {
+    background: linear-gradient(135deg, #1a0a0a 0%, #0a1a2e 50%, #0a1a12 100%);
+    border-bottom: 1px solid var(--danger);
+    padding: 50px 40px 40px;
+    text-align: center;
+  }
+  .header .day-tag {
+    display: inline-block;
+    background: rgba(239,83,80,0.15);
+    border: 1px solid rgba(239,83,80,0.4);
+    color: var(--danger);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 4px 14px;
+    border-radius: 4px;
+    margin-bottom: 16px;
+  }
+  .header h1 {
+    font-size: 34px;
+    font-weight: 700;
+    color: var(--heading);
+    letter-spacing: -0.5px;
+    margin-bottom: 6px;
+  }
+  .header .subtitle {
+    font-size: 18px;
+    color: var(--warn);
+    font-weight: 400;
+  }
+  .header .subtitle-sub {
+    font-size: 13px;
+    color: var(--text-dim);
+    margin-top: 10px;
+    max-width: 720px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .container {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 40px;
+  }
+  h2 {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--heading);
+    margin: 48px 0 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+  }
+  h2:first-child { margin-top: 0; }
+  h3 {
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--accent);
+    margin: 28px 0 12px;
+  }
+  p { margin-bottom: 14px; }
+  strong { color: var(--heading); }
+  em { color: var(--accent); font-style: italic; }
+  ul, ol { margin: 0 0 14px 22px; }
+  li { margin-bottom: 6px; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+    margin: 16px 0;
+  }
+  table th {
+    text-align: left;
+    padding: 10px 14px;
+    background: var(--surface2);
+    color: var(--text-dim);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 600;
+    border-bottom: 1px solid var(--border);
+  }
+  table td {
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  table tr:last-child td { border-bottom: none; }
+  table td:first-child {
+    font-weight: 700;
+    color: var(--heading);
+  }
+  .badge {
+    display: inline-block;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    padding: 2px 7px;
+    border-radius: 3px;
+    margin-left: 6px;
+    vertical-align: middle;
+    text-transform: uppercase;
+  }
+  .badge-red { background: var(--danger); color: #fff; }
+  .badge-green { background: var(--accent2); color: var(--bg); }
+  .badge-blue { background: var(--accent); color: var(--bg); }
+  .badge-yellow { background: var(--warn); color: var(--bg); }
+  .badge-purple { background: var(--purple); color: var(--bg); }
+  .tldr-box {
+    background: linear-gradient(135deg, rgba(239,83,80,0.1), rgba(79,195,247,0.05));
+    border: 2px solid var(--danger);
+    border-radius: 10px;
+    padding: 24px 28px;
+    margin: 24px 0 32px;
+  }
+  .tldr-box h3 {
+    color: var(--danger);
+    margin-top: 0;
+    font-size: 15px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+  .delta-callout {
+    background: var(--surface2);
+    border-left: 3px solid var(--accent);
+    border-radius: 0 6px 6px 0;
+    padding: 12px 18px;
+    margin: 16px 0 20px;
+    font-size: 13.5px;
+    color: var(--text-dim);
+  }
+  .delta-callout strong { color: var(--accent); }
+  .correction-box {
+    background: rgba(239,83,80,0.08);
+    border: 2px solid var(--danger);
+    border-radius: 10px;
+    padding: 22px 26px;
+    margin: 20px 0;
+  }
+  .correction-box h3 {
+    color: var(--danger);
+    margin-top: 0;
+    font-size: 14px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  .movers-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 22px 26px;
+    margin: 20px 0;
+  }
+  .quote-box {
+    background: var(--surface);
+    border-left: 3px solid var(--accent);
+    padding: 16px 22px;
+    margin: 16px 0;
+    font-style: italic;
+    color: var(--text);
+    border-radius: 0 6px 6px 0;
+  }
+  .quote-box .src {
+    display: block;
+    margin-top: 8px;
+    font-style: normal;
+    font-size: 12px;
+    color: var(--text-dim);
+  }
+  .honest-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--purple);
+    border-radius: 8px;
+    padding: 22px 26px;
+    margin: 24px 0;
+  }
+  .honest-box h3 {
+    color: var(--purple);
+    margin-top: 0;
+    margin-bottom: 14px;
+  }
+  .honest-box ol { margin-left: 20px; }
+  .honest-box ol li { margin-bottom: 12px; }
+  .punchline-box {
+    background: linear-gradient(135deg, rgba(239,83,80,0.08), rgba(79,195,247,0.05));
+    border: 2px solid rgba(239,83,80,0.3);
+    border-radius: 10px;
+    padding: 28px;
+    margin: 32px 0;
+    text-align: center;
+  }
+  .punchline-box h3 {
+    color: var(--danger);
+    font-size: 18px;
+    margin-top: 0;
+    margin-bottom: 14px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+  .punchline-box p {
+    font-size: 15.5px;
+    line-height: 1.8;
+    max-width: 760px;
+    margin: 0 auto 10px;
+    color: var(--text);
+  }
+  .watchlist {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 18px 24px;
+    margin: 20px 0;
+  }
+  .watchlist ul { margin-left: 20px; }
+  .watchlist ul li { margin-bottom: 8px; font-size: 14px; }
+  .sources { font-size: 12.5px; color: var(--text-dim); }
+  .sources a { color: var(--accent); text-decoration: none; }
+  .sources a:hover { text-decoration: underline; }
+  .footer {
+    border-top: 1px solid var(--border);
+    margin-top: 50px;
+    padding-top: 20px;
+    color: var(--text-dim);
+    font-size: 12px;
+    text-align: center;
+  }
+  .up { color: var(--accent2); }
+  .down { color: var(--danger); }
+  .flat { color: var(--text-dim); }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="day-tag">Evening Wrap &middot; Day 306</div>
+  <h1>Daily News Brief — December 30, 2026 — Evening Wrap</h1>
+  <div class="subtitle">Hawkish Fed minutes reverse the morning bounce into a broad selloff — third straight down session</div>
+  <div class="subtitle-sub">Run: ~17:30 PT &middot; Day 306, Wednesday &middot; Fed minutes (Dec 8-9 meeting) land hawkish &mdash; almost all participants favor further hikes &middot; AI/semi complex closes red across the board, CRWV worst at -5.12% &middot; Private-credit names show amplified stress for the first time in six weeks of tracking &middot; Zero positions held since the 39-day Iran war &mdash; portfolio still waiting, now 302 consecutive trading days</div>
+</div>
+
+<div class="container">
+
+<!-- ====================== TL;DR ====================== -->
+<div class="tldr-box">
+  <h3>TL;DR — What changed and why it matters</h3>
+  <ul>
+    <li><strong>The Fed's December 8-9 meeting minutes landed hawkish, not neutral.</strong> Almost all participants saw further rate hikes as appropriate in 2027, with a couple open to a larger-than-25bp move if inflation stays sticky — a genuine surprise given the Fed had just hiked to 4.00-4.25%. Markets are now pricing a real chance of a January 27 hike.</li>
+    <li><strong>This morning's AI/semi bounce-back fully reversed.</strong> Confirmed closes: SPY -0.94%, QQQ -0.77%, VIX +8.17% to $16.82. NVDA -3.02%, AVGO -1.38%, MU -2.34%, NBIS -3.42%, and <strong>CRWV -5.12% — the worst single-name move of the day</strong>, likely compounding the broad risk-off with its standing, already-logged OpenAI-Q4-miss overhang.</li>
+    <li><strong>Private-credit names showed amplified stress for the first time in this file's six-plus weeks of tracking the question.</strong> OWL -2.73%, APO -2.18%, ARCC -1.59% — all meaningfully worse than the broad tape, reversing Monday's reassuring in-line read. One session isn't a conclusion, but it's a genuine second data point with a different answer.</li>
+    <li><strong>Polymarket's chip-bill veto market reverted</strong> — 6% Yes (veto) tonight, down from this morning's 9%, on higher volume ($689,019). A move back toward the prior base-case band, not a continuation.</li>
+    <li><strong>No material change on Iran, AMD, KKR, or Google's Gemini code-theft investigation</strong> — all carried forward exactly as this morning left them.</li>
+  </ul>
+</div>
+
+<!-- ====================== MORNING -> EVENING ====================== -->
+<h2>Morning &rarr; Evening: What Moved</h2>
+<div class="delta-callout"><strong>The single biggest delta of the day:</strong> the Fed minutes, released at 2:00pm ET, were the real catalyst this morning's brief flagged as "still ahead" — and they resolved hawkish, reversing the overnight AI/semi bounce into the day's worst close in a week.</div>
+<table>
+  <tr><th>Ticker</th><th>This morning (premarket)</th><th>Confirmed close tonight</th></tr>
+  <tr><td>SPY</td><td class="flat">n/a</td><td class="down">-0.94% ($729.35)</td></tr>
+  <tr><td>QQQ</td><td class="flat">n/a</td><td class="down">-0.77% ($669.50)</td></tr>
+  <tr><td>VIX</td><td class="flat">n/a</td><td class="up">+8.17% ($16.82)</td></tr>
+  <tr><td>NVDA</td><td class="up">+0.82%</td><td class="down">-3.02% ($135.88)</td></tr>
+  <tr><td>AVGO</td><td class="up">+1.24%</td><td class="down">-1.38% ($392.50)</td></tr>
+  <tr><td>TSM (ADR)</td><td class="up">+2.24%</td><td class="down">-0.52% ($340.80)</td></tr>
+  <tr><td>MU</td><td class="up">+0.94%</td><td class="down">-2.34% ($695.66)</td></tr>
+  <tr><td>CRWV</td><td class="up">+1.74%</td><td class="down"><strong>-5.12% ($53.57)</strong> — worst mover</td></tr>
+  <tr><td>NBIS</td><td class="up">+1.56%</td><td class="down">-3.42% ($87.99)</td></tr>
+  <tr><td>AMD</td><td class="flat">n/a</td><td class="down">-1.25% ($471.00)</td></tr>
+  <tr><td>AMZN</td><td class="up">+0.34%</td><td class="down">-0.76% ($271.90)</td></tr>
+  <tr><td>GLD</td><td class="flat">n/a</td><td class="down">-0.61% ($322.25)</td></tr>
+  <tr><td>USO</td><td class="flat">n/a</td><td class="down">-1.84% ($130.68)</td></tr>
+  <tr><td>XLE</td><td class="flat">n/a</td><td class="down">-0.63% ($62.71)</td></tr>
+  <tr><td>OWL</td><td class="down">-0.94% (intraday)</td><td class="down"><strong>-2.73% ($9.28)</strong></td></tr>
+  <tr><td>APO</td><td class="down">-0.58% (intraday)</td><td class="down"><strong>-2.18% ($114.21)</strong></td></tr>
+  <tr><td>ARCC</td><td class="down">-0.82% (intraday)</td><td class="down">-1.59% ($17.96)</td></tr>
+</table>
+<p>Live IBKR snapshot, ~16:14 PT / 19:14 ET, at/near the close. The hawkish Fed minutes are a clean, dated, primary catalyst — no honest-gap framing needed tonight, unlike Monday's unexplained selloff.</p>
+
+<!-- ====================== MARKETS / FED ====================== -->
+<h2>Markets / Macro — The Hawkish Surprise</h2>
+<div class="delta-callout"><strong>Delta since this morning:</strong> The Fed's 2pm ET minutes resolved hawkish — almost all participants favor further hikes into 2027, some open to larger moves. Third straight down session for US equities.</div>
+<p>The Fed's minutes from the December 8-9 meeting — the one that hiked to 4.00-4.25% — showed almost all participants see further rate hikes as appropriate in 2027, with a couple open to a move larger than 25bp if inflation doesn't cooperate. This is a genuinely hawkish surprise: a committee that had just hiked signaling more to come, not a pause. Treasury-yield reporting was mixed across sources tonight (some put the 10-year near 5.06-5.07%, others describe a modest pullback at the short end), but the equity reaction was unambiguous — multiple outlets describe today as the third straight down session for US stocks, with tech and growth names hit hardest. Markets are now pricing a real chance of a January 27 hike at the Fed's next meeting.</p>
+<p>Confirmed closes: <strong>SPY $729.35 (-0.94%)</strong>, <strong>QQQ $669.50 (-0.77%)</strong>, <strong>VIX $16.82 (+8.17%)</strong> — a genuine fear-gauge move, not a modest tick. <strong>GLD $322.25 (-0.61%)</strong>, <strong>USO $130.68 (-1.84%)</strong>, <strong>XLE $62.71 (-0.63%)</strong>. Bitcoin: no fresher dated print found tonight; last confirmed read stays the ~$48-49K band.</p>
+<div class="watchlist">
+  <ul>
+    <li>Whether tonight's hawkish-Fed selloff extends or stabilizes in Asia/European trading overnight</li>
+    <li>Whether a January 27 hike becomes the explicit market consensus call</li>
+    <li>A distinct AMD catalyst, still outstanding</li>
+  </ul>
+</div>
+
+<!-- ====================== AI / PORTFOLIO ====================== -->
+<h2>AI Ecosystem &amp; Portfolio Tickers — Full Reversal, CRWV Worst</h2>
+<div class="delta-callout"><strong>Delta since this morning:</strong> No new AI-specific fact. Every AI/semi name in the watchlist closed red; CRWV's -5.12% is the worst move, likely compounding the broad risk-off with its own standing overhang.</div>
+<p><strong>AI analyst source reviewed:</strong> same as this morning — <code>research/2026/2026-12-30-update.md</code> (report date 2026-12-30); no newer upstream report expected before tomorrow's scheduled weekday run.</p>
+<p>This morning's premarket bounce (NVDA +0.82%, AVGO +1.24%, TSM +2.24%, MU +0.94%, CRWV +1.74%, NBIS +1.56%) fully reversed by the close: <strong>NVDA -3.02%, AVGO -1.38%, TSM -0.52%, MU -2.34%, CRWV -5.12%, NBIS -3.42%, AMD -1.25%, AMZN -0.76%</strong>. <strong>CRWV's decline is the sharpest in the watchlist</strong> — this likely compounds today's broad hawkish-Fed risk-off with the standing OpenAI-Q4-miss overhang on CoreWeave's own stock, a story this project already assessed on December 28 as recycled rather than newly dated (the same November/December WSJ revenue-run-rate figure, with an attached cash-burn number that couldn't be traced to a primary source). Not a fresh catalyst — a weak name getting hit hardest in a risk-off tape.</p>
+<p><strong>Chip bill:</strong> no new Trump statement tonight; automatic enactment remains on track for on/around January 1-2, 2027 (P063 holds 85%). Polymarket's veto market, re-fetched directly: <strong>6% Yes (veto), $689,019 volume</strong> — down from this morning's 9%/$658,988 (volume still rose) — a reversion toward the prior base-case band, not a continuation of this morning's uptick. <strong>No follow-up found tonight on Google's Gemini code-theft investigation.</strong> No distinct AMD catalyst found again.</p>
+<div class="watchlist">
+  <ul>
+    <li>Whether tonight's selloff extends overnight</li>
+    <li>A distinct AMD catalyst, still outstanding across many sessions</li>
+    <li>Any follow-up on the Gemini code-theft investigation (FBI scope, weights)</li>
+  </ul>
+</div>
+
+<!-- ====================== PRIVATE CREDIT ====================== -->
+<h2>Private Credit — A Second Stress Test, A Different Result</h2>
+<div class="delta-callout"><strong>Delta since this morning:</strong> OWL/APO/ARCC closed meaningfully worse than the broad tape tonight — the opposite of Monday's reassuring co-movement read.</div>
+<p>Confirmed closes: <strong>OWL -2.73% ($9.28)</strong>, <strong>APO -2.18% ($114.21)</strong>, <strong>ARCC -1.59% ($17.96)</strong> — all meaningfully worse than SPY (-0.94%) and QQQ (-0.77%) tonight. This reverses Monday's (Dec 29) read, where the same three names moved roughly in line with the tape during a broad down session and this file took that as mildly reassuring on the redemption-stack question. Tonight's amplified move doesn't resolve that question either way: today's catalyst (hawkish Fed minutes) hit rate-sensitive sectors broadly, and private-credit names are generically rate-sensitive independent of any redemption-specific story. Treat this as a second genuine data point with a different answer, not a new conclusion. No new Blue Owl, Apollo, Ares Capital, or KKR news found dated today — the KKR global-head-of-private-credit-exit report remains unconfirmed, now a seventh consecutive week outstanding.</p>
+<div class="watchlist">
+  <ul>
+    <li>A dated KKR confirmation — still outstanding across a seventh week</li>
+    <li>Whether tonight's amplified-stress read repeats or reverts to Monday's in-line pattern</li>
+  </ul>
+</div>
+
+<!-- ====================== IRAN ====================== -->
+<h2>Iran / Middle East Geopolitics — No Material Change</h2>
+<div class="delta-callout"><strong>Delta since this morning:</strong> None. Still no US confirm/deny of Dec 21's claims; Iran-adjacent Polymarket contracts not re-fetched tonight (no new fact to retest against).</div>
+<p><strong>US-side confirmation or denial of December 21's Iranian claims remains open for an eighteenth consecutive run.</strong> No new Hormuz/Gulf incident found dated today. Polymarket's invasion and Hormuz-traffic contracts carry forward this morning's reads unchanged (&lt;1% Yes/$86.44M volume; &lt;1% Yes/$19.94M volume, resolving within roughly 24 hours).</p>
+<div class="watchlist">
+  <ul>
+    <li>US-side confirmation or denial of Dec 21's claims — now 18+ runs open</li>
+    <li>The Hormuz-traffic contract's actual resolution in the next day</li>
+  </ul>
+</div>
+
+<!-- ====================== PUNCHLINE ====================== -->
+<div class="punchline-box">
+  <h3>Bottom Line / Portfolio Implication</h3>
+  <p>Tonight closes an honest gap this file carried through several sessions of unexplained AI/semi weakness: there's now a clean, dated, primary catalyst — hawkish Fed minutes, with almost all FOMC participants favoring further 2027 hikes — rather than an unexplained drift. That's the more important long-horizon fact: it pushes back on any thesis that the December hike was close to a final tightening step, and markets are now pricing a real chance of a January 27 hike. For the zero-position portfolio, a hawkish-Fed, broad risk-off session with no AI/semi or private-credit exposure held is, again, a reminder of what staying out has avoided — not evidence the sidelines call is wrong, but also not a signal to buy into a selloff the Fed itself just signaled could continue. The private-credit reversal (amplified stress tonight vs. no amplified stress Monday) is a genuine open question worth tracking as a pattern, not a verdict either way. The zero-position posture held since the 39-day Iran war extends to its 302nd consecutive trading day, unchanged.</p>
+</div>
+
+<!-- ====================== SOURCES ====================== -->
+<h2>Sources</h2>
+<div class="sources">
+  <p><strong>Fed minutes, hawkish reaction:</strong> <a href="https://investinglive.com/news/investinglive-americas-fx-news-wrap-30-dec-it-s-a-wrap-hawkish-fed-minutes-add-to-stock-market-woes/">InvestingLive — Americas FX news wrap</a> &middot; <a href="https://investinglive.com/central-banks/fed-minutes-almost-all-participants-see-further-rate-hikes-as-appropriate/">InvestingLive — Fed minutes</a> &middot; <a href="https://www.zerohedge.com/markets/hawkish-fomc-minutes-show-almost-all-fed-officials-see-more-hikes-couple-saw-merit-50bps">ZeroHedge</a>.</p>
+  <p><strong>CoreWeave/Nebius OpenAI-Q4-miss overhang (recycled, Dec 28):</strong> <a href="https://247wallst.com/investing/2026/12/28/nebius-and-coreweave-fall-4-as-openai-reportedly-misses-its-internal-fourth-quarter-target-and-burns-billions-in-cash/">247wallst</a> &middot; <a href="https://financefeeds.com/coreweave-stock-falls-openai-misses-q4-targets/">FinanceFeeds</a>.</p>
+  <p><strong>Polymarket (direct fetch, tonight):</strong> <a href="https://polymarket.com/event/will-trump-veto-the-chip-export-bill">Will Trump veto the chip export bill?</a>.</p>
+  <p><strong>Market quotes:</strong> live IBKR snapshot, ~16:14 PT / 19:14 ET.</p>
+  <p><strong>AI ecosystem:</strong> upstream AI-ecosystem-analyst premarket brief, <code>research/2026/2026-12-30-update.md</code> (not independently re-published; synthesized above).</p>
+</div>
+
+<div class="footer">
+  Daily news brief compiled December 30, 2026, ~17:30 PT &middot; Evening wrap &middot; Next run: Thursday morning, December 31 (overnight Asia/Europe reaction, AMD/KKR checks, chip-bill clock) &middot; Chip bill's automatic-enactment deadline ~January 1-2, 2027
+</div>
+
+</div>
+
+</body>
+</html>
