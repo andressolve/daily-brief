@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daily News Brief — December 31, 2026 (Morning Brief)</title>
+<style>
+  :root {
+    --bg: #0b0e14;
+    --surface: #121820;
+    --surface2: #1a2230;
+    --border: #243044;
+    --text: #c8d3e0;
+    --text-dim: #6b7d93;
+    --heading: #e8edf3;
+    --accent: #4fc3f7;
+    --accent2: #81c784;
+    --warn: #ffb74d;
+    --danger: #ef5350;
+    --gold: #ffd54f;
+    --purple: #b39ddb;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'SF Pro Text', -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    font-size: 15px;
+  }
+  .header {
+    background: linear-gradient(135deg, #1a0a0a 0%, #0a1a2e 50%, #0a1a12 100%);
+    border-bottom: 1px solid var(--warn);
+    padding: 50px 40px 40px;
+    text-align: center;
+  }
+  .header .day-tag {
+    display: inline-block;
+    background: rgba(255,183,77,0.15);
+    border: 1px solid rgba(255,183,77,0.4);
+    color: var(--warn);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 4px 14px;
+    border-radius: 4px;
+    margin-bottom: 16px;
+  }
+  .header h1 {
+    font-size: 34px;
+    font-weight: 700;
+    color: var(--heading);
+    letter-spacing: -0.5px;
+    margin-bottom: 6px;
+  }
+  .header .subtitle {
+    font-size: 18px;
+    color: var(--warn);
+    font-weight: 400;
+  }
+  .header .subtitle-sub {
+    font-size: 13px;
+    color: var(--text-dim);
+    margin-top: 10px;
+    max-width: 720px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .container {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 40px;
+  }
+  h2 {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--heading);
+    margin: 48px 0 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+  }
+  h2:first-child { margin-top: 0; }
+  h3 {
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--accent);
+    margin: 28px 0 12px;
+  }
+  p { margin-bottom: 14px; }
+  strong { color: var(--heading); }
+  em { color: var(--accent); font-style: italic; }
+  ul, ol { margin: 0 0 14px 22px; }
+  li { margin-bottom: 6px; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+    margin: 16px 0;
+  }
+  table th {
+    text-align: left;
+    padding: 10px 14px;
+    background: var(--surface2);
+    color: var(--text-dim);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 600;
+    border-bottom: 1px solid var(--border);
+  }
+  table td {
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  table tr:last-child td { border-bottom: none; }
+  table td:first-child {
+    font-weight: 700;
+    color: var(--heading);
+  }
+  .badge {
+    display: inline-block;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    padding: 2px 7px;
+    border-radius: 3px;
+    margin-left: 6px;
+    vertical-align: middle;
+    text-transform: uppercase;
+  }
+  .badge-red { background: var(--danger); color: #fff; }
+  .badge-green { background: var(--accent2); color: var(--bg); }
+  .badge-blue { background: var(--accent); color: var(--bg); }
+  .badge-yellow { background: var(--warn); color: var(--bg); }
+  .badge-purple { background: var(--purple); color: var(--bg); }
+  .tldr-box {
+    background: linear-gradient(135deg, rgba(255,183,77,0.1), rgba(79,195,247,0.05));
+    border: 2px solid var(--warn);
+    border-radius: 10px;
+    padding: 24px 28px;
+    margin: 24px 0 32px;
+  }
+  .tldr-box h3 {
+    color: var(--warn);
+    margin-top: 0;
+    font-size: 15px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+  .delta-callout {
+    background: var(--surface2);
+    border-left: 3px solid var(--accent);
+    border-radius: 0 6px 6px 0;
+    padding: 12px 18px;
+    margin: 16px 0 20px;
+    font-size: 13.5px;
+    color: var(--text-dim);
+  }
+  .delta-callout strong { color: var(--accent); }
+  .correction-box {
+    background: rgba(239,83,80,0.08);
+    border: 2px solid var(--danger);
+    border-radius: 10px;
+    padding: 22px 26px;
+    margin: 20px 0;
+  }
+  .correction-box h3 {
+    color: var(--danger);
+    margin-top: 0;
+    font-size: 14px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  .movers-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 22px 26px;
+    margin: 20px 0;
+  }
+  .quote-box {
+    background: var(--surface);
+    border-left: 3px solid var(--accent);
+    padding: 16px 22px;
+    margin: 16px 0;
+    font-style: italic;
+    color: var(--text);
+    border-radius: 0 6px 6px 0;
+  }
+  .quote-box .src {
+    display: block;
+    margin-top: 8px;
+    font-style: normal;
+    font-size: 12px;
+    color: var(--text-dim);
+  }
+  .honest-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--purple);
+    border-radius: 8px;
+    padding: 22px 26px;
+    margin: 24px 0;
+  }
+  .honest-box h3 {
+    color: var(--purple);
+    margin-top: 0;
+    margin-bottom: 14px;
+  }
+  .honest-box ol { margin-left: 20px; }
+  .honest-box ol li { margin-bottom: 12px; }
+  .punchline-box {
+    background: linear-gradient(135deg, rgba(255,183,77,0.08), rgba(79,195,247,0.05));
+    border: 2px solid rgba(255,183,77,0.3);
+    border-radius: 10px;
+    padding: 28px;
+    margin: 32px 0;
+    text-align: center;
+  }
+  .punchline-box h3 {
+    color: var(--warn);
+    font-size: 18px;
+    margin-top: 0;
+    margin-bottom: 14px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+  .punchline-box p {
+    font-size: 15.5px;
+    line-height: 1.8;
+    max-width: 760px;
+    margin: 0 auto 10px;
+    color: var(--text);
+  }
+  .watchlist {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 18px 24px;
+    margin: 20px 0;
+  }
+  .watchlist ul { margin-left: 20px; }
+  .watchlist ul li { margin-bottom: 8px; font-size: 14px; }
+  .sources { font-size: 12.5px; color: var(--text-dim); }
+  .sources a { color: var(--accent); text-decoration: none; }
+  .sources a:hover { text-decoration: underline; }
+  .footer {
+    border-top: 1px solid var(--border);
+    margin-top: 50px;
+    padding-top: 20px;
+    color: var(--text-dim);
+    font-size: 12px;
+    text-align: center;
+  }
+  .up { color: var(--accent2); }
+  .down { color: var(--danger); }
+  .flat { color: var(--text-dim); }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="day-tag">Morning Brief &middot; Day 307</div>
+  <h1>Daily News Brief — December 31, 2026 — Morning Brief</h1>
+  <div class="subtitle">Vol markets still digesting Tuesday's hawkish Fed minutes; private credit's amplified-stress pattern holds a second session</div>
+  <div class="subtitle-sub">Run: ~09:30 PT &middot; Day 307, Thursday &middot; VIX +6.84% today on top of Tuesday's +8.17%, even as spot equities barely move &middot; OWL/APO/ARCC underperform the tape for a second straight session &middot; CRWV worst mover again on its standing OpenAI overhang &middot; Chip bill's automatic-enactment deadline ~January 1-2, 2027, now days out &middot; Zero positions held since the 39-day Iran war &mdash; 303rd consecutive zero-position trading day</div>
+</div>
+
+<div class="container">
+
+<!-- ====================== TL;DR ====================== -->
+<div class="tldr-box">
+  <h3>TL;DR — What changed and why it matters</h3>
+  <ul>
+    <li><strong>Vol is still repricing Tuesday's hawkish Fed-minutes surprise, not a fresh catalyst.</strong> VIX rose another 6.84% today to $17.97, on top of Tuesday's 8.17% spike — even though spot equities barely moved (SPY -0.40%). Options markets are digesting the "almost all participants favor further hikes" signal more than the cash tape is reacting to it.</li>
+    <li><strong>Private credit's amplified-stress question now has a second data point pointing the same way.</strong> OWL -1.83%, APO -1.22%, ARCC -0.72% — again worse than the broad tape, following Tuesday's first instance of this pattern after six-plus weeks of in-line co-movement. Worth naming as a live pattern now, though today's session was too mild to be a clean test on its own.</li>
+    <li><strong>AI ecosystem: no new thesis-moving catalyst.</strong> Anthropic says it detected and blocked hacking attempts around the same time as Google's Dec 29-disclosed Gemini source-code theft, with no evidence its own systems were touched. Separately, a catch-up item: AI-assisted cyberattacks have triggered state-of-emergency declarations in four US states since Dec 11, evidence of real agentic-AI offensive capability — not a demand signal.</li>
+    <li><strong>Iran remains a contained standoff, now effectively confirmed by the calendar itself.</strong> Polymarket's "Hormuz traffic normal by Dec 31" contract resolves within hours, already priced near-certain No — the structural read (blockade, not invasion-track escalation) holds into its 19th consecutive run without US confirmation of Iran's Dec 21 claims.</li>
+    <li><strong>CRWV is the complex's worst mover for a second straight session</strong> (-2.10% today, -5.12% Tuesday) — still its standing, already-assessed OpenAI-Q4-miss overhang, not a new catalyst. No distinct AMD catalyst found, now extending across many sessions.</li>
+  </ul>
+</div>
+
+<!-- ====================== MARKETS / MACRO ====================== -->
+<h2>Markets / Macro — Vol Still Digesting, Spot Barely Moves</h2>
+<div class="delta-callout"><strong>Delta since last night:</strong> VIX extended its rise for a second straight session (+6.84% today to $17.97, after +8.17% Tuesday) even as SPY is only down 0.40% — a vol-market, not a spot-price, story.</div>
+<p>The real delta this morning is in volatility, not price. VIX closed Tuesday's hawkish-Fed-minutes session up 8.17%; today it rose another 6.84% to $17.97, even though the S&amp;P itself (SPY -0.40%) and the broader tape are only drifting lower, not selling off. This reads as options and vol markets still working through Tuesday's surprise — the Fed's December 8-9 minutes showed almost all participants favoring further 2027 hikes, with a couple open to a larger-than-25bp move — rather than a fresh catalyst landing today. A genuine search-coverage gap this morning: no dated Asia/Europe overnight-reaction coverage or fresh oil/BTC/gold prints could be found — flagging this honestly as a gap, not a "quiet night" finding.</p>
+<table>
+  <tr><th>Ticker</th><th>Live intraday (Dec 31)</th><th>Note</th></tr>
+  <tr><td>SPY</td><td class="down">-0.40%</td><td>Mild drift, not a selloff</td></tr>
+  <tr><td>VIX</td><td class="up">+6.84% ($17.97)</td><td>Second straight day of vol expansion</td></tr>
+  <tr><td>NVDA</td><td class="down">-0.29% ($136.27)</td><td></td></tr>
+  <tr><td>AVGO</td><td class="down">-0.76% ($390.70)</td><td></td></tr>
+  <tr><td>TSM (ADR)</td><td class="down">-0.19% ($340.74)</td><td></td></tr>
+  <tr><td>MU</td><td class="down">-0.68% ($693.50)</td><td></td></tr>
+  <tr><td>CRWV</td><td class="down"><strong>-2.10% ($52.69)</strong></td><td>Worst mover again — standing OpenAI overhang</td></tr>
+  <tr><td>NBIS</td><td class="down">-1.11% ($87.22)</td><td></td></tr>
+  <tr><td>AMD</td><td class="down">-1.21% ($467.33)</td><td>No distinct catalyst, many sessions running</td></tr>
+  <tr><td>AMZN</td><td class="down">-0.85% ($269.53)</td><td></td></tr>
+  <tr><td>XLE</td><td class="up">+0.75% ($63.14)</td><td>Lone green name in the watchlist</td></tr>
+  <tr><td>OWL</td><td class="down"><strong>-1.83%</strong></td><td>Second session worse than SPY</td></tr>
+  <tr><td>APO</td><td class="down"><strong>-1.22%</strong></td><td>Second session worse than SPY</td></tr>
+  <tr><td>ARCC</td><td class="down">-0.72%</td><td>Second session worse than SPY</td></tr>
+</table>
+<div class="watchlist">
+  <ul>
+    <li>Whether today's VIX elevation fades or extends into a third session</li>
+    <li>Whether a January 27 Fed hike becomes the explicit market consensus call</li>
+    <li>A distinct AMD catalyst, still outstanding</li>
+    <li>Retry the Asia/Europe overnight-reaction search gap flagged this morning</li>
+  </ul>
+</div>
+
+<!-- ====================== AI / PORTFOLIO ====================== -->
+<h2>AI Ecosystem &amp; Portfolio Tickers — No New Catalyst, Two Modest Follow-Ups</h2>
+<div class="delta-callout"><strong>Delta since last night:</strong> No new thesis-moving catalyst. Anthropic reports it fended off hacking attempts coinciding with Google's Gemini breach; a catch-up item logs AI-driven state-of-emergency declarations in four states.</div>
+<p><strong>AI analyst source reviewed:</strong> <code>research/2026/2026-12-31-update.md</code> (report date 2026-12-31) — today's scheduled weekday report, read in full.</p>
+<p>Per the upstream source, Tier 1 names are modestly softer in premarket with no single identified cause, and there is no new thesis-moving catalyst overnight. <strong>Anthropic (Reuters exclusive) says it detected and blocked hacking attempts around the same time as Google's Dec 29-disclosed Gemini source-code theft</strong>, with no evidence its own code, data, or weights were touched — Google still hasn't disclosed the scope of what was actually taken. <strong>Separately, a catch-up item not previously logged here:</strong> AI-assisted cyberattacks have triggered state-of-emergency declarations in four US states since December 11 — Maryland, Missouri, Kansas, and Wyoming — with Kansas's own count citing more than 30 affected states. This is logged as genuine evidence of agentic-AI offensive capability outside a lab demo, explicitly <em>not</em> a demand signal for the computational-abundance thesis. Recirculating "NVIDIA subpoena" and "advisers warned Trump twice" headlines this morning were checked and dismissed as stale November/early-December reporting, not a new December development. The chip export-control bill remains on track for automatic enactment on or around January 1-2, 2027; the Korea Exchange is closed for the year and reopens January 4.</p>
+<p>On portfolio tickers: <strong>CRWV remains the complex's worst mover for a second straight session</strong> (-2.10% today, -5.12% Tuesday), still attributable to its standing, already-assessed OpenAI-Q4-miss overhang rather than a fresh catalyst. No distinct AMD catalyst found — the gap now extends across many consecutive sessions. No material company-specific news on AMZN, TSM, MU, or NBIS beyond the broad soft tape.</p>
+<div class="watchlist">
+  <ul>
+    <li>Any follow-up on the scope of Google's Gemini code-theft breach</li>
+    <li>Whether the state-cyberattack wave produces any model-provider-specific attribution</li>
+    <li>A distinct AMD catalyst, still outstanding across many sessions</li>
+    <li>The chip bill's automatic-enactment clock, now days out</li>
+  </ul>
+</div>
+
+<!-- ====================== PRIVATE CREDIT ====================== -->
+<h2>Private Credit — A Second Data Point, Same Direction</h2>
+<div class="delta-callout"><strong>Delta since last night:</strong> OWL, APO, and ARCC again underperformed the broad tape — a second straight session of the amplified-stress pattern first flagged Tuesday evening.</div>
+<p>Today's reads: <strong>OWL -1.83%, APO -1.22%, ARCC -0.72%</strong> — all again worse than SPY's -0.40%, following Tuesday's hawkish-Fed-driven session where the same trio closed meaningfully worse than the tape for the first time in six-plus weeks of tracking this question. Two consecutive sessions pointing the same direction is worth naming as a live pattern rather than a one-off, though today's session was too mild on its own to be a clean, decisive test — a genuinely sharp down day is still the real test this file is waiting for. No new Blue Owl, Apollo, Ares Capital, or KKR company-specific news found. The reported KKR global-head-of-private-credit departure remains unconfirmed to any specific date, now an eighth consecutive week outstanding — this is a high-edge beat precisely because mainstream coverage under-tracks it, and the gap itself is the honest finding.</p>
+<div class="watchlist">
+  <ul>
+    <li>Whether the two-session amplified-stress pattern holds a third time or reverts</li>
+    <li>A dated KKR confirmation — still outstanding across an eighth week</li>
+  </ul>
+</div>
+
+<!-- ====================== IRAN ====================== -->
+<h2>Iran / Middle East Geopolitics — Contained Standoff, Confirmed by the Calendar</h2>
+<div class="delta-callout"><strong>Delta since last night:</strong> None on the ground. The Polymarket Hormuz-traffic-normal-by-Dec-31 contract resolves within hours, already priced near-certain No — a quiet confirmation of the standing read, not a new fact.</div>
+<p><strong>US-side confirmation or denial of December 21's Iranian claims remains open for a nineteenth consecutive run.</strong> No new Hormuz or Gulf incident was found dated today. Polymarket's "Strait of Hormuz traffic returns to normal by December 31" contract — which this file has tracked flat near 0% Yes for weeks — is now within hours of its resolution window and is for all practical purposes already decided: traffic will not be "normal" by year-end, exactly as sophisticated money has priced for a month. This is the calendar catching up to a read this file already held, not new information, but it's worth stating plainly: the blockade/interdiction campaign has not resolved into either normalization or invasion-track escalation — it remains a contained, grinding standoff. Polymarket's chip-bill veto-odds market, the other tracked contract most relevant to this beat's adjacent AI/portfolio thread, is holding steady in the 5-7% band.</p>
+<div class="watchlist">
+  <ul>
+    <li>US-side confirmation or denial of Dec 21's claims — now 19+ runs open</li>
+    <li>The Hormuz-traffic contract's actual resolution outcome, now within hours</li>
+  </ul>
+</div>
+
+<!-- ====================== PUNCHLINE ====================== -->
+<div class="punchline-box">
+  <h3>Bottom Line / Portfolio Implication</h3>
+  <p>Two threads converge this morning: the vol complex is still working through Tuesday's hawkish Fed surprise even as spot prices barely move, and private credit's "amplified stress on down days" question — open after a single data point Tuesday — now has a second data point pointing the same way. Neither is resolved; both are worth carrying forward as live patterns rather than one-off noise, and neither changes the structural picture on Iran, which remains a contained standoff rather than a path to escalation or resolution. For the zero-position portfolio, a second quiet-on-the-surface, still-digesting-stress session is consistent with staying on the sidelines — not a reason to buy into lingering vol, and not evidence the sidelines call is wrong either. The zero-position posture held since the 39-day Iran war extends to its 303rd consecutive trading day, unchanged.</p>
+</div>
+
+<!-- ====================== SOURCES ====================== -->
+<h2>Sources</h2>
+<div class="sources">
+  <p><strong>AI ecosystem:</strong> upstream AI-ecosystem-analyst premarket brief, <code>research/2026/2026-12-31-update.md</code> (not independently re-published; synthesized above).</p>
+  <p><strong>Anthropic / Google Gemini breach follow-up:</strong> Reuters exclusive (via secondary wire pickup).</p>
+  <p><strong>State-level AI-assisted cyberattacks:</strong> Stateline &middot; Government Technology &middot; ABC News (Wyoming).</p>
+  <p><strong>Market quotes:</strong> live IBKR intraday snapshot, Dec 31 morning session.</p>
+  <p><strong>Polymarket:</strong> direct/secondary checks on "Will Trump veto the chip export bill?" and "Strait of Hormuz traffic returns to normal by December 31?" contracts.</p>
+</div>
+
+<div class="footer">
+  Daily news brief compiled December 31, 2026, ~09:30 PT &middot; Morning brief &middot; Next run: this evening (weekday wrap — VIX/private-credit pattern check, chip-bill clock, Hormuz-contract resolution) &middot; Chip bill's automatic-enactment deadline ~January 1-2, 2027
+</div>
+
+</div>
+
+</body>
+</html>
