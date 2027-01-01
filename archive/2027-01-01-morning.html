@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daily News Brief — January 1, 2027 (Morning Brief)</title>
+<style>
+  :root {
+    --bg: #0b0e14;
+    --surface: #121820;
+    --surface2: #1a2230;
+    --border: #243044;
+    --text: #c8d3e0;
+    --text-dim: #6b7d93;
+    --heading: #e8edf3;
+    --accent: #4fc3f7;
+    --accent2: #81c784;
+    --warn: #ffb74d;
+    --danger: #ef5350;
+    --gold: #ffd54f;
+    --purple: #b39ddb;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'SF Pro Text', -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    font-size: 15px;
+  }
+  .header {
+    background: linear-gradient(135deg, #1a0a0a 0%, #0a1a2e 50%, #0a1a12 100%);
+    border-bottom: 1px solid var(--warn);
+    padding: 50px 40px 40px;
+    text-align: center;
+  }
+  .header .day-tag {
+    display: inline-block;
+    background: rgba(255,183,77,0.15);
+    border: 1px solid rgba(255,183,77,0.4);
+    color: var(--warn);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 4px 14px;
+    border-radius: 4px;
+    margin-bottom: 16px;
+  }
+  .header h1 {
+    font-size: 34px;
+    font-weight: 700;
+    color: var(--heading);
+    letter-spacing: -0.5px;
+    margin-bottom: 6px;
+  }
+  .header .subtitle {
+    font-size: 18px;
+    color: var(--warn);
+    font-weight: 400;
+  }
+  .header .subtitle-sub {
+    font-size: 13px;
+    color: var(--text-dim);
+    margin-top: 10px;
+    max-width: 720px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .container {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 40px;
+  }
+  h2 {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--heading);
+    margin: 48px 0 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+  }
+  h2:first-child { margin-top: 0; }
+  h3 {
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--accent);
+    margin: 28px 0 12px;
+  }
+  p { margin-bottom: 14px; }
+  strong { color: var(--heading); }
+  em { color: var(--accent); font-style: italic; }
+  ul, ol { margin: 0 0 14px 22px; }
+  li { margin-bottom: 6px; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+    margin: 16px 0;
+  }
+  table th {
+    text-align: left;
+    padding: 10px 14px;
+    background: var(--surface2);
+    color: var(--text-dim);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 600;
+    border-bottom: 1px solid var(--border);
+  }
+  table td {
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  table tr:last-child td { border-bottom: none; }
+  table td:first-child {
+    font-weight: 700;
+    color: var(--heading);
+  }
+  .badge {
+    display: inline-block;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    padding: 2px 7px;
+    border-radius: 3px;
+    margin-left: 6px;
+    vertical-align: middle;
+    text-transform: uppercase;
+  }
+  .badge-red { background: var(--danger); color: #fff; }
+  .badge-green { background: var(--accent2); color: var(--bg); }
+  .badge-blue { background: var(--accent); color: var(--bg); }
+  .badge-yellow { background: var(--warn); color: var(--bg); }
+  .badge-purple { background: var(--purple); color: var(--bg); }
+  .tldr-box {
+    background: linear-gradient(135deg, rgba(255,183,77,0.1), rgba(79,195,247,0.05));
+    border: 2px solid var(--warn);
+    border-radius: 10px;
+    padding: 24px 28px;
+    margin: 24px 0 32px;
+  }
+  .tldr-box h3 {
+    color: var(--warn);
+    margin-top: 0;
+    font-size: 15px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+  .delta-callout {
+    background: var(--surface2);
+    border-left: 3px solid var(--accent);
+    border-radius: 0 6px 6px 0;
+    padding: 12px 18px;
+    margin: 16px 0 20px;
+    font-size: 13.5px;
+    color: var(--text-dim);
+  }
+  .delta-callout strong { color: var(--accent); }
+  .correction-box {
+    background: rgba(239,83,80,0.08);
+    border: 2px solid var(--danger);
+    border-radius: 10px;
+    padding: 22px 26px;
+    margin: 20px 0;
+  }
+  .correction-box h3 {
+    color: var(--danger);
+    margin-top: 0;
+    font-size: 14px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  .movers-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 22px 26px;
+    margin: 20px 0;
+  }
+  .quote-box {
+    background: var(--surface);
+    border-left: 3px solid var(--accent);
+    padding: 16px 22px;
+    margin: 16px 0;
+    font-style: italic;
+    color: var(--text);
+    border-radius: 0 6px 6px 0;
+  }
+  .quote-box .src {
+    display: block;
+    margin-top: 8px;
+    font-style: normal;
+    font-size: 12px;
+    color: var(--text-dim);
+  }
+  .honest-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--purple);
+    border-radius: 8px;
+    padding: 22px 26px;
+    margin: 24px 0;
+  }
+  .honest-box h3 {
+    color: var(--purple);
+    margin-top: 0;
+    margin-bottom: 14px;
+  }
+  .honest-box ol { margin-left: 20px; }
+  .honest-box ol li { margin-bottom: 12px; }
+  .punchline-box {
+    background: linear-gradient(135deg, rgba(255,183,77,0.08), rgba(79,195,247,0.05));
+    border: 2px solid rgba(255,183,77,0.3);
+    border-radius: 10px;
+    padding: 28px;
+    margin: 32px 0;
+    text-align: center;
+  }
+  .punchline-box h3 {
+    color: var(--warn);
+    font-size: 18px;
+    margin-top: 0;
+    margin-bottom: 14px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+  .punchline-box p {
+    font-size: 15.5px;
+    line-height: 1.8;
+    max-width: 760px;
+    margin: 0 auto 10px;
+    color: var(--text);
+  }
+  .watchlist {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 18px 24px;
+    margin: 20px 0;
+  }
+  .watchlist ul { margin-left: 20px; }
+  .watchlist ul li { margin-bottom: 8px; font-size: 14px; }
+  .sources { font-size: 12.5px; color: var(--text-dim); }
+  .sources a { color: var(--accent); text-decoration: none; }
+  .sources a:hover { text-decoration: underline; }
+  .footer {
+    border-top: 1px solid var(--border);
+    margin-top: 50px;
+    padding-top: 20px;
+    color: var(--text-dim);
+    font-size: 12px;
+    text-align: center;
+  }
+  .up { color: var(--accent2); }
+  .down { color: var(--danger); }
+  .flat { color: var(--text-dim); }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="day-tag">Morning Brief &middot; Day 308</div>
+  <h1>Daily News Brief — January 1, 2027 — Morning Brief</h1>
+  <div class="subtitle">Every market is closed for New Year's Day — but the one real test on this beat ran anyway, and it came back clean</div>
+  <div class="subtitle-sub">Run: ~09:30 PT &middot; Day 308, Friday, New Year's Day &middot; Polymarket's invasion-odds contract held flat despite the NYT reporting Trump is weighing renewed Iran strikes &middot; Two state AI-safety-reporting regimes (NY, CA) are now simultaneously live &middot; Chip bill's automatic-enactment window lands today or tomorrow, still unconfirmed &middot; Zero positions held since the 39-day Iran war &mdash; 304th consecutive zero-position trading day</div>
+</div>
+
+<div class="container">
+
+<!-- ====================== TL;DR ====================== -->
+<div class="tldr-box">
+  <h3>TL;DR — What changed and why it matters</h3>
+  <ul>
+    <li><strong>The real test from last night's Iran-strike report ran overnight, and the contract didn't move.</strong> Polymarket's "US invades Iran before 2027" market is still pricing &lt;1% Yes on $87.31M volume — barely above last night's $87.03M — despite the New York Times reporting Trump is weighing renewed, larger strikes with Israel pushing for a joint air campaign. Per house rule, Polymarket wins over pundit takes when they disagree: sophisticated money is reading this as continued positioning, not a live decision.</li>
+    <li><strong>Every tracked market is closed for the holiday.</strong> US, Taiwan, and Amsterdam are closed for New Year's Day; Korea has been closed since Dec 30 and doesn't reopen until Jan 4. No price action anywhere to report — next US session is Jan 2.</li>
+    <li><strong>Two state-level frontier-AI safety-reporting regimes are now simultaneously live for the first time.</strong> New York's RAISE Act took effect today, joining California's SB 53 (in force since Jan 1, 2026). Both are AG-enforced only, no private right of action — incremental regulatory friction, not a new risk category.</li>
+    <li><strong>Xcel Energy disclosed a new 20-year, ~$8B, ~4.4GW AI-data-center power deal with an unnamed hyperscaler</strong> — more than double its February 2026 Google deal. Strong evidence the physical-infrastructure buildout is continuing, independent of demand-side AI-bubble debates.</li>
+    <li><strong>Anthropic disclosed a third data-handling lapse since mid-December:</strong> ~2.5 years of Claude chat titles and metadata were unintentionally sent to fraud-vendor Sift. A trust/reputational issue specific to Anthropic, not a compute-demand signal — but the pattern (three incidents in three weeks) is itself notable.</li>
+  </ul>
+</div>
+
+<!-- ====================== IRAN ====================== -->
+<h2>Iran / Middle East Geopolitics — The Test Ran, and the Market Didn't Flinch</h2>
+<div class="delta-callout"><strong>Delta since last night:</strong> A direct Polymarket fetch this morning shows the invasion-odds contract flat at &lt;1% Yes despite the NYT's report that Trump is weighing renewed Iran strikes — the clean calibration test this file has been waiting weeks for.</div>
+<p>Last night's entry flagged this as the priority check for this morning: the New York Times reported Trump is weighing a targeted strike on Iran, with a larger attack possible in coming months if Iran doesn't return to the table, and Netanyahu separately pressing Washington to join a four-to-seven-day joint air campaign. That is the first genuine escalation-risk story on this beat in weeks — a real candidate to break the flat ~1% Polymarket pricing this file has treated as the single most load-bearing fact on this beat since mid-December.</p>
+<p>It didn't break. A direct fetch this morning (dateModified 2027-01-01T03:00:37Z) shows "Will the US invade Iran before 2027?" still at <strong>&lt;1% Yes, $87,314,112 volume</strong> — up only marginally from last night's $87.03M. Per Andres's standing house rule that Polymarket wins over pundit takes when they disagree, this is a real, clean data point, not a non-event: sophisticated money is reading the NYT story as continued positioning and leverage, not a live decision with actual invasion-odds implications. The contract's own end date (Dec 31, 2026) has technically passed and the page now shows "Past," though no explicit Yes/No settlement value displays — the operative fact is that the price held through the news, not a formal settlement.</p>
+<p>Separately, the "Strait of Hormuz traffic returns to normal by December 31" contract has still not been <em>officially</em> resolved as of this morning's fetch (dateModified 2027-01-01T12:00:26Z) — its own FAQ text says the scheduled end date has passed but the market "has not yet been officially resolved." It remains at &lt;1% Yes on $20.15M volume, so the practical outcome (No — traffic was not normal by year-end) is clear regardless of the formal resolution lag. No US-side confirmation or denial of December 21's Iranian claims (a mine strike, two downed drones) was found this morning, now a 21st-plus consecutive run open — and no new dated Hormuz or Gulf incident surfaced, though that is a genuine holiday search-coverage limitation, not a confirmed quiet day.</p>
+<div class="watchlist">
+  <ul>
+    <li>Whether the NYT Iran-strike story advances into an actual decision, statement, or strike — or stays unconfirmed positioning</li>
+    <li>The Hormuz-traffic contract's formal resolution posting</li>
+    <li>US-side confirmation or denial of Dec 21's claims — now 21+ runs open</li>
+  </ul>
+</div>
+
+<!-- ====================== MARKETS / MACRO ====================== -->
+<h2>Markets / Macro — Closed for the Holiday</h2>
+<div class="delta-callout"><strong>Delta since last night:</strong> None — every tracked market is closed for New Year's Day.</div>
+<p>US, Taiwan, and Amsterdam markets are closed for the holiday; the Korea Exchange has been closed since December 30 and does not reopen until January 4. There is no price action anywhere in this file's coverage universe today. 2026 closed with the S&amp;P up roughly 6% on the year despite a fourth straight down session into year-end, and December itself was the index's fourth consecutive monthly loss — its longest such streak since 2011 — both already logged last night, not new today. Last night's close carried a genuine, dated catalyst (the NYT Iran-strike report driving a sharp oil bid, USO +4.78%, and a broad risk-off tape); whether that carries into the next live session (Jan 2) is the open question, not anything resolved by today's closure.</p>
+<div class="watchlist">
+  <ul>
+    <li>Whether last night's Iran-strike-driven risk-off (elevated VIX, oil bid) extends into Tuesday's reopen</li>
+    <li>A distinct AMD catalyst — still outstanding across many sessions</li>
+    <li>Asia's first 2027 session read-through (Korea reopens Jan 4)</li>
+  </ul>
+</div>
+
+<!-- ====================== AI / PORTFOLIO ====================== -->
+<h2>AI Ecosystem &amp; Portfolio Tickers — Two State Laws, a Power Deal, and Another Anthropic Disclosure</h2>
+<div class="delta-callout"><strong>Delta since last night:</strong> No price action (holiday), but three genuine AI-beat items: New York's RAISE Act takes effect, Xcel Energy signs a major new power deal, and Anthropic discloses a third data-handling lapse.</div>
+<p><strong>AI analyst source reviewed:</strong> <code>research/2027/2027-01-01-update.md</code> (report date 2027-01-01) — today's scheduled report, read in full.</p>
+<p><strong>New York's RAISE Act took effect today</strong>, joining California's SB 53 (in force since January 1, 2026) — the first two state-level frontier-AI safety-incident-reporting regimes are now simultaneously live. Both cover "frontier developers" training above 10^26 FLOPs of compute and require safety-incident reports to a state oversight office (New York: within 72 hours; California: within 15 days); both are enforced only by the state attorney general, with no private right of action. OpenAI and Anthropic both publicly supported New York's bill while separately lobbying for federal preemption. This is incremental regulatory-friction escalation — the first time a frontier lab operating in the US faces two simultaneous mandatory disclosure regimes — not a new category of risk.</p>
+<p><strong>Xcel Energy disclosed, via an SEC filing, a new 20-year, roughly $8B, ~4.4GW AI-data-center power deal with an unnamed hyperscaler</strong> — about 3,000MW from company-owned generation plus 1,400MW via power-purchase agreements. This is more than double Xcel's February 2026 ~1.9GW deal with Google, and it still requires 2027 regulatory approval for the associated generation. No company has named the hyperscaler or site. This is strong evidence that the physical power-infrastructure buildout behind the AI-capex thesis is continuing to scale, independent of where the demand-regime debate currently sits.</p>
+<p><strong>Anthropic disclosed a third data-handling lapse since mid-December:</strong> it unintentionally sent roughly 2.5 years of Claude web and Desktop chat, project, and artifact titles — which can sometimes echo prompt text — plus page URLs and Console search text to third-party fraud-detection vendor Sift, from June 2024 through December 2026. Mobile app versions also sent device location where users had granted that permission. Anthropic says full conversation content and API traffic were unaffected, and that Sift did not train on the data. This follows the December 15-27 "Umber Finch" device-fingerprinting episode (now a proposed federal class action filed December 30) and a July 2026 episode where shared Claude chats were indexed by Google — a reputational and trust issue specific to Anthropic, not a compute-demand signal, but three data-handling incidents in roughly three weeks is itself a pattern worth tracking.</p>
+<p>On the chip export-control bill: the automatic-enactment window (no Trump signature, no veto) lands today or tomorrow depending on the source, but no primary confirmation has surfaced that it has actually taken effect. Polymarket's veto-odds market, re-fetched directly this morning, now prices just <strong>4% Yes (veto)</strong> on $752,595 volume — down from the 5-7% band carried since Thursday morning, continuing to firm toward the automatic-enactment outcome. P063 holds at 88%, pending confirmation the bill has actually lapsed into law. Nebius's OpenRouter-channel token volume has effectively flatlined (latest complete day: 0.1B tokens, -99.7% week-over-week) — a near-total stop in this specific channel, not a read on total Nebius cloud demand or revenue.</p>
+<p>On portfolio tickers: markets closed, no price action on any of the twelve tracked names. No distinct AMD catalyst found — the gap now extends across many consecutive sessions. Neither the Xcel deal nor the Anthropic/Sift disclosure names a tracked ticker directly.</p>
+<div class="watchlist">
+  <ul>
+    <li>Primary confirmation that the chip export-control bill has actually taken effect</li>
+    <li>Any regulatory or media follow-up on the Anthropic/Sift disclosure</li>
+    <li>Whether Xcel Energy or its hyperscaler counterparty is named</li>
+    <li>A distinct AMD catalyst, still outstanding across many sessions</li>
+  </ul>
+</div>
+
+<!-- ====================== PRIVATE CREDIT ====================== -->
+<h2>Private Credit — No Session, No News</h2>
+<div class="delta-callout"><strong>Delta since last night:</strong> None — markets closed, no OWL/APO/ARCC prints, no company-specific news.</div>
+<p>No new Blue Owl, Apollo, Ares Capital, or KKR company-specific news found dated today. The KKR global-head-of-private-credit-exit report remains unconfirmed, now a ninth-plus consecutive week outstanding — a high-edge beat precisely because mainstream coverage under-tracks it, and the gap itself is the honest finding. Thursday's three-session amplified-stress test (OWL and APO underperforming the broad tape, ARCC breaking from them) stays exactly where the close left it; the next live session to extend or resolve that pattern is Tuesday, January 2.</p>
+<div class="watchlist">
+  <ul>
+    <li>A dated KKR confirmation — still outstanding across a ninth week</li>
+    <li>Whether OWL/APO's amplified-stress pattern holds a fourth session once trading resumes</li>
+  </ul>
+</div>
+
+<!-- ====================== PUNCHLINE ====================== -->
+<div class="punchline-box">
+  <h3>Bottom Line / Portfolio Implication</h3>
+  <p>Today is quiet by calendar, not quiet by substance. The one real test this beat has been waiting weeks for — whether Polymarket's flat invasion-odds pricing would survive an actual dated report that the sitting president is weighing a larger strike on Iran — ran overnight, and the contract didn't move. That's genuine calibration evidence reinforcing the "contained blockade, not invasion-track escalation" read, not just an unchallenged streak extending by default. Everything else today is either a holiday closure (every tracked equity market, portfolio tickers, private credit) or modest-but-real AI-beat texture: two state safety-reporting regimes now live together, a large new power-infrastructure commitment, and another Anthropic trust stumble. None of it changes the zero-position portfolio's calculus — the sidelines call extends to its 304th consecutive trading day, unchanged, with the next live test of last night's Iran-strike-driven risk-off arriving Tuesday.</p>
+</div>
+
+<!-- ====================== SOURCES ====================== -->
+<h2>Sources</h2>
+<div class="sources">
+  <p><strong>AI ecosystem:</strong> upstream AI-ecosystem-analyst premarket brief, <code>research/2027/2027-01-01-update.md</code> (not independently re-published; synthesized above).</p>
+  <p><strong>New York RAISE Act / California SB 53:</strong> Wiley Law &middot; Orrick &middot; Davis Polk (via upstream source).</p>
+  <p><strong>Xcel Energy power deal:</strong> Reuters via Yahoo Finance &middot; Bloomberg (via upstream source).</p>
+  <p><strong>Anthropic / Sift data disclosure:</strong> Forbes &middot; The Hacker News (via upstream source).</p>
+  <p><strong>Polymarket:</strong> direct fetches this morning on "Will the US invade Iran before 2027?", "Strait of Hormuz traffic returns to normal by December 31?", and "Will Trump veto the chip export bill?"</p>
+  <p><strong>NYT Iran-strike report:</strong> relayed via Yahoo, Times of Israel, Gulf News, Ynet (per last night's entry; not independently re-fetched from the Times today).</p>
+</div>
+
+<div class="footer">
+  Daily news brief compiled January 1, 2027, ~09:30 PT &middot; Morning brief &middot; Next run: weekday evening wrap resumes with markets (Jan 2 session) &middot; Chip bill's automatic-enactment window still unconfirmed as of this run
+</div>
+
+</div>
+
+</body>
+</html>
