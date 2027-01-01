@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daily News Brief — December 31, 2026 (Evening Wrap)</title>
+<style>
+  :root {
+    --bg: #0b0e14;
+    --surface: #121820;
+    --surface2: #1a2230;
+    --border: #243044;
+    --text: #c8d3e0;
+    --text-dim: #6b7d93;
+    --heading: #e8edf3;
+    --accent: #4fc3f7;
+    --accent2: #81c784;
+    --warn: #ffb74d;
+    --danger: #ef5350;
+    --gold: #ffd54f;
+    --purple: #b39ddb;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'SF Pro Text', -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    font-size: 15px;
+  }
+  .header {
+    background: linear-gradient(135deg, #1a0a0a 0%, #0a1a2e 50%, #0a1a12 100%);
+    border-bottom: 1px solid var(--danger);
+    padding: 50px 40px 40px;
+    text-align: center;
+  }
+  .header .day-tag {
+    display: inline-block;
+    background: rgba(239,83,80,0.15);
+    border: 1px solid rgba(239,83,80,0.4);
+    color: var(--danger);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 4px 14px;
+    border-radius: 4px;
+    margin-bottom: 16px;
+  }
+  .header h1 {
+    font-size: 34px;
+    font-weight: 700;
+    color: var(--heading);
+    letter-spacing: -0.5px;
+    margin-bottom: 6px;
+  }
+  .header .subtitle {
+    font-size: 18px;
+    color: var(--warn);
+    font-weight: 400;
+  }
+  .header .subtitle-sub {
+    font-size: 13px;
+    color: var(--text-dim);
+    margin-top: 10px;
+    max-width: 720px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .container {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 40px;
+  }
+  h2 {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--heading);
+    margin: 48px 0 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+  }
+  h2:first-child { margin-top: 0; }
+  h3 {
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--accent);
+    margin: 28px 0 12px;
+  }
+  p { margin-bottom: 14px; }
+  strong { color: var(--heading); }
+  em { color: var(--accent); font-style: italic; }
+  ul, ol { margin: 0 0 14px 22px; }
+  li { margin-bottom: 6px; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+    margin: 16px 0;
+  }
+  table th {
+    text-align: left;
+    padding: 10px 14px;
+    background: var(--surface2);
+    color: var(--text-dim);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 600;
+    border-bottom: 1px solid var(--border);
+  }
+  table td {
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  table tr:last-child td { border-bottom: none; }
+  table td:first-child {
+    font-weight: 700;
+    color: var(--heading);
+  }
+  .badge {
+    display: inline-block;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    padding: 2px 7px;
+    border-radius: 3px;
+    margin-left: 6px;
+    vertical-align: middle;
+    text-transform: uppercase;
+  }
+  .badge-red { background: var(--danger); color: #fff; }
+  .badge-green { background: var(--accent2); color: var(--bg); }
+  .badge-blue { background: var(--accent); color: var(--bg); }
+  .badge-yellow { background: var(--warn); color: var(--bg); }
+  .badge-purple { background: var(--purple); color: var(--bg); }
+  .tldr-box {
+    background: linear-gradient(135deg, rgba(239,83,80,0.1), rgba(79,195,247,0.05));
+    border: 2px solid var(--danger);
+    border-radius: 10px;
+    padding: 24px 28px;
+    margin: 24px 0 32px;
+  }
+  .tldr-box h3 {
+    color: var(--danger);
+    margin-top: 0;
+    font-size: 15px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+  .delta-callout {
+    background: var(--surface2);
+    border-left: 3px solid var(--accent);
+    border-radius: 0 6px 6px 0;
+    padding: 12px 18px;
+    margin: 16px 0 20px;
+    font-size: 13.5px;
+    color: var(--text-dim);
+  }
+  .delta-callout strong { color: var(--accent); }
+  .correction-box {
+    background: rgba(239,83,80,0.08);
+    border: 2px solid var(--danger);
+    border-radius: 10px;
+    padding: 22px 26px;
+    margin: 20px 0;
+  }
+  .correction-box h3 {
+    color: var(--danger);
+    margin-top: 0;
+    font-size: 14px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  .movers-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 22px 26px;
+    margin: 20px 0;
+  }
+  .quote-box {
+    background: var(--surface);
+    border-left: 3px solid var(--accent);
+    padding: 16px 22px;
+    margin: 16px 0;
+    font-style: italic;
+    color: var(--text);
+    border-radius: 0 6px 6px 0;
+  }
+  .quote-box .src {
+    display: block;
+    margin-top: 8px;
+    font-style: normal;
+    font-size: 12px;
+    color: var(--text-dim);
+  }
+  .honest-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--purple);
+    border-radius: 8px;
+    padding: 22px 26px;
+    margin: 24px 0;
+  }
+  .honest-box h3 {
+    color: var(--purple);
+    margin-top: 0;
+    margin-bottom: 14px;
+  }
+  .honest-box ol { margin-left: 20px; }
+  .honest-box ol li { margin-bottom: 12px; }
+  .punchline-box {
+    background: linear-gradient(135deg, rgba(239,83,80,0.08), rgba(79,195,247,0.05));
+    border: 2px solid rgba(239,83,80,0.3);
+    border-radius: 10px;
+    padding: 28px;
+    margin: 32px 0;
+    text-align: center;
+  }
+  .punchline-box h3 {
+    color: var(--warn);
+    font-size: 18px;
+    margin-top: 0;
+    margin-bottom: 14px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+  .punchline-box p {
+    font-size: 15.5px;
+    line-height: 1.8;
+    max-width: 760px;
+    margin: 0 auto 10px;
+    color: var(--text);
+  }
+  .watchlist {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 18px 24px;
+    margin: 20px 0;
+  }
+  .watchlist ul { margin-left: 20px; }
+  .watchlist ul li { margin-bottom: 8px; font-size: 14px; }
+  .sources { font-size: 12.5px; color: var(--text-dim); }
+  .sources a { color: var(--accent); text-decoration: none; }
+  .sources a:hover { text-decoration: underline; }
+  .footer {
+    border-top: 1px solid var(--border);
+    margin-top: 50px;
+    padding-top: 20px;
+    color: var(--text-dim);
+    font-size: 12px;
+    text-align: center;
+  }
+  .up { color: var(--accent2); }
+  .down { color: var(--danger); }
+  .flat { color: var(--text-dim); }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="day-tag">Evening Wrap &middot; Day 307 &middot; Year-End</div>
+  <h1>Daily News Brief — December 31, 2026 — Evening Wrap</h1>
+  <div class="subtitle">The session deepened, not stabilized — and got a second risk-off driver: reports the US is weighing renewed Iran strikes</div>
+  <div class="subtitle-sub">Run: ~17:30 PT &middot; Day 307, Thursday, New Year's Eve &middot; SPY -0.94%, a fourth straight down session &middot; USO +4.78% on NYT reporting that Trump is weighing renewed Iran strikes &middot; VIX holds near $17.69, a third elevated session &middot; OWL/APO extend amplified private-credit stress, ARCC breaks from them &middot; Zero positions held since the 39-day Iran war &mdash; 303rd consecutive zero-position trading day &middot; US markets closed Jan 1, next session Jan 2</div>
+</div>
+
+<div class="container">
+
+<!-- ====================== TL;DR ====================== -->
+<div class="tldr-box">
+  <h3>TL;DR — What changed and why it matters</h3>
+  <ul>
+    <li><strong>A genuine new escalation-risk story broke the standing "contained stalemate" frame on Iran.</strong> The New York Times reports Trump is weighing a renewed, larger round of strikes on Iran, with Netanyahu pushing for a four-to-seven-day joint air campaign. No decision has been made, but this is the first real test in weeks of Polymarket's flat ~1% invasion-odds pricing.</li>
+    <li><strong>That story is the named, dated catalyst behind today's sharp oil spike.</strong> USO +4.78% — CNBC's and the Pittsburgh Post-Gazette's own Dec 31 market wraps both cite the Iran-strike reporting specifically, not just the standing unexplained Hormuz premium this file has flagged on other sessions.</li>
+    <li><strong>The session deepened through the day rather than stabilizing.</strong> SPY closed near -0.94% (a fourth straight down session), VIX held near its elevated morning level (+5.17%, $17.69) rather than fading, and the AI/semi complex sold off across the board — MU -3.05%, CRWV -4.68% (worst for a third straight session), NVDA -1.41%.</li>
+    <li><strong>Private credit's amplified-stress test comes back mixed after three sessions.</strong> OWL and APO both again underperformed the tape, but ARCC broke from them and closed green — two of three continuing the pattern isn't nothing, but it isn't the clean confirmation this file has wanted since Tuesday either.</li>
+    <li><strong>2026 closes with the S&amp;P up roughly 6% on the year</strong> despite a rough finish — December was the index's fourth consecutive monthly loss, its longest such streak since 2011, per dated CNBC coverage.</li>
+  </ul>
+</div>
+
+<!-- ====================== IRAN (LEAD STORY TONIGHT) ====================== -->
+<h2>Iran / Middle East Geopolitics — The Stalemate Frame Gets Its First Real Test</h2>
+<div class="delta-callout"><strong>Delta since this morning:</strong> A New York Times report that Trump is weighing renewed, larger strikes on Iran — the first genuine escalation-risk story on this beat in weeks, and the catalyst behind tonight's oil spike.</div>
+<p>Per the New York Times (dated around Dec 30, relayed via Yahoo, Times of Israel, Gulf News, and Ynet — not independently fetched from the Times itself tonight): <strong>Trump is weighing a targeted strike on Iran, with a larger attack possible in the following months if Iran doesn't return to nuclear talks.</strong> Netanyahu is separately pressing Washington to join a four-to-seven-day Israeli-backed air campaign, citing Israeli intelligence that Iran has rebuilt parts of its missile and drone arsenals. Trump separately told Fox News that US intelligence has indications Iran is exploring chemical and biological weapons as an alternative to its nuclear program — a new, escalation-adjacent claim not yet corroborated elsewhere in tonight's search. No decision has been made; some officials are reportedly skeptical the threat picture justifies a new offensive, particularly after the Republican midterm defeat.</p>
+<p>This matters specifically because this file's single most load-bearing fact on this beat for weeks has been Polymarket's flat ~1% pricing on "will the US invade Iran before 2027" — a contract that has sat still through an active, grinding Hormuz tanker campaign on the theory that sophisticated money correctly distinguishes a blockade-and-interdiction war from an actual invasion-track escalation. <strong>That contract was not independently re-fetched tonight</strong> — no working direct-API method this session, and secondary aggregators returned stale, mutually inconsistent figures (15-30% Yes) not worth adopting. Tomorrow morning's direct fetch is the real test: if the contract holds flat despite a dated report that the sitting president is actively weighing a larger strike, that's a strong continued-stalemate signal; if it moves, the house rule that Polymarket wins over pundit takes needs to be applied to an actual repricing, not just restated.</p>
+<p>Separately, the "Strait of Hormuz traffic normal by Dec 31" contract's resolution window closes roughly 05:00 UTC tonight — its actual settled outcome should be checked first thing tomorrow morning. US-side confirmation or denial of December 21's Iranian claims (a mine strike, two downed drones) remains open for a twentieth consecutive run — though that gap is now secondary to tonight's bigger story.</p>
+<div class="watchlist">
+  <ul>
+    <li>A direct Polymarket fetch on the invasion-odds contract tomorrow morning — the priority check</li>
+    <li>The Hormuz-traffic contract's actual settled resolution</li>
+    <li>Whether the Iran-strike reporting advances toward an actual decision or fades as unconfirmed positioning</li>
+  </ul>
+</div>
+
+<!-- ====================== MARKETS / MACRO ====================== -->
+<h2>Markets / Macro — Deepened, Not Stabilized, With a Second Risk-Off Driver</h2>
+<div class="delta-callout"><strong>Delta since this morning:</strong> VIX held its elevated level rather than fading; the session deepened into a fourth straight down day; oil spiked on the Iran-strike reporting, not just the standing Hormuz premium.</div>
+<p>This morning's open question was whether the VIX climb was digestion of Wednesday's hawkish Fed minutes fading out or something more. Tonight resolves it: the vol complex held near its elevated level (+5.17%, $17.69, versus this morning's +6.84%) rather than calming, because the session got a second, independent risk-off driver layered on top — the Iran-strike reporting detailed above. SPY closed near -0.94% ($722.77), a fourth straight down session; QQQ -1.07% ($662.44). Dated market wraps (CNBC, via the Pittsburgh Post-Gazette) confirm 2026 closes with the S&amp;P up roughly 6% on the year despite the rough finish, and that December was the index's fourth consecutive monthly loss — its longest such streak since 2011 — with breadth poor today (roughly 88% of S&amp;P 500 names lower).</p>
+<table>
+  <tr><th>Ticker</th><th>This morning</th><th>Tonight (near close)</th></tr>
+  <tr><td>SPY</td><td class="down">-0.40%</td><td class="down"><strong>-0.94%</strong> ($722.77)</td></tr>
+  <tr><td>QQQ</td><td class="flat">n/a</td><td class="down"><strong>-1.07%</strong> ($662.44)</td></tr>
+  <tr><td>VIX</td><td class="up">+6.84% ($17.97)</td><td class="up">+5.17% ($17.69)</td></tr>
+  <tr><td>NVDA</td><td class="down">-0.29%</td><td class="down">-1.41% ($134.74)</td></tr>
+  <tr><td>AVGO</td><td class="down">-0.76%</td><td class="down">-1.66% ($387.16)</td></tr>
+  <tr><td>TSM (ADR)</td><td class="down">-0.19%</td><td class="down">-0.84% ($338.50)</td></tr>
+  <tr><td>MU</td><td class="down">-0.68%</td><td class="down"><strong>-3.05%</strong> ($676.91)</td></tr>
+  <tr><td>CRWV</td><td class="down">-2.10%</td><td class="down"><strong>-4.68%</strong> ($51.30)</td></tr>
+  <tr><td>NBIS</td><td class="down">-1.11%</td><td class="down">-3.27% ($85.32)</td></tr>
+  <tr><td>AMD</td><td class="down">-1.21%</td><td class="down">-1.49% ($466.00)</td></tr>
+  <tr><td>AMZN</td><td class="down">-0.85%</td><td class="down">-0.86% ($269.51)</td></tr>
+  <tr><td>XLE</td><td class="up">+0.75%</td><td class="up">+0.18% ($62.78)</td></tr>
+  <tr><td>USO</td><td class="flat">n/a</td><td class="up"><strong>+4.78%</strong> ($136.54)</td></tr>
+  <tr><td>GLD</td><td class="flat">n/a</td><td class="up">+1.6% ($327.39)</td></tr>
+  <tr><td>OWL</td><td class="down">-1.83%</td><td class="down">-1.51% ($9.13)</td></tr>
+  <tr><td>APO</td><td class="down">-1.22%</td><td class="down">-1.21% ($112.76)</td></tr>
+  <tr><td>ARCC</td><td class="down">-0.72%</td><td class="up"><strong>+0.11%</strong> ($17.98)</td></tr>
+</table>
+<div class="watchlist">
+  <ul>
+    <li>Whether the Iran-strike reporting escalates or fades</li>
+    <li>A distinct AMD catalyst — still outstanding, confirmed again by a dedicated search tonight</li>
+    <li>Asia/Europe's read-through into the new year (US markets closed Jan 1, next session Jan 2)</li>
+  </ul>
+</div>
+
+<!-- ====================== AI / PORTFOLIO ====================== -->
+<h2>AI Ecosystem &amp; Portfolio Tickers — Broad Deepening, No New Fact</h2>
+<div class="delta-callout"><strong>Delta since this morning:</strong> No new AI-specific fact; the complex deepened as the broader risk-off tape compounded. Anthropic reportedly fell more than 6% today per CNBC, part of the same broad tech-led selloff.</div>
+<p><strong>AI analyst source reviewed:</strong> same as this morning — <code>research/2026/2026-12-31-update.md</code> (report date 2026-12-31). Next scheduled weekday report is January 1, 2027 — the producer runs weekdays regardless of market-holiday status, per the Dec 25/Christmas precedent.</p>
+<p>The AI/semi complex deepened across the board from this morning's mild drift rather than stabilizing: NVDA -1.41%, AVGO -1.66%, TSM -0.84%, MU -3.05% (the complex's worst mover tonight), CRWV -4.68% (worst for a third straight session, still tied to its standing OpenAI-overhang weakness, not a fresh story), NBIS -3.27%, AMD -1.49% (still no distinct catalyst, confirmed again by a dedicated search tonight), AMZN essentially flat at -0.86%. Separately, dated Dec 31 market wraps (CNBC) report that Anthropic — added to the Nasdaq-100 via Fast Entry on December 21, not one of this project's twelve tracked portfolio tickers — fell more than 6% today as part of the same broad tech-led selloff; not independently verified via this file's own tooling tonight, but worth a watch-list note given Anthropic's weight in the AI-stack narrative. No chip-bill update; the automatic-enactment clock remains on track for on or around January 1-2, 2027.</p>
+<div class="watchlist">
+  <ul>
+    <li>Whether the Iran-strike reporting reopens any of the financing-fragility or demand-regime threads on this beat</li>
+    <li>A distinct AMD catalyst, still outstanding across many sessions</li>
+    <li>January 1's scheduled upstream report</li>
+  </ul>
+</div>
+
+<!-- ====================== PRIVATE CREDIT ====================== -->
+<h2>Private Credit — Three Sessions In, Still Mixed</h2>
+<div class="delta-callout"><strong>Delta since this morning:</strong> OWL and APO extended the amplified-stress pattern for a third session; ARCC broke from them and closed green — the cleanest trio-wide test this file has run yet comes back mixed.</div>
+<p>Tonight's reads: <strong>OWL -1.51%, APO -1.21%</strong> — both again worse than SPY's -0.94%, extending the pattern first flagged Tuesday evening for a third straight session. But <strong>ARCC flipped to +0.11%</strong>, breaking from the other two rather than joining them. Two of three names continuing the pattern is a real, if partial, result — not the clean trio-wide confirmation this file has wanted since Tuesday, and not a clean reversion either. No new Blue Owl, Apollo, Ares Capital, or KKR company-specific news found tonight; the reported KKR global-head-of-private-credit departure remains unconfirmed to any specific date, now an eighth-plus consecutive week outstanding.</p>
+<div class="watchlist">
+  <ul>
+    <li>Whether OWL/APO's pattern holds a fourth session once 2027 trading resumes (next session Jan 2)</li>
+    <li>A dated KKR confirmation — still outstanding across an eighth-plus week</li>
+  </ul>
+</div>
+
+<!-- ====================== PUNCHLINE ====================== -->
+<div class="punchline-box">
+  <h3>Bottom Line / Portfolio Implication</h3>
+  <p>2026 closes on a session that got two independent reasons to sell rather than one — a hawkish-Fed vol complex still working through Wednesday's surprise, and now a real, if undecided, escalation-risk story on Iran. Neither the AI/semi complex's deepening losses nor oil's sharp bid are positions this portfolio has exposure to, so tonight changes nothing about the sidelines call directly. What it does change is the calibration question this file has carried for weeks: Polymarket's invasion-odds contract has stayed flat at roughly 1% through an active, grinding Hormuz campaign, but it has never yet been tested against a dated report that the sitting president is actively weighing a larger strike. Tomorrow's fetch is the real test of whether "stalemate, not escalation" still holds. The zero-position posture held since the 39-day Iran war extends to its 303rd consecutive trading day, unchanged — markets are closed January 1; the next live session, and the next read on all of tonight's open questions, is January 2, 2027.</p>
+</div>
+
+<!-- ====================== SOURCES ====================== -->
+<h2>Sources</h2>
+<div class="sources">
+  <p><strong>Iran-strike reporting:</strong> New York Times (via Yahoo, Times of Israel, Gulf News, Ynet — secondary relays, not independently fetched from the Times).</p>
+  <p><strong>Market wraps:</strong> CNBC &middot; Pittsburgh Post-Gazette, both dated Dec 31, 2026.</p>
+  <p><strong>Market quotes:</strong> live IBKR snapshot, Dec 31 evening, near the close.</p>
+  <p><strong>AI ecosystem:</strong> upstream AI-ecosystem-analyst premarket brief, <code>research/2026/2026-12-31-update.md</code> (not independently re-published; synthesized above).</p>
+  <p><strong>Polymarket:</strong> not independently re-fetched tonight; prior confirmed reads carried forward as stale.</p>
+</div>
+
+<div class="footer">
+  Daily news brief compiled December 31, 2026, ~17:30 PT &middot; Evening wrap &middot; Next run: Friday morning, January 1, 2027 (markets closed for New Year's Day — geopolitics is the priority beat) &middot; Next live trading session: January 2, 2027
+</div>
+
+</div>
+
+</body>
+</html>
