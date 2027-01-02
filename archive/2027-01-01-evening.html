@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daily News Brief — January 1, 2027 (Evening Wrap)</title>
+<style>
+  :root {
+    --bg: #0b0e14;
+    --surface: #121820;
+    --surface2: #1a2230;
+    --border: #243044;
+    --text: #c8d3e0;
+    --text-dim: #6b7d93;
+    --heading: #e8edf3;
+    --accent: #4fc3f7;
+    --accent2: #81c784;
+    --warn: #ffb74d;
+    --danger: #ef5350;
+    --gold: #ffd54f;
+    --purple: #b39ddb;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'SF Pro Text', -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    font-size: 15px;
+  }
+  .header {
+    background: linear-gradient(135deg, #1a0a0a 0%, #0a1a2e 50%, #0a1a12 100%);
+    border-bottom: 1px solid var(--warn);
+    padding: 50px 40px 40px;
+    text-align: center;
+  }
+  .header .day-tag {
+    display: inline-block;
+    background: rgba(255,183,77,0.15);
+    border: 1px solid rgba(255,183,77,0.4);
+    color: var(--warn);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 4px 14px;
+    border-radius: 4px;
+    margin-bottom: 16px;
+  }
+  .header h1 {
+    font-size: 34px;
+    font-weight: 700;
+    color: var(--heading);
+    letter-spacing: -0.5px;
+    margin-bottom: 6px;
+  }
+  .header .subtitle {
+    font-size: 18px;
+    color: var(--warn);
+    font-weight: 400;
+  }
+  .header .subtitle-sub {
+    font-size: 13px;
+    color: var(--text-dim);
+    margin-top: 10px;
+    max-width: 720px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .container {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 40px;
+  }
+  h2 {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--heading);
+    margin: 48px 0 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+  }
+  h2:first-child { margin-top: 0; }
+  h3 {
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--accent);
+    margin: 28px 0 12px;
+  }
+  p { margin-bottom: 14px; }
+  strong { color: var(--heading); }
+  em { color: var(--accent); font-style: italic; }
+  ul, ol { margin: 0 0 14px 22px; }
+  li { margin-bottom: 6px; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+    margin: 16px 0;
+  }
+  table th {
+    text-align: left;
+    padding: 10px 14px;
+    background: var(--surface2);
+    color: var(--text-dim);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 600;
+    border-bottom: 1px solid var(--border);
+  }
+  table td {
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  table tr:last-child td { border-bottom: none; }
+  table td:first-child {
+    font-weight: 700;
+    color: var(--heading);
+  }
+  .badge {
+    display: inline-block;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    padding: 2px 7px;
+    border-radius: 3px;
+    margin-left: 6px;
+    vertical-align: middle;
+    text-transform: uppercase;
+  }
+  .badge-red { background: var(--danger); color: #fff; }
+  .badge-green { background: var(--accent2); color: var(--bg); }
+  .badge-blue { background: var(--accent); color: var(--bg); }
+  .badge-yellow { background: var(--warn); color: var(--bg); }
+  .badge-purple { background: var(--purple); color: var(--bg); }
+  .tldr-box {
+    background: linear-gradient(135deg, rgba(255,183,77,0.1), rgba(79,195,247,0.05));
+    border: 2px solid var(--warn);
+    border-radius: 10px;
+    padding: 24px 28px;
+    margin: 24px 0 32px;
+  }
+  .tldr-box h3 {
+    color: var(--warn);
+    margin-top: 0;
+    font-size: 15px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+  .delta-callout {
+    background: var(--surface2);
+    border-left: 3px solid var(--accent);
+    border-radius: 0 6px 6px 0;
+    padding: 12px 18px;
+    margin: 16px 0 20px;
+    font-size: 13.5px;
+    color: var(--text-dim);
+  }
+  .delta-callout strong { color: var(--accent); }
+  .correction-box {
+    background: rgba(239,83,80,0.08);
+    border: 2px solid var(--danger);
+    border-radius: 10px;
+    padding: 22px 26px;
+    margin: 20px 0;
+  }
+  .correction-box h3 {
+    color: var(--danger);
+    margin-top: 0;
+    font-size: 14px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  .movers-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 22px 26px;
+    margin: 20px 0;
+  }
+  .quote-box {
+    background: var(--surface);
+    border-left: 3px solid var(--accent);
+    padding: 16px 22px;
+    margin: 16px 0;
+    font-style: italic;
+    color: var(--text);
+    border-radius: 0 6px 6px 0;
+  }
+  .quote-box .src {
+    display: block;
+    margin-top: 8px;
+    font-style: normal;
+    font-size: 12px;
+    color: var(--text-dim);
+  }
+  .honest-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--purple);
+    border-radius: 8px;
+    padding: 22px 26px;
+    margin: 24px 0;
+  }
+  .honest-box h3 {
+    color: var(--purple);
+    margin-top: 0;
+    margin-bottom: 14px;
+  }
+  .honest-box ol { margin-left: 20px; }
+  .honest-box ol li { margin-bottom: 12px; }
+  .punchline-box {
+    background: linear-gradient(135deg, rgba(255,183,77,0.08), rgba(79,195,247,0.05));
+    border: 2px solid rgba(255,183,77,0.3);
+    border-radius: 10px;
+    padding: 28px;
+    margin: 32px 0;
+    text-align: center;
+  }
+  .punchline-box h3 {
+    color: var(--warn);
+    font-size: 18px;
+    margin-top: 0;
+    margin-bottom: 14px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+  .punchline-box p {
+    font-size: 15.5px;
+    line-height: 1.8;
+    max-width: 760px;
+    margin: 0 auto 10px;
+    color: var(--text);
+  }
+  .watchlist {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 18px 24px;
+    margin: 20px 0;
+  }
+  .watchlist ul { margin-left: 20px; }
+  .watchlist ul li { margin-bottom: 8px; font-size: 14px; }
+  .sources { font-size: 12.5px; color: var(--text-dim); }
+  .sources a { color: var(--accent); text-decoration: none; }
+  .sources a:hover { text-decoration: underline; }
+  .moved-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 18px 24px;
+    margin: 20px 0;
+  }
+  .moved-box table { margin: 8px 0 0; }
+  .footer {
+    border-top: 1px solid var(--border);
+    margin-top: 50px;
+    padding-top: 20px;
+    color: var(--text-dim);
+    font-size: 12px;
+    text-align: center;
+  }
+  .up { color: var(--accent2); }
+  .down { color: var(--danger); }
+  .flat { color: var(--text-dim); }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="day-tag">Evening Wrap &middot; Day 308</div>
+  <h1>Daily News Brief — January 1, 2027 — Evening Wrap</h1>
+  <div class="subtitle">The morning's real test got a second, independent confirmation tonight — Trump himself says a strike decision is "nothing imminent"</div>
+  <div class="subtitle-sub">Run: ~17:30 PT &middot; Day 308, Friday, New Year's Day &middot; Every tracked market closed all day, no price action anywhere &middot; Chip export-control bill mechanically expected to have lapsed into law today, not yet independently confirmed &middot; Zero positions held since the 39-day Iran war &mdash; 304th consecutive zero-position trading day</div>
+</div>
+
+<div class="container">
+
+<!-- ====================== TL;DR ====================== -->
+<div class="tldr-box">
+  <h3>TL;DR — What changed and why it matters</h3>
+  <ul>
+    <li><strong>Trump himself confirmed what Polymarket's flat pricing already implied.</strong> A same-day Gulf News piece quotes him telling AFP "Nothing imminent but Iran is misbehaving," and separately "I wouldn't tell you I was going to be doing it" — no final decision has been made on renewed Iran strikes, even though a cabinet/security-advisers meeting reportedly discussed "a new wave of air strikes" targeting a suspected nuclear site. Second, independent confirmation that this morning's Polymarket test read the situation correctly.</li>
+    <li><strong>Two new, tangential Iran threads:</strong> Iran publicly denied supplying drones to Cuba (first Iran-side response on that front, unconfirmed elsewhere), and Iran has scheduled regional talks in Tehran for January 3 — the same day the new Democratic-majority Congress convenes.</li>
+    <li><strong>The chip export-control bill is mechanically expected to have become law today</strong> via the 10-day presentment clock lapsing without Trump's signature — but no dedicated same-day primary report confirming the lapse actually happened could be found tonight. Treated as 95%, not 100%, pending that confirmation.</li>
+    <li><strong>Every tracked market remained closed all day</strong> — no price action anywhere in this file's coverage universe. The next live session (Tuesday, Jan 2) is the real test of whether last night's Iran-strike-driven risk-off across the AI/semi complex and oil extends or reverses.</li>
+    <li><strong>No follow-up found</strong> on the Anthropic/Sift data disclosure, no Xcel hyperscaler-counterparty name reveal, and still no distinct AMD catalyst.</li>
+  </ul>
+</div>
+
+<!-- ====================== MORNING TO EVENING: WHAT MOVED ====================== -->
+<h2>Morning → Evening: What Moved</h2>
+<div class="moved-box">
+  <table>
+    <tr><th>Item</th><th>This morning</th><th>Tonight</th></tr>
+    <tr><td>Iran-strike decision</td><td>NYT: Trump "weighing" renewed strikes; Polymarket flat &lt;1% Yes</td><td>Trump on record: "nothing imminent," no final decision made — second, independent confirmation</td></tr>
+    <tr><td>Chip export-control bill</td><td>Automatic-enactment window "today or tomorrow," unconfirmed</td><td>Mechanically expected to have lapsed into law today; no dated same-day primary confirmation found</td></tr>
+    <tr><td>Hormuz-traffic contract</td><td>Formally unresolved, &lt;1% Yes practically decided No</td><td>Unchanged — still not re-fetched, still formally unresolved</td></tr>
+    <tr><td>Market sessions</td><td>Closed (US/Taiwan/Amsterdam holiday; Korea since Dec 30)</td><td>Still closed, all day — no price action to report</td></tr>
+    <tr><td>New Iran threads</td><td>None</td><td>Iran denies supplying drones to Cuba; Jan 3 Tehran regional talks scheduled</td></tr>
+  </table>
+</div>
+
+<!-- ====================== IRAN ====================== -->
+<h2>Iran / Middle East Geopolitics — A Second Confirmation, From Trump Himself</h2>
+<div class="delta-callout"><strong>Delta since this morning:</strong> A same-day Gulf News piece confirms the NYT strike story is still deliberation, not decision — Trump says "nothing imminent." Two new tangential threads: an Iranian denial on Cuba drones, and Jan 3 Tehran regional talks.</div>
+<p>This morning's brief flagged the single most important open question on this beat: would the NYT's report that Trump is weighing a renewed, larger round of Iran strikes (with Israel pushing for a joint air campaign) turn into an actual decision? A same-day Gulf News piece — updated January 1, 2027, 20:13 — answers that directly. Trump told AFP <strong>"Nothing imminent but Iran is misbehaving,"</strong> and separately, <strong>"I wouldn't tell you I was going to be doing it."</strong> The article states explicitly that no final decision has been made, even though a cabinet and security-advisers meeting reportedly discussed "a new wave of air strikes," with Pickaxe Mountain — a suspected nuclear site — named as a possible target.</p>
+<p>This is the cleanest confirmation yet that Polymarket's flat, sub-1% invasion-odds pricing has been reading this correctly all along: real deliberation is underway inside the administration, but nothing has crossed into an actual strike, a declared decision, or a visible Israeli-cabinet-level commitment. Iran's Foreign Minister Abbas Araghchi posted on X that "any aggression will receive a prompt and decisive response" — a restatement of Iran's standing deterrent posture, not a new escalation.</p>
+<p>Two genuinely new, tangential threads surfaced in the same piece. First, Iran publicly denied supplying drones to Cuba — the first Iran-side response tying back to December 28's US strike on Cuba; no corroboration found elsewhere tonight for the underlying allegation this denial responds to, so treat it as an Iranian denial of a claim this file has not independently verified exists, not as confirmation of anything. Second, Iran has scheduled regional talks in Tehran for January 3 — a new, concrete date, not yet characterized by any outlet as being about the nuclear file specifically, and notably the same day the new Democratic-majority US Congress convenes.</p>
+<p>No independent Polymarket re-fetch was possible tonight (no working direct-API method this session); this morning's reads stand — invasion odds &lt;1% Yes on $87.31M volume, Hormuz-traffic still formally unresolved at &lt;1% Yes on $20.15M volume. No new UKMTO-confirmed incident and no US-side confirmation or denial of December 21's Iranian claims — now a 22nd-plus consecutive run without resolution. One honesty note: Gulf News is not a source this file has vetted as rigorously as Reuters, AP, or UKMTO's own advisories; tonight's quotes are reported as found, not independently cross-checked against a second outlet.</p>
+<div class="watchlist">
+  <ul>
+    <li>Whether Jan 3's Tehran regional talks produce anything concrete</li>
+    <li>Whether "nothing imminent" holds past the new Congress convening the same day</li>
+    <li>The Hormuz-traffic contract's formal resolution — still pending</li>
+    <li>US-side confirmation or denial of Dec 21's claims — now 22+ runs open</li>
+  </ul>
+</div>
+
+<!-- ====================== MARKETS / MACRO ====================== -->
+<h2>Markets / Macro — Still Closed, Nothing to Report</h2>
+<div class="delta-callout"><strong>Delta since this morning:</strong> None — every tracked market remained closed through the entire day.</div>
+<p>US, Taiwan, and Amsterdam stayed closed for the New Year's Day holiday; the Korea Exchange has been closed since December 30 and does not reopen until January 4. There is no price action anywhere in this file's coverage universe today. Last night's close carried a genuine, dated catalyst (the NYT Iran-strike report driving a sharp oil bid and a broad risk-off tape) — whether that extends into the next live session remains the open question, unresolved by today's closure. The next live US session is Tuesday, January 2, 2027.</p>
+<div class="watchlist">
+  <ul>
+    <li>Whether last night's Iran-strike-driven risk-off (elevated VIX, oil bid) extends into Tuesday's reopen</li>
+    <li>A distinct AMD catalyst — still outstanding across many sessions</li>
+    <li>Asia's first 2027 session read-through (Korea reopens Jan 4)</li>
+  </ul>
+</div>
+
+<!-- ====================== AI / PORTFOLIO ====================== -->
+<h2>AI Ecosystem &amp; Portfolio Tickers — The Chip Bill's Clock Runs Out</h2>
+<div class="delta-callout"><strong>Delta since this morning:</strong> The chip export-control bill is mechanically expected to have lapsed into law today — no dated same-day primary confirmation found yet. No Anthropic/Sift follow-up, no Xcel counterparty name, no AMD catalyst.</div>
+<p><strong>AI analyst source reviewed:</strong> same as this morning, <code>research/2027/2027-01-01-update.md</code> — no newer upstream report expected before markets reopen next week.</p>
+<p>Per AP reporting (cited in a December 27 stockanalysis.com piece), the Export Controls Modernization Act was expected to become law today, January 1, 2027, through the 10-day presentment clock (excluding Sundays) lapsing without Trump's signature or a veto — the automatic-enactment mechanism this file has tracked since December 22. A dedicated search tonight could not find a dedicated, same-day primary report confirming the lapse actually occurred as scheduled — a genuine holiday-search-coverage gap, not a contradiction of the expected timeline. <code>ai.md</code>'s P063 moves to <strong>95%</strong> (not 100%) to reflect that the mechanism is about as close to automatic as a legislative outcome gets, while withholding full resolution pending a dated confirmation.</p>
+<p>No new Xcel Energy hyperscaler-counterparty name found tonight. No new regulatory or media follow-up found on the Anthropic/Sift data-handling disclosure logged this morning. No distinct AMD catalyst found, confirmed again by a dedicated search. On portfolio tickers: markets closed all day, no price action on any of the twelve tracked names.</p>
+<div class="watchlist">
+  <ul>
+    <li>A dated, same-day primary confirmation that the chip bill has actually lapsed into law</li>
+    <li>Any regulatory or media follow-up on the Anthropic/Sift disclosure</li>
+    <li>Whether Xcel Energy or its hyperscaler counterparty is named</li>
+    <li>A distinct AMD catalyst, still outstanding across many sessions</li>
+  </ul>
+</div>
+
+<!-- ====================== PRIVATE CREDIT ====================== -->
+<h2>Private Credit — No Session, No News</h2>
+<div class="delta-callout"><strong>Delta since this morning:</strong> None — markets closed, no OWL/APO/ARCC prints, no company-specific news.</div>
+<p>No new Blue Owl, Apollo, Ares Capital, or KKR company-specific news found tonight. The KKR global-head-of-private-credit-exit report remains unconfirmed, now a ninth-plus consecutive week outstanding. Thursday's three-session amplified-stress test (OWL and APO underperforming the broad tape, ARCC breaking from them) stays exactly where the close left it; the next live session to extend or resolve that pattern is Tuesday, January 2.</p>
+<div class="watchlist">
+  <ul>
+    <li>A dated KKR confirmation — still outstanding across a ninth week</li>
+    <li>Whether OWL/APO's amplified-stress pattern holds a fourth session once trading resumes</li>
+  </ul>
+</div>
+
+<!-- ====================== PUNCHLINE ====================== -->
+<div class="punchline-box">
+  <h3>Bottom Line / Portfolio Implication</h3>
+  <p>Tonight closes the loop on the one thing this beat most needed resolved: a real, dated, on-the-record Trump quote — not just a prediction-market print — confirming the Iran-strike story is deliberation, not decision. That's a second, independent form of confirmation layered on top of this morning's Polymarket test, and it should raise, not just maintain, confidence in the "contained standoff, not invasion-track escalation" read heading into the weekend. Everything else tonight is either a genuine non-event (every market closed, nothing to report) or an expected-but-not-yet-nailed-down mechanical resolution (the chip bill lapsing into law). Nothing here changes the zero-position portfolio's calculus — the sidelines call extends to its 304th consecutive trading day, unchanged, with the next real test of anything arriving Tuesday.</p>
+</div>
+
+<!-- ====================== SOURCES ====================== -->
+<h2>Sources</h2>
+<div class="sources">
+  <p><strong>Iran strike decision:</strong> <a href="https://gulfnews.com/world/mena/trump-weighs-fresh-strikes-on-iran-as-tehran-warns-of-retaliation-what-is-driving-the-decision-1.500802775">Gulf News, "Trump weighs fresh strikes on Iran as Tehran warns of retaliation: What is driving the decision?"</a> (updated Jan 1, 2027, 20:13).</p>
+  <p><strong>Chip export-control bill:</strong> AP (via <a href="https://stockanalysis.com/news/trump-lets-chip-export-bill-become-law/">stockanalysis.com, Dec 27, 2026</a>).</p>
+  <p><strong>Polymarket:</strong> this morning's direct fetches on "Will the US invade Iran before 2027?" and "Strait of Hormuz traffic returns to normal by December 31?" — not independently re-fetched tonight.</p>
+  <p><strong>AI ecosystem:</strong> upstream AI-ecosystem-analyst premarket brief, <code>research/2027/2027-01-01-update.md</code> (not independently re-published; synthesized above).</p>
+</div>
+
+<div class="footer">
+  Daily news brief compiled January 1, 2027, ~17:30 PT &middot; Evening wrap &middot; Next run: weekday morning brief, markets reopen Jan 2 &middot; Chip bill's automatic-enactment still pending dated same-day confirmation as of this run
+</div>
+
+</div>
+
+</body>
+</html>
